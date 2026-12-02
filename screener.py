@@ -1085,9 +1085,9 @@ def build_market(mkey, template, out_dir, generated, indices=None):
 
     sup, sup_meta = load_supply(mkey)
     if mkey == "kr":
-        for src, dst in [("f_net5", "kr_f5"), ("f_days", "kr_fd"), ("f_ratio", "kr_fr"),
+        for skey, dst in [("f_net5", "kr_f5"), ("f_days", "kr_fd"), ("f_ratio", "kr_fr"),
                          ("o_net5", "kr_o5"), ("o_days", "kr_od"), ("i_net5", "kr_i5")]:
-            df[dst] = pd.to_numeric(df["code"].map(lambda c, s=src: sup.get(c, {}).get(s)),
+            df[dst] = pd.to_numeric(df["code"].map(lambda c, s=skey: sup.get(c, {}).get(s)),
                                     errors="coerce")
         if sup:
             print(f"  [kr] 수급: 투자자별 {df['kr_fd'].notna().sum()}종목 ({sup_meta.get('asof')})")
@@ -1096,9 +1096,9 @@ def build_market(mkey, template, out_dir, generated, indices=None):
             df[dst] = float("nan")
 
     if mkey == "us":
-        for src, dst in [("sv_pct", "us_sv"), ("sv_chg", "us_svc"),
+        for skey, dst in [("sv_pct", "us_sv"), ("sv_chg", "us_svc"),
                          ("si_shares", "us_si"), ("si_days", "us_dtc")]:
-            df[dst] = pd.to_numeric(df["code"].map(lambda c, s=src: sup.get(c, {}).get(s)),
+            df[dst] = pd.to_numeric(df["code"].map(lambda c, s=skey: sup.get(c, {}).get(s)),
                                     errors="coerce")
         if sup:
             print(f"  [us] 수급: 공매도비중 {df['us_sv'].notna().sum()}종목 "
