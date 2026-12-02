@@ -45,19 +45,27 @@ def _num(s):
 # ─────────────── ① 신용잔고 (주간 PDF) ───────────────
 def fetch_margin():
     import pdfplumber
-    # 2026-09 JPX 페이지 재편: 종목별 주간 파일이 05.html → 01.html 로 이동. 둘 다 시도.
-    files = []
+    # JPX 재편 이력
+    #   2026-09: 종목별 주간 파일이 margin/05.html → 01.html 로 이동 (syumatsuYYYYMMDD00.pdf)
+    #   2026-10~: 01.html 「銘柄別信用取引残高」이 **일별**(申込分) YYYYMMDD_mtall.pdf 로 바뀜.
+    #             열 구성: 銘柄·市場·種別·コード·ISIN·(株数/金額)·売残·前日比·上場比·買残·前日比·上場比·…
+    # 새 형식을 먼저, 없으면 옛 주간 형식을 찾는다. 고정 URL 금지 — 항상 페이지에서 링크를 찾는다.
+    files, kind = [], None
     for pg in ("01.html", "05.html", "index.html"):
         page = requests.get(f"{JPX}/markets/statistics-equities/margin/{pg}", headers=UA, timeout=20).text
-        files = sorted(set(re.findall(r'href="([^"]+syumatsu\d{10}\.pdf)"', page)))
+        files = sorted(set(re.findall(r'href="([^"]+/(\d{8})_mtall\.pdf)"', page)), key=lambda x: x[1])
         if files:
+            kind = "daily"
+            break
+        old = sorted(set(re.findall(r'href="([^"]+syumatsu\d{10}\.pdf)"', page)))
+        if old:
+            files, kind = [(f, re.search(r"syumatsu(\d{8})", f).group(1)) for f in old], "weekly"
             break
     if not files:
-        raise RuntimeError("신용잔고 PDF 링크 없음 (01/05/index 모두)")
-    latest = files[-1]
-    asof = re.search(r"syumatsu(\d{4})(\d{2})(\d{2})", latest)
-    asof = f"{asof.group(1)}-{asof.group(2)}-{asof.group(3)}"
-    pdf = requests.get(JPX + latest, headers=UA, timeout=60).content
+        raise RuntimeError("신용잔고 PDF 링크 없음 (01/05/index 모두 — JPX 페이지 구성 변경 의심)")
+    latest, ymd = files[-1]
+    asof = f"{ymd[:4]}-{ymd[4:6]}-{ymd[6:]}"
+    pdf = requests.get(JPX + latest, headers=UA, timeout=90).content
 
     out = {}
     with pdfplumber.open(io.BytesIO(pdf)) as doc:
@@ -66,14 +74,26 @@ def fetch_margin():
             if not tbl:
                 continue
             for row in tbl:
-                if not row or not row[0] or len(row) < 8:
+                if not row or len(row) < 11:
                     continue
-                head = str(row[0]).replace("\n", " ").strip()
-                m = re.match(r"^[A-Z]?\s*(.+?)\s+([0-9][0-9A-Z]{3})0\s*$", head)
-                if not m:
-                    continue
-                code = m.group(2)
-                sell, sell_chg, buy, buy_chg = _num(row[4]), _num(row[5]), _num(row[6]), _num(row[7])
+                if kind == "daily":
+                    # 株数 행만 사용 (金額 행은 같은 종목의 금액)
+                    if "株数" not in str(row[5] or ""):
+                        continue
+                    cd = str(row[3] or "").strip()
+                    if not re.fullmatch(r"[0-9][0-9A-Z]{3}0", cd):
+                        continue
+                    code = cd[:4]
+                    sell, sell_chg, buy, buy_chg = _num(row[6]), _num(row[7]), _num(row[9]), _num(row[10])
+                else:
+                    if not row[0]:
+                        continue
+                    head = str(row[0]).replace("\n", " ").strip()
+                    m = re.match(r"^[A-Z]?\s*(.+?)\s+([0-9][0-9A-Z]{3})0\s*$", head)
+                    if not m:
+                        continue
+                    code = m.group(2)
+                    sell, sell_chg, buy, buy_chg = _num(row[4]), _num(row[5]), _num(row[6]), _num(row[7])
                 if sell is None or buy is None:
                     continue
                 out[code] = {
@@ -81,8 +101,10 @@ def fetch_margin():
                     "m_buy": buy, "m_buy_chg": buy_chg,
                     "m_ratio": round(buy / sell, 2) if sell > 0 else None,
                 }
-    print(f"  [신용잔고] {asof} 기준 {len(out)}종목")
-    return out, asof
+    print(f"  [신용잔고] {asof} 기준 {len(out)}종목 ({'일별' if kind == 'daily' else '주간'} · {latest.rsplit('/', 1)[-1]})")
+    if len(out) < 500:
+        raise RuntimeError(f"신용잔고 파싱 {len(out)}종목뿐 — PDF 열 구성 변경 의심")
+    return out, asof, kind
 
 
 # ─────────────── ② 공매도 잔고 (일별 Excel) ───────────────
@@ -184,8 +206,9 @@ def main():
     print("=" * 60)
     merged, meta = {}, {}
     try:
-        m, asof = fetch_margin()
+        m, asof, kind = fetch_margin()
         meta["margin_asof"] = asof
+        meta["margin_freq"] = kind
         for c, v in m.items():
             merged.setdefault(c, {}).update(v)
     except Exception as e:  # noqa: BLE001

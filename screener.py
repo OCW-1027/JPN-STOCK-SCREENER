@@ -927,7 +927,7 @@ def compute_signals(df):
     return d
 
 
-def _num(d, col, nd=None):
+def _rnum(d, col, nd=None):
     """행 배열용 숫자 컬럼 — 없으면 NaN 시리즈, 있으면 반올림."""
     if col not in d:
         return pd.Series(float("nan"), index=d.index)
@@ -1004,19 +1004,19 @@ def build_rows(df, mc):
         "c69": d["gy_rate"].round(2) if "gy_rate" in d else None,
         "c70": d["gy_pct"].round(1) if "gy_pct" in d else None,
         # 포지션 계산기·테크니컬 레벨 (71~82)
-        "c71": _num(d, "ATR"), "c72": _num(d, "SMA50"),
-        "c73": _num(d, "BB.upper"), "c74": _num(d, "BB.lower"),
-        "c75": _num(d, "ADX", 1), "c76": _num(d, "Stoch.K", 1), "c77": _num(d, "Stoch.D", 1),
-        "c78": _num(d, "Ichimoku.BLine"), "c79": _num(d, "Ichimoku.CLine"),
-        "c80": _num(d, "Ichimoku.Lead1"), "c81": _num(d, "Ichimoku.Lead2"),
-        "c82": _num(d, "Pivot.M.Classic.S1"), "c83": _num(d, "Pivot.M.Classic.R1"),
-        "c84": _num(d, "Recommend.All", 2),
+        "c71": _rnum(d, "ATR"), "c72": _rnum(d, "SMA50"),
+        "c73": _rnum(d, "BB.upper"), "c74": _rnum(d, "BB.lower"),
+        "c75": _rnum(d, "ADX", 1), "c76": _rnum(d, "Stoch.K", 1), "c77": _rnum(d, "Stoch.D", 1),
+        "c78": _rnum(d, "Ichimoku.BLine"), "c79": _rnum(d, "Ichimoku.CLine"),
+        "c80": _rnum(d, "Ichimoku.Lead1"), "c81": _rnum(d, "Ichimoku.Lead2"),
+        "c82": _rnum(d, "Pivot.M.Classic.S1"), "c83": _rnum(d, "Pivot.M.Classic.R1"),
+        "c84": _rnum(d, "Recommend.All", 2),
         # 멀티 TF 상태 코드 (85~89: 60분·4H·일·주·월) · RS 등급 (90)
-        "c85": _num(d, "mtf_60", 0), "c86": _num(d, "mtf_240", 0), "c87": _num(d, "mtf_D", 0),
-        "c88": _num(d, "mtf_W", 0), "c89": _num(d, "mtf_M", 0),
-        "c90": _num(d, "rs", 0),
-        "c91": _num(d, "stage", 0),
-        "c92": _num(d, "earn_d", 0),
+        "c85": _rnum(d, "mtf_60", 0), "c86": _rnum(d, "mtf_240", 0), "c87": _rnum(d, "mtf_D", 0),
+        "c88": _rnum(d, "mtf_W", 0), "c89": _rnum(d, "mtf_M", 0),
+        "c90": _rnum(d, "rs", 0),
+        "c91": _rnum(d, "stage", 0),
+        "c92": _rnum(d, "earn_d", 0),
     })
     out = out.astype(object).where(pd.notna(out), None)
     rows = out.values.tolist()

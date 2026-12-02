@@ -13,7 +13,8 @@ GitHub Pages와 Cloudflare Pages(gh-pages 브랜치)에 동시 배포한다.
 | `screener.py` | 데이터 수집 → 시그널 계산 → `template.html` 치환 → 6페이지 생성 | 행 배열 인덱스(0~67)가 `template.html`과 결합. 컬럼 추가 시 양쪽 동시 수정 |
 | `template.html` | 프론트엔드 전체 (JS 포함). `__PLACEHOLDER__`를 `screener.py`가 치환 | f-string 아님. `replace()` 치환 |
 | `i18n.py` | 한/일 문구 사전 `UI`, 컬럼·시그널 도움말 `HELP` `HELP_SIG`, BTC 배너 코드 | 새 문구는 ko/ja 둘 다 추가 |
-| `supply.py` | 일본 수급: JPX 신용잔고(주간 PDF, `margin/01.html`) + 공개 숏포지션(일별 xls, 기관명 상위5 `s_who`) + 역일보(`margin/02.html` Premium_Charges.xlsx) → `supply/jp.json` | pdfplumber·openpyxl 필요 |
+| `tradingview_screener.py` | TradingView 스캐너 최소 클라이언트. 원 패키지가 2026-12-02 PyPI·GitHub에서 삭제돼 직접 구현 | requirements.txt에 `tradingview-screener`를 다시 넣지 말 것 |
+| `supply.py` | 일본 수급: JPX 신용잔고(**일별** `YYYYMMDD_mtall.pdf`, `margin/01.html`) + 공개 숏포지션(일별 xls, 기관명 상위5 `s_who`) + 역일보(`margin/02.html` Premium_Charges.xlsx) → `supply/jp.json` | pdfplumber·openpyxl 필요 |
 | `supply_kr.py` | 한국 수급: 네이버 투자자별 매매 → `supply/kr.json` | 종목당 1회 호출, 21분 소요 |
 | `supply_us.py` | 미국 수급: FINRA 일별 공매도 + 나스닥 SI → `supply/us.json` | |
 | `profiles.py` | 회사 소개문 수집 (야후) → `profiles/` | 250건/일, 40분 소요 |
@@ -38,17 +39,19 @@ GitHub Pages와 Cloudflare Pages(gh-pages 브랜치)에 동시 배포한다.
 **커밋 단계**: 여러 워크플로가 같은 리포에 커밋하므로 push 실패 시 `git fetch → rebase → push`
 재시도 루프(5회)를 쓴다. `git pull --rebase || true`는 실패를 삼키므로 금지.
 
-## JPX 사이트는 예고 없이 재편된다 (2026-09 실사례)
+## JPX 사이트는 예고 없이 재편된다 (2026-09, 2026-10 실사례)
+- 2026-10: 종목별 신용잔고가 주간 `syumatsu*.pdf` → 일별 `YYYYMMDD_mtall.pdf`(申込分, 16:00 게시)로 변경. Δ는 전일비.
 - 종목별 신용잔고 PDF가 `margin/05.html → 01.html`로 이동, 종목일람이 `data_j.xls → .xlsx`로 변경.
   둘 다 조용히 실패하며 폴백(TV 업종 대체)으로 가려져 있었다.
 - **수집 스크립트는 고정 URL 대신 페이지에서 링크를 찾도록** 작성한다. 실패 시 로그에 반드시 남긴다.
-- 라이브 확인: `supply/jp.json`의 `meta.margin_asof`가 최근 금요일인지, 스크리너 로그에 "JPX 종목일람 N종목"이 찍히는지.
+- 라이브 확인: `supply/jp.json`의 `meta.margin_asof`가 전 영업일인지, 스크리너 로그에 "JPX 종목일람 N종목"이 찍히는지.
 
 ## 데이터 흐름의 함정
 
 - **종가판 판정**: 16:30~17:59 JST(일·한), 06:30~07:59(미). `history/{m}/{date}.csv.gz`가 이미
   있으면 건너뜀. 수급 수집은 `HM`(종가판 플래그)과 분리돼 있음 — 파일에 오늘 날짜가 있는지로 판정.
 - **네이버·KRX는 개발 컨테이너에서 403**이지만 GitHub Actions에서는 열린다. 로컬 실패 ≠ 실제 실패.
+- **screener.py의 `_num(v)`(네이버 파서)와 `_rnum(d, col)`(행 배열)은 다른 함수**. 같은 이름으로 정의하면 뒤엣것이 덮어써 한국 실시간 시세가 조용히 꺼진다.
 - **TradingView RVOL은 시간 보정 없음**. 장중엔 눌려 나옴. 선형 보정(경과분/300)은 오탐 폭증
   (검증: 44종목 → 735종목) — 실측 곡선(`volcurve/`)이 쌓인 뒤 적용할 것.
 - **대차배율 1배 미만 ≠ 숏스퀴즈**. 외식·소매는 주주우대 크로스(優待つなぎ売り). 3·9월에 대량 발생.

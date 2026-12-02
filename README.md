@@ -62,3 +62,14 @@ daily.yml은 그대로 두면 됩니다.
   자주 실패해 Cloudflare(gh-pages) 푸시·history 커밋까지 건너뛰던 문제 수정. 30초 뒤 1회 재시도, 둘 다 실패하면 마지막 단계에서만 job 실패 표시.
 - **주말 tick 건너뛰기**: cron-job.org dispatch가 주말에도 15분마다 들어와 같은 화면을 재생성하던 것을 `gate` job으로 차단
   (토 08:00 ~ 월 08:00 JST. 토요일 새벽 미국 장중·종가판은 유지, 수동 실행은 항상 동작).
+
+## 운영 수정 (2026-12-02) — tradingview-screener 패키지 삭제 대응
+- **전 워크플로 정지 원인**: `tradingview-screener`가 PyPI·GitHub에서 삭제돼 `pip install -r requirements.txt`가 실패
+  (14:03 JST 이후 Daily Screener·Desk Brief 등 30~50초 만에 exit 1). 코드 변경 없이 외부 요인으로 멈춤.
+- **대체**: 리포 루트 `tradingview_screener.py`(requests·pandas만 사용)가 같은 인터페이스
+  `Query().set_markets().select().where().limit().get_scanner_data()`·`col()`를 직접 구현. 기존 import는 그대로.
+  `requirements.txt`에서 패키지 제거.
+- **일본 신용잔고 복구**: JPX가 「銘柄別信用取引残高」를 주간 `syumatsu*.pdf` → **일별** `YYYYMMDD_mtall.pdf`로 변경
+  (10월부터 0종목으로 조용히 실패하던 상태). `supply.py`가 새 형식을 먼저 찾고 옛 형식은 폴백. 500종목 미만이면 실패로 기록.
+  증감(Δ)은 전주비 → **전일비**로 의미가 바뀜(도움말·데이터 기준 표기 수정).
+- **한국 실시간 시세 복구**: 행 배열용 `_num(d, col)`이 네이버 파서의 `_num(v)`를 덮어써 네이버 오버레이가 실패하던 문제 → `_rnum`으로 분리.
