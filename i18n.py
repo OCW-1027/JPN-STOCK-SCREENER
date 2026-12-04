@@ -64,6 +64,9 @@ UI = {
         tab_mine="내 종목", c_star_p="등록가", c_star_r="등록후", star_exp="내보내기", star_imp="가져오기",
         star_imported="{n}종목을 가져왔습니다",
         link_copy="현재 화면 링크", link_copied="복사됨 ✓", nav_macro="📊 마켓 지표",
+        # 모바일 상단 메뉴(6칸 × 2줄)용 짧은 이름 — 4글자 이내
+        nav_macro_s="마켓지표", nav_study_s="연상사고", nav_dash_s="글로벌", nav_rank_s="순위추이", nav_bt_s="성과분석",
+        nav_brief="📋 브리프", nav_brief_s="브리프",
         wl_sel="선택 {n}종목 담기", wl_dl="관심종목 내보내기", wl_all="필터 전체 담기",
         wl_clear="선택 해제", wl_hint="체크 → 내보내기 → 트레이딩뷰 관심목록에서 가져오기",
         foot_toggle="시그널 판정 기준 자세히 보기",
@@ -166,6 +169,8 @@ UI = {
         tab_mine="マイ銘柄", c_star_p="登録価格", c_star_r="登録後", star_exp="書き出し", star_imp="読み込み",
         star_imported="{n}銘柄を読み込みました",
         link_copy="現在の画面リンク", link_copied="コピー済 ✓", nav_macro="📊 マーケット指標",
+        nav_macro_s="市場指標", nav_study_s="連想思考", nav_dash_s="世界指標", nav_rank_s="順位推移", nav_bt_s="成績分析",
+        nav_brief="📋 ブリーフ", nav_brief_s="ブリーフ",
         wl_sel="選択 {n}銘柄", wl_dl="ウォッチリスト書き出し", wl_all="絞込み全件を選択",
         wl_clear="選択解除", wl_hint="チェック → 書き出し → TradingViewのウォッチリストへインポート",
         foot_toggle="シグナル判定基準を詳しく見る",
@@ -671,8 +676,10 @@ BTC_LABEL = {"ko": "₿ BTC 데스크", "ja": "₿ BTCデスク"}
 
 def btc_link(lang, cls="btc"):
     """상단바에 넣을 앵커 태그."""
+    # 메인 화면 모바일 메뉴에서는 .bl(글자)을 숨기고 "₿ $가격"만 보인다. 서브페이지는 .bl 규칙이 없어 그대로.
+    sym, txt = BTC_LABEL[lang].split(" ", 1)
     return (f'<a href="{BTC_URL}" target="_blank" rel="noopener" class="{cls}">'
-            f'{BTC_LABEL[lang]} <b id="btcNav">—</b></a>')
+            f'{sym} <span class="bl">{txt} </span><b id="btcNav">—</b></a>')
 
 
 BTC_CSS = """

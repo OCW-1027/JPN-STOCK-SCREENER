@@ -18,6 +18,7 @@ GitHub Pages와 Cloudflare Pages(gh-pages 브랜치)에 동시 배포한다.
 | `supply_kr.py` | 한국 수급: 네이버 투자자별 매매 → `supply/kr.json` | 종목당 1회 호출, 21분 소요 |
 | `supply_us.py` | 미국 수급: FINRA 일별 공매도 + 나스닥 SI → `supply/us.json` | |
 | `profiles.py` | 회사 소개문 수집 (야후) → `profiles/` | 250건/일, 40분 소요 |
+| `histfmt.py` | 종가 스냅샷 저장 형식 — 안 읽는 열 제외(`DROP`) + 자릿수 반올림(`RULES`). `screener.py`가 저장할 때 호출 | history에서 **새 열을 읽게 되면 `DROP`에 없는지 확인**. 종가·고가·저가는 반올림하지 않는다 |
 | `backtest.py` | history/ 스냅샷으로 시그널별 +1/+5/+20일 성과 → `/backtest/` | |
 | `ranking.py` | 거래대금·시총 상위 100위 순위 추이 → `/ranking/` | |
 | `brief.py` | 운용 데스크 브리프 → `/brief/`. 상세에 **포지션 계산기**(계좌·리스크%·손절→수량, 단원주·갭·기대값)와 테크니컬 레벨 14종 | 계산기 데이터는 스냅샷의 ATR·SMA50·BB·Ichimoku·Pivot·ADX·Stoch (2026-09-30 이후 스냅샷) |
@@ -48,6 +49,9 @@ GitHub Pages와 Cloudflare Pages(gh-pages 브랜치)에 동시 배포한다.
 
 ## 데이터 흐름의 함정
 
+- **history 스냅샷은 한 번 커밋하면 git에 영구히 남는다** (지워도 리포 크기는 안 줄어든다). 2026-12-05부터 `histfmt.py`로
+  줄여서 저장(하루 9MB → 약 3MB, 111열 안팎). 그 전 파일은 163열 원본 형식 그대로이고, 읽는 코드는 두 형식을 모두 읽는다.
+  화면용 열을 늘릴 때 스냅샷 크기도 같이 늘어나는지 로그의 "스냅샷 저장: … (N MB · N열)"로 확인할 것.
 - **종가판 판정**: 16:30~17:59 JST(일·한), 06:30~07:59(미). `history/{m}/{date}.csv.gz`가 이미
   있으면 건너뜀. 수급 수집은 `HM`(종가판 플래그)과 분리돼 있음 — 파일에 오늘 날짜가 있는지로 판정.
 - **네이버·KRX는 개발 컨테이너에서 403**이지만 GitHub Actions에서는 열린다. 로컬 실패 ≠ 실제 실패.

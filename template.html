@@ -33,6 +33,7 @@
   .lang a.dash{color:var(--teal);border-color:rgba(45,212,191,.45);background:var(--surface2)}
   .lang a.dash:hover{background:var(--teal);color:#062a26}
   .lang a:hover,.mnav a:hover{color:var(--text)}
+  .topbar .ls{display:none}   /* 모바일용 짧은 메뉴 이름 */
 
   header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:10px}
   h1{font-size:18px;font-weight:800;letter-spacing:-.03em}
@@ -270,13 +271,13 @@
   @media(max-width:760px){
     body{padding:10px 8px 30px;font-size:12.5px;overflow-x:hidden}
     .xscroll,.tblwrap{width:calc(100vw - 16px);max-width:calc(100vw - 16px)}
-    /* 상단 메뉴: 모바일에서 4줄로 쌓여 화면 1/4을 차지하던 것을 가로 스크롤 1줄로 */
-    .topbar{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;
-      -webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent);padding-right:24px}
-    .topbar::-webkit-scrollbar{display:none}
-    .mnav,.lang{flex:0 0 auto;flex-wrap:nowrap}
-    .lang{margin-left:0;width:auto}
-    .lang a,.mnav a{padding:5px 9px;font-size:11.5px;white-space:nowrap}
+    /* 상단 메뉴: 모바일에서는 6칸 × 2줄 격자 + 짧은 이름(.ls). 4줄로 쌓이면 첫 화면의 1/4을 차지한다 */
+    .topbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+    .mnav,.lang{display:contents}
+    .mnav a,.lang a{padding:6px 2px;font-size:min(11px,2.9vw);text-align:center;overflow:hidden;border-radius:9px;letter-spacing:-.02em}
+    .lang a.btc{grid-column:span 2}
+    .topbar .lf,.topbar .bl{display:none}
+    .topbar .ls{display:inline}
     .idxstrip,.tabs,.strip,.sigchips{max-width:calc(100vw - 16px)}
     .topbar,header,.tabs,.controls,.wlbar,.strip-wrap{max-width:100%}
     .idxstrip,.tabs,.strip{-webkit-overflow-scrolling:touch}

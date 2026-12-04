@@ -1197,8 +1197,14 @@ def build_market(mkey, template, out_dir, generated, indices=None):
         hist = BASE / "history" / mkey
         hist.mkdir(parents=True, exist_ok=True)
         stamp = datetime.now(JST).strftime("%Y-%m-%d")
-        df.to_csv(hist / f"{stamp}.csv.gz", index=False, encoding="utf-8")
-        print(f"  [{mkey}] 스냅샷 저장: history/{mkey}/{stamp}.csv.gz")
+        # 저장용으로 줄인다(안 읽는 열 제외 + 자릿수 반올림) — 규칙은 histfmt.py. 실패하면 예전처럼 통째로 저장.
+        try:
+            import histfmt
+            nbytes, ncols = histfmt.save(df, hist / f"{stamp}.csv.gz")
+            print(f"  [{mkey}] 스냅샷 저장: history/{mkey}/{stamp}.csv.gz ({nbytes / 1e6:.2f}MB · {ncols}열)")
+        except Exception as e:  # noqa: BLE001
+            df.to_csv(hist / f"{stamp}.csv.gz", index=False, encoding="utf-8")
+            print(f"  [{mkey}] 스냅샷 저장(줄이기 실패 → 원본 형식): {type(e).__name__}: {str(e)[:80]}")
 
     for lang in ("ko", "ja"):
         d = df.copy()
@@ -1258,16 +1264,18 @@ def build_market(mkey, template, out_dir, generated, indices=None):
         # 일본어 화면에서는 마켓 지표도 일본어로 열리게 ?lang=ja 를 붙인다
         macro_url = ("https://daiji-data.streamlit.app/"
                      if lang == "ko" else "https://daiji-data.streamlit.app/?lang=ja")
+        def _nl(key):   # 데스크톱은 긴 이름(.lf), 모바일은 짧은 이름(.ls)
+            return f'<span class="lf">{L[key]}</span><span class="ls">{L[key + "_s"]}</span>'
         extra_nav = (f'<a href="{macro_url}" target="_blank" rel="noopener" '
-                     f'class="macro">{L["nav_macro"]}</a>'
+                     f'class="macro">{_nl("nav_macro")}</a>'
                      f'<a href="{study_url}" target="_blank" rel="noopener" '
-                     f'class="study">{L["nav_study"]}</a>'
+                     f'class="study">{_nl("nav_study")}</a>'
                      f'<a href="{dash_url}" target="_blank" rel="noopener" '
-                     f'class="dash">{L["nav_dash"]}</a>'
+                     f'class="dash">{_nl("nav_dash")}</a>'
                      + i18n.btc_link(lang) +
-                     f'<a href="../ranking/index.html">{L["nav_rank"]}</a>'
-                     f'<a href="../backtest/index.html">{L["nav_bt"]}</a>'
-                     f'<a href="../brief/index.html">{"📋 브리프" if lang == "ko" else "📋 ブリーフ"}</a>')
+                     f'<a href="../ranking/index.html">{_nl("nav_rank")}</a>'
+                     f'<a href="../backtest/index.html">{_nl("nav_bt")}</a>'
+                     f'<a href="../brief/index.html">{_nl("nav_brief")}</a>')
         html = template
         for k, v in {
             "__HTML_LANG__": lang, "__PAGE_TITLE__": mc["page_title"],
