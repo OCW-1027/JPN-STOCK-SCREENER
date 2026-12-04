@@ -57,7 +57,7 @@ GROUPS = [("grp_short", "단기(아무거나)", "s"), ("grp_long", "중장기(�
 def load_snapshots(m):
     """날짜순 스냅샷 로드 + 휴장일(가격 미변동) 제거."""
     files = sorted(glob.glob(str(BASE / "history" / m / "*.csv.gz")))
-    snaps, prev_close = [], None
+    snaps, prev_close, last_seen = [], None, None
     for f in files:
         date = Path(f).name.replace(".csv.gz", "")
         try:
@@ -73,7 +73,20 @@ def load_snapshots(m):
                 same = (df.loc[common, "close"] == prev_close.loc[common]).mean()
                 if same > 0.97:      # 휴장일 스냅샷
                     continue
+        # 액면분할·병합(주식 수 변경)일 감지 — 하루 가격비가 정수배(2·3·4·5·10…) 또는 그 역수에 가깝고
+        # 변동폭이 큰 종목. 9/29(일본 10/1 분할 권리락) 같은 날 -70~-90% '수익률'이 섞여 평균을 왜곡했다.
+        # 거래정지(한국 병합 등)로 며칠 빠졌다 돌아온 종목도 잡도록 '마지막으로 본 종가'와 비교한다.
+        ca = set()
+        if last_seen is not None:
+            common = df.index.intersection(last_seen.index)
+            ratio = (df.loc[common, "close"] / last_seen.loc[common]).replace([float("inf")], float("nan")).dropna()
+            for code, r in ratio[(ratio >= 1.8) | (ratio <= 0.56)].items():
+                k = round(r) if r > 1 else round(1 / r)
+                if k >= 2 and abs((r / k if r > 1 else r * k) - 1) <= 0.08:
+                    ca.add(code)
         prev_close = df["close"]
+        last_seen = df["close"] if last_seen is None else df["close"].combine_first(last_seen)
+        df.attrs["ca"] = ca
         sigcols = [c for c, _, _ in SIGNALS if c in df.columns]
         for c in sigcols:
             df[c] = df[c].fillna(False).astype(bool)
@@ -104,6 +117,10 @@ def analyze(m):
             d0, a = snaps[i]
             _, b = snaps[i + h]
             common = a.index.intersection(b.index)
+            # 보유 기간 중 분할·병합이 있었던 종목은 제외 (가격이 비교 불가)
+            ca = set().union(*(snaps[j][1].attrs.get("ca", set()) for j in range(i + 1, i + h + 1)))
+            if ca:
+                common = common.difference(pd.Index(list(ca)))
             base = a.loc[common]
             ret = (b.loc[common, "close"] / base["close"] - 1) * 100
             liq = base.get("Value.Traded", pd.Series(0, index=common)).fillna(0) >= FLOOR[m]

@@ -74,7 +74,7 @@ def load_market(m, metric="value"):
             day[code] = (rank, 0.0)
             nm = getattr(row, namecol, None) if namecol in top.columns else None
             if isinstance(nm, str) and nm.strip():
-                names.setdefault(code, nm.strip())
+                names[code] = nm.strip()   # 최신 스냅샷 이름 우선 (초기 스냅샷은 영문 description뿐이었음)
         # Value.Traded 는 컬럼명에 점이 있어 itertuples 접근이 어려움 → 직접 매핑
         vals = dict(zip(top["code"].astype(str), top[col].astype(float)))
         day = {c: (r, vals.get(c, 0.0)) for c, (r, _v) in day.items()}
@@ -280,12 +280,17 @@ function render(){
   const hint = window.innerWidth<760 ? `<div class="scrollhint">${T.scroll_hint||''}</div>` : '';
   $('#body').innerHTML=`<div class="chartbox"><div class="chartinner">${chart(M)}</div></div>${hint}
     <div class="note" style="margin-top:10px">${T.howto}</div>${table(M)}`;
+  // 차트는 오래된 날짜부터 그려지므로 처음엔 최신(오른쪽 끝)을 보여 준다. 종목 클릭 재렌더 때는 보던 위치 유지.
+  const cb=document.querySelector('.chartbox');
+  if(cb){ cb.scrollLeft = cbScroll==null ? cb.scrollWidth : cbScroll;
+          cb.addEventListener('scroll',()=>{cbScroll=cb.scrollLeft},{passive:true}); }
   document.querySelectorAll('[data-c]').forEach(el=>el.addEventListener('click',()=>{
     sel = sel===el.dataset.c ? null : el.dataset.c; render();
   }));
 }
-$('#mt').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){mkt=t.dataset.m;sel=null;render()}});
-$('#mtx').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){metric=t.dataset.x;sel=null;render()}});
+let cbScroll=null;
+$('#mt').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){mkt=t.dataset.m;sel=null;cbScroll=null;render()}});
+$('#mtx').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){metric=t.dataset.x;sel=null;cbScroll=null;render()}});
 render();
 </script>__BTC_JS__
 </body></html>"""

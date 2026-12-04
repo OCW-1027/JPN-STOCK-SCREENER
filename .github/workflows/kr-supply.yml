@@ -18,6 +18,10 @@ on:
         description: '요청 간격(초)'
         required: false
         default: '0.25'
+      force:
+        description: '오늘 이미 수집했어도 다시 수집 (true/false)'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -33,21 +37,47 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # daily.yml 종가판이 16:3x에 이 워크플로를 호출하고, 예약(cron)도 늦게 한 번 더 들어온다.
+      # 오늘 장 마감(15:30 KST) 뒤에 이미 수집했으면 건너뛴다. 장 마감 전 수집분은 다시 받는다.
+      - name: 오늘 수집 여부 확인
+        id: gate
+        env:
+          FORCE: ${{ github.event.inputs.force || 'false' }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, datetime as dt, os
+          now = dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
+          skip = False
+          try:
+              a = json.load(open("supply/kr.json"))["meta"]["asof"]     # 'YYYY-MM-DD HH:MM JST'
+              d, t = a.split()[:2]
+              skip = d == now.strftime("%Y-%m-%d") and t >= "15:40"
+          except Exception:
+              pass
+          if os.environ.get("FORCE") == "true":
+              skip = False
+          print(f"skip={'true' if skip else 'false'}")
+          PY
+
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != 'true'
         with:
           python-version: '3.12'
           cache: 'pip'
 
       - name: Install deps
+        if: steps.gate.outputs.skip != 'true'
         run: pip install -r requirements.txt
 
       - name: 한국 투자자별 매매동향 수집
+        if: steps.gate.outputs.skip != 'true'
         run: python supply_kr.py
         env:
           KR_LIMIT: ${{ github.event.inputs.limit || '0' }}
           KR_SLEEP: ${{ github.event.inputs.sleep || '0.25' }}
 
       - name: supply 커밋
+        if: steps.gate.outputs.skip != 'true'
         run: |
           # 수집 중 daily.yml이 여러 번 커밋하므로 최대 5회까지 재시도한다.
           git config user.name "screener-bot"

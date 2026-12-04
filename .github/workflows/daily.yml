@@ -221,6 +221,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run brief.yml -f market="$HM" -f date="$(TZ=Asia/Tokyo date +%Y-%m-%d)"
 
+      - name: 한국 수급 수집 요청 (일·한 종가판 직후 — GitHub cron이 5~20시간 늦게 도는 문제 회피)
+        if: contains(env.HM, 'kr')
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run kr-supply.yml
+
       - name: GitHub Pages 배포 결과 확인 (재시도까지 실패했으면 job 실패로 표시)
         if: steps.deployment.outcome == 'failure' && steps.deployment_retry.outcome != 'success'
         run: |

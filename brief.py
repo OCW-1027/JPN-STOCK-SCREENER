@@ -53,7 +53,7 @@ CFG = {
     "MAX_PER_INDUSTRY": int(os.environ.get("MAX_PER_INDUSTRY", "3")),
     "COOLDOWN_DAYS": int(os.environ.get("COOLDOWN_DAYS", "3")),
     "LLM_MODE": os.environ.get("LLM_MODE", "off").lower(),
-    "LLM_MODEL": os.environ.get("LLM_MODEL", "claude-sonnet-5"),
+    "LLM_MODEL": os.environ.get("LLM_MODEL", "claude-sonnet-5-5"),
     "LLM_MAX_SEARCH": int(os.environ.get("LLM_MAX_SEARCH", "3")),
     "BRIEF_URL": os.environ.get("BRIEF_URL", "https://stock-screener-ev3.pages.dev/brief/"),
     "OUTPUT_DIR": os.environ.get("OUTPUT_DIR", "site"),
@@ -1059,19 +1059,20 @@ function render(){
   const fu=v=>B.market==='us'?`$${v}M`:`${v}${B[UN]}`;
   $('#foot').textContent=T.foot.replace('{minval}{unit}',fu(c.MIN_VAL)).replace('{mcap}{unit}',fu(c.MIN_MCAP)).replace('{extra}',extra).replace('{maxind}',c.MAX_PER_INDUSTRY).replace('{cool}',c.COOLDOWN_DAYS);
   const ps=B.picks.filter(p=>tab==='all'||p.bucket===tab);
+  const hasLLM=B.picks.some(p=>p.llm);   // 자동 평가(LLM_MODE=api)를 켠 날만 '판단' 열 표시
   const rg=u.regime?`<div class="regime"><span class="rgb ${u.regime==='on'?'ron':u.regime==='off'?'roff':'rmid'}">${u.regime==='on'?T.rg_on:u.regime==='off'?T.rg_off:T.rg_mid}</span>
     <span class="rgi">200MA↑ <b>${u.a200}%</b></span>${u.a50!=null?`<span class="rgi">50MA↑ <b>${u.a50}%</b></span>`:''}<span class="rgi">${T.rg_nhnl} <b>${u.nh} / ${u.nl}</b></span><span class="mu" title="${T.rg_tip}">?</span></div>`:'';
   $('#app').innerHTML=rg+`<div class="funnel"><span><span class="k">${T.total}</span> <b>${u.total.toLocaleString()}</b></span><span class="k">→</span>
     <span><span class="k">${T.liquid}</span> <b>${u.liquid.toLocaleString()}</b></span><span class="k">→</span>
     <span><span class="k">${T.picks}</span> <b>${u.candidates}</b> <span class="k">(${BK.short} ${u.short} · ${BK.long} ${u.long} · ${BK.news} ${u.news})</span></span></div>
   <div class="tabs">${T.tabs.map(([k,l])=>`<div class="tab ${k===tab?'on':''}" data-t="${k}">${l}</div>`).join('')}<button class="btn" id="copyall">${T.copy_all}</button></div>
-  <div class="tw"><table><thead><tr>${T.col.map((c,i)=>`<th class="${i<3||i===5?'l':''} ${[6,8,9,10].includes(i)?'hide-m':''}">${c}</th>`).join('')}</tr></thead><tbody>
+  <div class="tw"><table><thead><tr>${T.col.slice(0,hasLLM?12:11).map((c,i)=>`<th class="${i<3||i===5?'l':''} ${[6,8,9,10].includes(i)?'hide-m':''}">${c}</th>`).join('')}</tr></thead><tbody>
   ${ps.map(p=>`<tr class="row" data-c="${p.code}"><td class="l num">${p.code}<a class="tv" href="${tvUrl(p)}" target="_blank" rel="noopener" title="TradingView">↗</a></td><td class="l">${esc(p.name)}</td><td class="l"><span class="bk ${p.bucket}">${BK[p.bucket]}</span></td>
     <td class="num">${pc(p.chg)}</td><td class="num">${n(p.score,0)}</td>
     <td class="l sg">${p.signals.map(k=>`<span class="b ${GRP[k]||'i'}">${esc(SIG[k])}</span>`).join('')}</td>
     <td class="num hide-m">${pc(p.ext200,1)}</td><td class="num">${n(p.rsi,1)}</td><td class="num hide-m">${n(p.rvol)}</td>
-    <td class="num hide-m">${n(p.val,0)}</td><td class="num hide-m">${n(p.per,1)}</td><td>${vd(p)}</td></tr>
-    ${open.has(p.code)?`<tr class="det"><td colspan="12">${detail(p)}</td></tr>`:''}`).join('')}</tbody></table></div>
+    <td class="num hide-m">${n(p.val,0)}</td><td class="num hide-m">${n(p.per,1)}</td>${hasLLM?`<td>${vd(p)}</td>`:''}</tr>
+    ${open.has(p.code)?`<tr class="det"><td colspan="${hasLLM?12:11}">${detail(p)}</td></tr>`:''}`).join('')}</tbody></table></div>
   <div class="note">${T.sub}. ${T.howto}</div>`;
 }
 document.addEventListener('click',e=>{
