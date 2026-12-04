@@ -1,0 +1,235 @@
+name: Daily Screener
+
+on:
+  schedule:
+    - cron: '3,18,33,48 0-6 * * 1-5'    # 일본·한국 장중 (09:03~15:48 JST/KST)
+    - cron: '33 7 * * 1-5'              # 일본·한국 종가판 (16:33) → history·프로필 저장
+    - cron: '3,18,33,48 13-20 * * 1-5'  # 미국 장중 (한국시간 밤 22:03~다음날 05:48)
+    - cron: '33 21 * * 1-5'             # 미국 종가판 (한국시간 아침 06:33) → history·프로필 저장
+  repository_dispatch:
+    types: [tick]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  actions: write        # 종가판 커밋 직후 brief.yml 을 workflow_dispatch 로 실행
+
+concurrency:
+  group: screener
+  cancel-in-progress: true
+
+jobs:
+  # cron-job.org 의 tick dispatch 는 주말에도 15분마다 들어온다.
+  # 휴장 중 실행은 같은 화면을 다시 만들 뿐이라 건너뛴다.
+  # 토요일 새벽(미국 금요일 장중·종가판 06:30~07:59 JST)은 살려야 하므로 토 08시부터 끊는다.
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - id: g
+        run: |
+          DOW=$(TZ=Asia/Tokyo date +%u); H=$(TZ=Asia/Tokyo date +%H)
+          GO=true
+          if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            # 휴장 구간: 토 08:00 ~ 월 08:00 JST
+            if { [ "$DOW" = 6 ] && [ "$H" -ge 8 ]; } || [ "$DOW" = 7 ] || { [ "$DOW" = 1 ] && [ "$H" -lt 8 ]; }; then
+              GO=false
+            fi
+          fi
+          echo "go=$GO" >> $GITHUB_OUTPUT
+          echo "JST 요일=$DOW ${H}시 | event=${{ github.event_name }} → go=$GO"
+
+  run:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: History target 결정 (종가 후 첫 실행 1회만 저장)
+        run: |
+          # 종가 이후 시간대 전체를 창으로 잡되, 그 날짜 파일이 이미 있으면 건너뛴다.
+          #   일본·한국: 16:30~17:59 JST / 미국: 06:30~07:59 JST
+          # → GitHub 큐 지연으로 실행이 밀려도 그날 안에 반드시 한 번은 저장됨.
+          H=$(TZ=Asia/Tokyo date +%H); M=$(TZ=Asia/Tokyo date +%M)
+          D=$(TZ=Asia/Tokyo date +%Y-%m-%d)
+          WANT=""
+          if { [ "$H" = "16" ] && [ "$M" -ge 30 ]; } || [ "$H" = "17" ]; then WANT="jp,kr"; fi
+          if { [ "$H" = "06" ] && [ "$M" -ge 30 ]; } || [ "$H" = "07" ]; then WANT="us"; fi
+          HM=""
+          for m in $(echo "$WANT" | tr ',' ' '); do
+            if [ -f "history/$m/$D.csv.gz" ]; then
+              echo "  [$m] $D 이미 저장됨 → 건너뜀"
+            else
+              HM="${HM:+$HM,}$m"
+            fi
+          done
+          echo "HM=$HM" >> $GITHUB_ENV
+          echo "JST ${H}:${M} | 대상 '${WANT}' → 저장 '${HM}'"
+
+      # 거래량 곡선은 15분마다 한 줄씩 누적되는 파일이라 실행 사이에 보관이 필요하다.
+      # 예전엔 매 실행 커밋으로 보관했지만 커밋 이력이 하루 30개씩 쌓여, 대신 Actions 캐시로 넘긴다.
+      # (캐시 → 기록 → 캐시 저장) 하고, 리포 커밋은 종가판에 하루 한 번만.
+      - name: 거래량 곡선 캐시 복원
+        uses: actions/cache/restore@v4
+        with:
+          path: volcurve
+          key: volcurve-${{ github.run_id }}
+          restore-keys: volcurve-
+
+      - name: 장중 거래량 곡선 기록 (RVOL 보정용, 실패해도 계속)
+        continue-on-error: true
+        run: python volcurve.py
+
+      - name: 거래량 곡선 캐시 저장
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: volcurve
+          key: volcurve-${{ github.run_id }}
+
+      - name: 일본 수급 데이터 (JPX 신용잔고·공매도, 하루 1회, 실패해도 계속)
+        # history 저장(HM)과 분리한다. HM은 하루 한 번만 켜지므로,
+        # 그 시점에 수집이 실패하거나 코드가 없으면 그날은 재시도 기회가 없었다.
+        # 대신 '오늘 날짜로 이미 받았는지'를 파일에서 직접 확인한다.
+        continue-on-error: true
+        run: |
+          H=$(TZ=Asia/Tokyo date +%H)
+          if [ "$H" -lt 16 ]; then echo "종가 전(${H}시) → 건너뜀"; exit 0; fi
+          TODAY=$(TZ=Asia/Tokyo date +%Y-%m-%d)
+          if [ -f supply/jp.json ] && grep -q "\"short_asof\": \"$TODAY\"" supply/jp.json; then
+            echo "$TODAY 수급 이미 수집됨 → 건너뜀"; exit 0
+          fi
+          python supply.py
+
+      # 스크리너보다 먼저 — 포지션 계산기 기대값이 backtest/results.json의 승률을 읽는다
+      - name: 시그널 성과 백테스트 (실패해도 계속)
+        continue-on-error: true
+        run: python backtest.py
+        env:
+          OUTPUT_DIR: site
+
+
+      - name: Run screener (JP + KR + US)
+        run: python screener.py
+        env:
+          OUTPUT_DIR: site
+          HISTORY_MARKETS: ${{ env.HM }}
+
+      - name: 거래대금 순위 추이 (실패해도 계속)
+        continue-on-error: true
+        run: python ranking.py
+        env:
+          OUTPUT_DIR: site
+
+      - name: 운용 데스크 브리프 페이지 (실패해도 계속)
+        continue-on-error: true
+        run: python brief.py page
+        env:
+          OUTPUT_DIR: site
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      # deploy-pages 는 GitHub artifact API 일시 장애로
+      # "No artifacts named github-pages were found" 를 내며 자주 실패한다 (11/19~21 사흘 10회).
+      # 예전엔 여기서 job 이 멈춰 아래 gh-pages 푸시(Cloudflare)·데이터 커밋(history)까지 건너뛰었다.
+      # → 실패해도 계속 진행하고 30초 뒤 1회 재시도. 둘 다 실패하면 맨 끝 단계에서 job 을 실패로 표시.
+      - name: Deploy to GitHub Pages
+        id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Pages 배포 재시도 대기
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: Deploy to GitHub Pages (재시도)
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: gh-pages 브랜치로 결과물 푸시 (Cloudflare Pages용)
+        continue-on-error: true
+        run: |
+          # site/ 내용을 gh-pages 브랜치에 통째로 덮어쓴다.
+          # 이력을 남기지 않는 단일 커밋(orphan)이라 리포가 무거워지지 않는다.
+          # 실패해도 위의 GitHub Pages 배포는 이미 끝난 상태이므로 서비스에 영향 없음.
+          cd site
+          touch .nojekyll
+          git init -q
+          git config user.name "screener-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -q -b gh-pages
+          git add -A
+          git commit -q -m "site $(TZ=Asia/Tokyo date +'%Y-%m-%d %H:%M JST')"
+          git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
+          echo "gh-pages 푸시 완료 ($(du -sh . | cut -f1))"
+
+      - name: 데이터 커밋 (history·volcurve·supply)
+        # 종가판(HM)이 아니어도 supply/ 가 갱신됐으면 커밋해야 한다.
+        # 수급 수집은 HM과 분리했으므로 커밋 조건도 분리한다.
+        # 변경분이 없으면 commit 단계에서 걸러지므로 매번 돌아도 부담이 없다.
+        run: |
+          git config user.name "screener-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add history/ supply/
+          if [ -n "$HM" ]; then git add volcurve/; fi        # 거래량 곡선은 종가판에 하루 한 번만
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "data $(TZ=Asia/Tokyo date +'%Y-%m-%d')${HM:+ ($HM)}"
+
+          # 장중엔 volcurve/ 가 수정된 채(캐시 복원분) 남아 있어 rebase가 거부된다
+          # ("cannot rebase: You have unstaged changes"). --autostash 로 잠시 치워두고 진행.
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            if git rebase --autostash origin/main; then
+              if git push origin HEAD:main; then
+                echo "push 성공 (시도 $i)"; exit 0
+              fi
+            else
+              git rebase --abort || true
+            fi
+            echo "push 실패 — 재시도 $i"
+            sleep $((i * 8))
+          done
+          echo "5회 시도 후에도 push 실패"; exit 1
+
+      - name: 운용 데스크 브리프 실행 요청 (종가판 커밋 직후 — GitHub cron 지연과 무관)
+        if: env.HM != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run brief.yml -f market="$HM" -f date="$(TZ=Asia/Tokyo date +%Y-%m-%d)"
+
+      - name: 한국 수급 수집 요청 (일·한 종가판 직후 — GitHub cron이 5~20시간 늦게 도는 문제 회피)
+        if: contains(env.HM, 'kr')
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run kr-supply.yml
+
+      - name: GitHub Pages 배포 결과 확인 (재시도까지 실패했으면 job 실패로 표시)
+        if: steps.deployment.outcome == 'failure' && steps.deployment_retry.outcome != 'success'
+        run: |
+          echo "::error::GitHub Pages 배포 2회 실패 — Cloudflare(gh-pages)와 데이터 커밋은 완료됨. 다음 실행에서 다시 배포됨."
+          exit 1
