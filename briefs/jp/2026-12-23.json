@@ -1,0 +1,4843 @@
+{
+ "date": "2026-12-23",
+ "market": "jp",
+ "generated": "2026-12-23 16:38 JST",
+ "label_ko": "🇯🇵 일본",
+ "label_ja": "🇯🇵 日本",
+ "unit_ko": "억엔",
+ "unit_ja": "億円",
+ "llm_mode": "off",
+ "baserate_days": 81,
+ "universe": {
+  "total": 3767,
+  "liquid": 995,
+  "candidates": 20,
+  "regime": "off",
+  "a200": 39.0,
+  "a50": 47.5,
+  "nh": 116,
+  "nl": 324,
+  "short": 8,
+  "long": 8,
+  "news": 4
+ },
+ "picks": [
+  {
+   "code": "8103",
+   "name": "明和産業",
+   "ticker": "TSE:8103",
+   "bucket": "short",
+   "score": 7.0,
+   "signals": [
+    "sig_spike",
+    "sig_x5",
+    "sig_x20",
+    "sig_trend",
+    "sig_macd",
+    "sig_div",
+    "sig_inflow"
+   ],
+   "baserate": {
+    "sig_spike": {
+     "5": {
+      "n": 5858,
+      "win": 38.2,
+      "avg": -1.53,
+      "med": -1.38,
+      "excess": -0.49,
+      "best": 245.9,
+      "worst": -60.0
+     },
+     "20": {
+      "n": 5046,
+      "win": 35.7,
+      "avg": -3.48,
+      "med": -2.94,
+      "excess": -1.02,
+      "best": 211.1,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 6111,
+      "win": 47.2,
+      "avg": -0.16,
+      "med": 0.0,
+      "excess": -0.08,
+      "best": 49.5,
+      "worst": -54.8
+     }
+    },
+    "sig_x5": {
+     "5": {
+      "n": 24160,
+      "win": 44.6,
+      "avg": -0.41,
+      "med": -0.41,
+      "excess": 0.08,
+      "best": 245.9,
+      "worst": -45.0
+     },
+     "20": {
+      "n": 18612,
+      "win": 38.9,
+      "avg": -2.26,
+      "med": -2.01,
+      "excess": 0.1,
+      "best": 211.1,
+      "worst": -71.2
+     },
+     "1": {
+      "n": 25574,
+      "win": 46.3,
+      "avg": -0.12,
+      "med": -0.08,
+      "excess": 0.0,
+      "best": 129.6,
+      "worst": -35.2
+     }
+    },
+    "sig_x20": {
+     "5": {
+      "n": 9767,
+      "win": 43.7,
+      "avg": -0.54,
+      "med": -0.53,
+      "excess": -0.04,
+      "best": 245.9,
+      "worst": -45.0
+     },
+     "20": {
+      "n": 7207,
+      "win": 37.7,
+      "avg": -2.13,
+      "med": -2.17,
+      "excess": 0.15,
+      "best": 211.1,
+      "worst": -71.2
+     },
+     "1": {
+      "n": 10401,
+      "win": 45.7,
+      "avg": -0.15,
+      "med": -0.12,
+      "excess": -0.01,
+      "best": 129.6,
+      "worst": -26.5
+     }
+    },
+    "sig_trend": {
+     "5": {
+      "n": 11636,
+      "win": 42.8,
+      "avg": -0.45,
+      "med": -0.59,
+      "excess": 0.3,
+      "best": 97.4,
+      "worst": -31.9
+     },
+     "20": {
+      "n": 9372,
+      "win": 37.5,
+      "avg": -1.93,
+      "med": -2.13,
+      "excess": 0.76,
+      "best": 96.7,
+      "worst": -68.3
+     },
+     "1": {
+      "n": 12269,
+      "win": 44.7,
+      "avg": -0.16,
+      "med": -0.15,
+      "excess": 0.06,
+      "best": 24.5,
+      "worst": -19.2
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 33437,
+      "win": 43.5,
+      "avg": -0.46,
+      "med": -0.51,
+      "excess": 0.15,
+      "best": 183.1,
+      "worst": -56.7
+     },
+     "20": {
+      "n": 26162,
+      "win": 40.2,
+      "avg": -1.64,
+      "med": -1.64,
+      "excess": 0.67,
+      "best": 211.1,
+      "worst": -73.8
+     },
+     "1": {
+      "n": 35448,
+      "win": 47.8,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 57.8,
+      "worst": -24.7
+     }
+    },
+    "sig_div": {
+     "5": {
+      "n": 22729,
+      "win": 45.9,
+      "avg": -0.13,
+      "med": -0.25,
+      "excess": 0.2,
+      "best": 63.3,
+      "worst": -24.2
+     },
+     "20": {
+      "n": 17541,
+      "win": 38.0,
+      "avg": -1.19,
+      "med": -1.67,
+      "excess": 0.84,
+      "best": 77.3,
+      "worst": -36.6
+     },
+     "1": {
+      "n": 24139,
+      "win": 49.3,
+      "avg": 0.02,
+      "med": 0.0,
+      "excess": 0.05,
+      "best": 37.2,
+      "worst": -18.5
+     }
+    },
+    "sig_inflow": {
+     "5": {
+      "n": 11591,
+      "win": 46.0,
+      "avg": -0.77,
+      "med": -0.32,
+      "excess": -0.25,
+      "best": 240.8,
+      "worst": -60.0
+     },
+     "20": {
+      "n": 9976,
+      "win": 43.7,
+      "avg": -2.79,
+      "med": -1.25,
+      "excess": -0.53,
+      "best": 145.8,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 12019,
+      "win": 47.8,
+      "avg": -0.18,
+      "med": 0.0,
+      "excess": -0.06,
+      "best": 49.5,
+      "worst": -35.2
+     }
+    }
+   },
+   "sector": "Distribution Services",
+   "industry": "Wholesale Distributors",
+   "segment": "프라임",
+   "close": 994.0,
+   "chg": 4.19,
+   "gap": 0.21,
+   "sma5": 972.6,
+   "sma20": 964.25,
+   "sma200": 909.05,
+   "ext200": 9.34,
+   "rsi": 56.3,
+   "macd_h": 0.87,
+   "rvol": 5.0,
+   "pw": 3.87,
+   "p1": 9.47,
+   "p3": 0.2,
+   "ytd": 4.9,
+   "pos52": 83.0,
+   "hi52": 1042.0,
+   "lo52": 752.0,
+   "val": 83.8,
+   "mcap": 329.0,
+   "per": 11.9,
+   "pbr": 0.93,
+   "eps": 83.79,
+   "roe": 8.4,
+   "eqr": 49.1,
+   "div": 4.35,
+   "rev_q": 22.8,
+   "rev_ttm": 17.3,
+   "cagr5": 5.5,
+   "eps_q": -13.5,
+   "opm": 2.1,
+   "roic": 8.2,
+   "psr": 0.24,
+   "peg": null,
+   "de": 0.06,
+   "inflow": 3.76,
+   "biz": "【特色】化学品、樹脂主体の中堅商社。炭素製品、難燃助剤などで高シェア。中国での潤滑油販売にも強み 連結事業 【連結事業】資源・環境・難燃剤・建材27(6)、石油製品関連25(2)、化学品・樹脂41(1)、自動車・電池材料8(0)",
+   "atr": 30.31,
+   "sma50": 960.72,
+   "bb_up": 1018.42,
+   "bb_lo": 910.08,
+   "adx": 13.8,
+   "stk": 40.3,
+   "std": 38.4,
+   "ich_base": 971.5,
+   "ich_conv": 982.0,
+   "ich_a": 934.5,
+   "ich_b": 952.5,
+   "piv_s1": 887.33,
+   "piv_r1": 971.33,
+   "tv_rec": 0.65,
+   "mtf": [
+    4065.0,
+    3758.0,
+    3756.0,
+    4658.0,
+    4063.0
+   ],
+   "rs": 75.0,
+   "who": [],
+   "s_pct": null,
+   "gy": 0.55,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "1518",
+   "name": "三井松島ホールディングス",
+   "ticker": "TSE:1518",
+   "bucket": "short",
+   "score": 4.0,
+   "signals": [
+    "sig_spike",
+    "sig_high",
+    "sig_gap",
+    "sig_div"
+   ],
+   "baserate": {
+    "sig_spike": {
+     "5": {
+      "n": 5858,
+      "win": 38.2,
+      "avg": -1.53,
+      "med": -1.38,
+      "excess": -0.49,
+      "best": 245.9,
+      "worst": -60.0
+     },
+     "20": {
+      "n": 5046,
+      "win": 35.7,
+      "avg": -3.48,
+      "med": -2.94,
+      "excess": -1.02,
+      "best": 211.1,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 6111,
+      "win": 47.2,
+      "avg": -0.16,
+      "med": 0.0,
+      "excess": -0.08,
+      "best": 49.5,
+      "worst": -54.8
+     }
+    },
+    "sig_high": {
+     "5": {
+      "n": 6120,
+      "win": 40.1,
+      "avg": -0.72,
+      "med": -0.59,
+      "excess": -0.03,
+      "best": 109.2,
+      "worst": -41.6
+     },
+     "20": {
+      "n": 5000,
+      "win": 38.1,
+      "avg": -2.62,
+      "med": -1.76,
+      "excess": -0.3,
+      "best": 83.5,
+      "worst": -63.1
+     },
+     "1": {
+      "n": 6410,
+      "win": 40.2,
+      "avg": -0.28,
+      "med": -0.14,
+      "excess": 0.03,
+      "best": 33.1,
+      "worst": -29.4
+     }
+    },
+    "sig_gap": {
+     "5": {
+      "n": 4348,
+      "win": 39.1,
+      "avg": -1.82,
+      "med": -1.92,
+      "excess": -1.28,
+      "best": 245.9,
+      "worst": -56.7
+     },
+     "20": {
+      "n": 3483,
+      "win": 36.6,
+      "avg": -5.09,
+      "med": -4.53,
+      "excess": -3.38,
+      "best": 197.6,
+      "worst": -73.8
+     },
+     "1": {
+      "n": 4550,
+      "win": 44.1,
+      "avg": -0.36,
+      "med": -0.45,
+      "excess": -0.08,
+      "best": 46.9,
+      "worst": -29.3
+     }
+    },
+    "sig_div": {
+     "5": {
+      "n": 22729,
+      "win": 45.9,
+      "avg": -0.13,
+      "med": -0.25,
+      "excess": 0.2,
+      "best": 63.3,
+      "worst": -24.2
+     },
+     "20": {
+      "n": 17541,
+      "win": 38.0,
+      "avg": -1.19,
+      "med": -1.67,
+      "excess": 0.84,
+      "best": 77.3,
+      "worst": -36.6
+     },
+     "1": {
+      "n": 24139,
+      "win": 49.3,
+      "avg": 0.02,
+      "med": 0.0,
+      "excess": 0.05,
+      "best": 37.2,
+      "worst": -18.5
+     }
+    }
+   },
+   "sector": "Non-Energy Minerals",
+   "industry": "Construction Materials",
+   "segment": "프라임",
+   "close": 2498.0,
+   "chg": 6.16,
+   "gap": 4.97,
+   "sma5": 2349.2,
+   "sma20": 2287.75,
+   "sma200": 1858.44,
+   "ext200": 34.41,
+   "rsi": 75.6,
+   "macd_h": 18.14,
+   "rvol": 6.36,
+   "pw": 11.67,
+   "p1": 19.98,
+   "p3": 8.94,
+   "ytd": 74.9,
+   "pos52": 97.0,
+   "hi52": 2531.0,
+   "lo52": 1316.0,
+   "val": 30.1,
+   "mcap": 913.0,
+   "per": 14.2,
+   "pbr": 1.55,
+   "eps": 175.69,
+   "roe": 11.7,
+   "eqr": 50.6,
+   "div": 4.52,
+   "rev_q": -1.6,
+   "rev_ttm": 6.8,
+   "cagr5": 2.7,
+   "eps_q": -8.8,
+   "opm": 14.0,
+   "roic": 9.9,
+   "psr": 1.73,
+   "peg": null,
+   "de": 1.01,
+   "inflow": 0.76,
+   "biz": "【特色】２３年度石炭事業撤退で事業投資会社に転換。飲料ストロー等ニッチ企業をＭ＆Ａで取り込み 連結事業 【連結事業】生活消費財41(9)、産業用製品51(15)、金融他8(40)、エネルギー‥(2026.3)",
+   "atr": 52.98,
+   "sma50": 2238.8,
+   "bb_up": 2405.15,
+   "bb_lo": 2170.35,
+   "adx": 18.7,
+   "stk": 93.3,
+   "std": 82.2,
+   "ich_base": 2305.5,
+   "ich_conv": 2375.0,
+   "ich_a": 2177.75,
+   "ich_b": 2237.5,
+   "piv_s1": 2144.0,
+   "piv_r1": 2348.0,
+   "tv_rec": 0.51,
+   "mtf": [
+    4081.0,
+    4078.0,
+    4076.0,
+    4968.0,
+    4079.0
+   ],
+   "rs": 95.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [
+    {
+     "pub": "2026-12-22 16:00",
+     "title": "ボルカノ株式会社の株式取得（子会社化）に関するお知らせ",
+     "url": "https://webapi.yanoshin.jp/rd.php?https://www.release.tdnet.info/inbs/140120261222500827.pdf",
+     "bits": 0,
+     "strong": false
+    },
+    {
+     "pub": "2026-12-22 16:00",
+     "title": "自己株式の取得枠設定に関するお知らせ",
+     "url": "https://webapi.yanoshin.jp/rd.php?https://www.release.tdnet.info/inbs/140120261222500835.pdf",
+     "bits": 16,
+     "strong": true
+    },
+    {
+     "pub": "2026-12-22 16:00",
+     "title": "株式報酬制度への追加拠出に関するお知らせ",
+     "url": "https://webapi.yanoshin.jp/rd.php?https://www.release.tdnet.info/inbs/140120261222500847.pdf",
+     "bits": 0,
+     "strong": false
+    }
+   ],
+   "llm": null
+  },
+  {
+   "code": "7746",
+   "name": "岡本硝子",
+   "ticker": "TSE:7746",
+   "bucket": "short",
+   "score": 4.0,
+   "signals": [
+    "sig_spike",
+    "sig_x5",
+    "sig_gap",
+    "sig_accel"
+   ],
+   "baserate": {
+    "sig_spike": {
+     "5": {
+      "n": 5858,
+      "win": 38.2,
+      "avg": -1.53,
+      "med": -1.38,
+      "excess": -0.49,
+      "best": 245.9,
+      "worst": -60.0
+     },
+     "20": {
+      "n": 5046,
+      "win": 35.7,
+      "avg": -3.48,
+      "med": -2.94,
+      "excess": -1.02,
+      "best": 211.1,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 6111,
+      "win": 47.2,
+      "avg": -0.16,
+      "med": 0.0,
+      "excess": -0.08,
+      "best": 49.5,
+      "worst": -54.8
+     }
+    },
+    "sig_x5": {
+     "5": {
+      "n": 24160,
+      "win": 44.6,
+      "avg": -0.41,
+      "med": -0.41,
+      "excess": 0.08,
+      "best": 245.9,
+      "worst": -45.0
+     },
+     "20": {
+      "n": 18612,
+      "win": 38.9,
+      "avg": -2.26,
+      "med": -2.01,
+      "excess": 0.1,
+      "best": 211.1,
+      "worst": -71.2
+     },
+     "1": {
+      "n": 25574,
+      "win": 46.3,
+      "avg": -0.12,
+      "med": -0.08,
+      "excess": 0.0,
+      "best": 129.6,
+      "worst": -35.2
+     }
+    },
+    "sig_gap": {
+     "5": {
+      "n": 4348,
+      "win": 39.1,
+      "avg": -1.82,
+      "med": -1.92,
+      "excess": -1.28,
+      "best": 245.9,
+      "worst": -56.7
+     },
+     "20": {
+      "n": 3483,
+      "win": 36.6,
+      "avg": -5.09,
+      "med": -4.53,
+      "excess": -3.38,
+      "best": 197.6,
+      "worst": -73.8
+     },
+     "1": {
+      "n": 4550,
+      "win": 44.1,
+      "avg": -0.36,
+      "med": -0.45,
+      "excess": -0.08,
+      "best": 46.9,
+      "worst": -29.3
+     }
+    },
+    "sig_accel": {
+     "5": {
+      "n": 47313,
+      "win": 45.5,
+      "avg": -0.47,
+      "med": -0.39,
+      "excess": 0.02,
+      "best": 117.5,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 38864,
+      "win": 40.3,
+      "avg": -2.36,
+      "med": -1.95,
+      "excess": 0.06,
+      "best": 136.2,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 49561,
+      "win": 49.0,
+      "avg": -0.08,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 39.0,
+      "worst": -70.7
+     }
+    }
+   },
+   "sector": "Process Industries",
+   "industry": "Industrial Specialties",
+   "segment": "스탠다드",
+   "close": 662.0,
+   "chg": 0.46,
+   "gap": 3.04,
+   "sma5": 652.2,
+   "sma20": 636.45,
+   "sma200": 823.49,
+   "ext200": -19.61,
+   "rsi": 51.6,
+   "macd_h": 9.65,
+   "rvol": 3.62,
+   "pw": 9.06,
+   "p1": 9.6,
+   "p3": -20.72,
+   "ytd": 75.1,
+   "pos52": 27.0,
+   "hi52": 1638.0,
+   "lo52": 300.0,
+   "val": 6.5,
+   "mcap": 204.0,
+   "per": null,
+   "pbr": 5.5,
+   "eps": -2.63,
+   "roe": -2.5,
+   "eqr": 36.0,
+   "div": 0.0,
+   "rev_q": 26.9,
+   "rev_ttm": 22.8,
+   "cagr5": 1.4,
+   "eps_q": 58.6,
+   "opm": 0.5,
+   "roic": -1.2,
+   "psr": 3.72,
+   "peg": -6.88,
+   "de": 1.32,
+   "inflow": 0.46,
+   "biz": "Okamoto Glass Co., Ltd. manufactures and sells special-purpose glass for industrial use and multi-layer film evaporation products. The company operates through Optical Business, Lighting Business, Functional Thin Film an",
+   "atr": 33.13,
+   "sma50": 702.26,
+   "bb_up": 676.43,
+   "bb_lo": 596.47,
+   "adx": 14.6,
+   "stk": 57.3,
+   "std": 51.1,
+   "ich_base": 645.0,
+   "ich_conv": 650.0,
+   "ich_a": 746.0,
+   "ich_b": 831.5,
+   "piv_s1": 551.33,
+   "piv_r1": 752.33,
+   "tv_rec": 0.09,
+   "mtf": [
+    4659.0,
+    4060.0,
+    952.0,
+    2044.0,
+    4654.0
+   ],
+   "rs": 83.0,
+   "who": [
+    [
+     "Morgan Stanley MUFG",
+     0.59,
+     -0.06
+    ]
+   ],
+   "s_pct": 0.59,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "167A",
+   "name": "リョーサン菱洋ホールディングス",
+   "ticker": "TSE:167A",
+   "bucket": "short",
+   "score": 8.0,
+   "signals": [
+    "sig_x5",
+    "sig_x20",
+    "sig_gc",
+    "sig_reclaim",
+    "sig_trend",
+    "sig_macd",
+    "sig_div",
+    "sig_accel"
+   ],
+   "baserate": {
+    "sig_x5": {
+     "5": {
+      "n": 24160,
+      "win": 44.6,
+      "avg": -0.41,
+      "med": -0.41,
+      "excess": 0.08,
+      "best": 245.9,
+      "worst": -45.0
+     },
+     "20": {
+      "n": 18612,
+      "win": 38.9,
+      "avg": -2.26,
+      "med": -2.01,
+      "excess": 0.1,
+      "best": 211.1,
+      "worst": -71.2
+     },
+     "1": {
+      "n": 25574,
+      "win": 46.3,
+      "avg": -0.12,
+      "med": -0.08,
+      "excess": 0.0,
+      "best": 129.6,
+      "worst": -35.2
+     }
+    },
+    "sig_x20": {
+     "5": {
+      "n": 9767,
+      "win": 43.7,
+      "avg": -0.54,
+      "med": -0.53,
+      "excess": -0.04,
+      "best": 245.9,
+      "worst": -45.0
+     },
+     "20": {
+      "n": 7207,
+      "win": 37.7,
+      "avg": -2.13,
+      "med": -2.17,
+      "excess": 0.15,
+      "best": 211.1,
+      "worst": -71.2
+     },
+     "1": {
+      "n": 10401,
+      "win": 45.7,
+      "avg": -0.15,
+      "med": -0.12,
+      "excess": -0.01,
+      "best": 129.6,
+      "worst": -26.5
+     }
+    },
+    "sig_gc": {
+     "5": {
+      "n": 8238,
+      "win": 47.2,
+      "avg": -0.25,
+      "med": -0.21,
+      "excess": 0.13,
+      "best": 88.9,
+      "worst": -44.6
+     },
+     "20": {
+      "n": 6871,
+      "win": 41.9,
+      "avg": -1.3,
+      "med": -1.35,
+      "excess": 0.71,
+      "best": 70.3,
+      "worst": -58.7
+     },
+     "1": {
+      "n": 8565,
+      "win": 48.6,
+      "avg": -0.05,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 24.5,
+      "worst": -21.7
+     }
+    },
+    "sig_reclaim": {
+     "5": {
+      "n": 11036,
+      "win": 47.2,
+      "avg": -0.22,
+      "med": -0.16,
+      "excess": 0.18,
+      "best": 131.9,
+      "worst": -41.3
+     },
+     "20": {
+      "n": 9085,
+      "win": 41.6,
+      "avg": -1.23,
+      "med": -1.42,
+      "excess": 0.97,
+      "best": 211.1,
+      "worst": -67.9
+     },
+     "1": {
+      "n": 11533,
+      "win": 48.6,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 49.5,
+      "worst": -26.5
+     }
+    },
+    "sig_trend": {
+     "5": {
+      "n": 11636,
+      "win": 42.8,
+      "avg": -0.45,
+      "med": -0.59,
+      "excess": 0.3,
+      "best": 97.4,
+      "worst": -31.9
+     },
+     "20": {
+      "n": 9372,
+      "win": 37.5,
+      "avg": -1.93,
+      "med": -2.13,
+      "excess": 0.76,
+      "best": 96.7,
+      "worst": -68.3
+     },
+     "1": {
+      "n": 12269,
+      "win": 44.7,
+      "avg": -0.16,
+      "med": -0.15,
+      "excess": 0.06,
+      "best": 24.5,
+      "worst": -19.2
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 33437,
+      "win": 43.5,
+      "avg": -0.46,
+      "med": -0.51,
+      "excess": 0.15,
+      "best": 183.1,
+      "worst": -56.7
+     },
+     "20": {
+      "n": 26162,
+      "win": 40.2,
+      "avg": -1.64,
+      "med": -1.64,
+      "excess": 0.67,
+      "best": 211.1,
+      "worst": -73.8
+     },
+     "1": {
+      "n": 35448,
+      "win": 47.8,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 57.8,
+      "worst": -24.7
+     }
+    },
+    "sig_div": {
+     "5": {
+      "n": 22729,
+      "win": 45.9,
+      "avg": -0.13,
+      "med": -0.25,
+      "excess": 0.2,
+      "best": 63.3,
+      "worst": -24.2
+     },
+     "20": {
+      "n": 17541,
+      "win": 38.0,
+      "avg": -1.19,
+      "med": -1.67,
+      "excess": 0.84,
+      "best": 77.3,
+      "worst": -36.6
+     },
+     "1": {
+      "n": 24139,
+      "win": 49.3,
+      "avg": 0.02,
+      "med": 0.0,
+      "excess": 0.05,
+      "best": 37.2,
+      "worst": -18.5
+     }
+    },
+    "sig_accel": {
+     "5": {
+      "n": 47313,
+      "win": 45.5,
+      "avg": -0.47,
+      "med": -0.39,
+      "excess": 0.02,
+      "best": 117.5,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 38864,
+      "win": 40.3,
+      "avg": -2.36,
+      "med": -1.95,
+      "excess": 0.06,
+      "best": 136.2,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 49561,
+      "win": 49.0,
+      "avg": -0.08,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 39.0,
+      "worst": -70.7
+     }
+    }
+   },
+   "sector": "Distribution Services",
+   "industry": "Electronics Distributors",
+   "segment": "프라임",
+   "close": 3080.0,
+   "chg": 0.82,
+   "gap": -0.16,
+   "sma5": 3071.0,
+   "sma20": 3057.95,
+   "sma200": 3003.94,
+   "ext200": 2.53,
+   "rsi": 50.5,
+   "macd_h": 8.94,
+   "rvol": 0.64,
+   "pw": 3.67,
+   "p1": 0.98,
+   "p3": -6.67,
+   "ytd": -1.9,
+   "pos52": 54.0,
+   "hi52": 3490.0,
+   "lo52": 2606.0,
+   "val": 3.3,
+   "mcap": 1113.0,
+   "per": 12.2,
+   "pbr": 0.88,
+   "eps": 251.72,
+   "roe": 7.4,
+   "eqr": 55.2,
+   "div": 4.54,
+   "rev_q": 17.0,
+   "rev_ttm": 11.2,
+   "cagr5": null,
+   "eps_q": 169.1,
+   "opm": 3.8,
+   "roic": 7.3,
+   "psr": 0.34,
+   "peg": 0.35,
+   "de": 0.27,
+   "inflow": 0.89,
+   "biz": "Ryoyo Ryosan Holdings, Inc. engages in the purchase and sale of conductors, IT products, associated solutions, and electronic components in Japan. It also offers device solutions. The company was incorporated in 2024 and",
+   "atr": 65.02,
+   "sma50": 3143.98,
+   "bb_up": 3133.85,
+   "bb_lo": 2982.05,
+   "adx": 14.0,
+   "stk": 66.5,
+   "std": 66.2,
+   "ich_base": 3040.5,
+   "ich_conv": 3020.5,
+   "ich_a": 3119.5,
+   "ich_b": 3187.0,
+   "piv_s1": 2867.67,
+   "piv_r1": 3238.67,
+   "tv_rec": 0.2,
+   "mtf": [
+    4655.0,
+    3755.0,
+    3650.0,
+    1850.0,
+    2753.0
+   ],
+   "rs": 60.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [
+    {
+     "pub": "2026-12-23 15:30",
+     "title": "連結子会社からの配当金受領に関するお知らせ",
+     "url": "https://www.release.tdnet.info/inbs/140120261223501736.pdf",
+     "bits": 0,
+     "strong": false
+    }
+   ],
+   "llm": null
+  },
+  {
+   "code": "4044",
+   "name": "セントラル硝子",
+   "ticker": "TSE:4044",
+   "bucket": "short",
+   "score": 7.0,
+   "signals": [
+    "sig_x5",
+    "sig_high",
+    "sig_trend",
+    "sig_macd",
+    "sig_value",
+    "sig_accel",
+    "sig_garp"
+   ],
+   "baserate": {
+    "sig_x5": {
+     "5": {
+      "n": 24160,
+      "win": 44.6,
+      "avg": -0.41,
+      "med": -0.41,
+      "excess": 0.08,
+      "best": 245.9,
+      "worst": -45.0
+     },
+     "20": {
+      "n": 18612,
+      "win": 38.9,
+      "avg": -2.26,
+      "med": -2.01,
+      "excess": 0.1,
+      "best": 211.1,
+      "worst": -71.2
+     },
+     "1": {
+      "n": 25574,
+      "win": 46.3,
+      "avg": -0.12,
+      "med": -0.08,
+      "excess": 0.0,
+      "best": 129.6,
+      "worst": -35.2
+     }
+    },
+    "sig_high": {
+     "5": {
+      "n": 6120,
+      "win": 40.1,
+      "avg": -0.72,
+      "med": -0.59,
+      "excess": -0.03,
+      "best": 109.2,
+      "worst": -41.6
+     },
+     "20": {
+      "n": 5000,
+      "win": 38.1,
+      "avg": -2.62,
+      "med": -1.76,
+      "excess": -0.3,
+      "best": 83.5,
+      "worst": -63.1
+     },
+     "1": {
+      "n": 6410,
+      "win": 40.2,
+      "avg": -0.28,
+      "med": -0.14,
+      "excess": 0.03,
+      "best": 33.1,
+      "worst": -29.4
+     }
+    },
+    "sig_trend": {
+     "5": {
+      "n": 11636,
+      "win": 42.8,
+      "avg": -0.45,
+      "med": -0.59,
+      "excess": 0.3,
+      "best": 97.4,
+      "worst": -31.9
+     },
+     "20": {
+      "n": 9372,
+      "win": 37.5,
+      "avg": -1.93,
+      "med": -2.13,
+      "excess": 0.76,
+      "best": 96.7,
+      "worst": -68.3
+     },
+     "1": {
+      "n": 12269,
+      "win": 44.7,
+      "avg": -0.16,
+      "med": -0.15,
+      "excess": 0.06,
+      "best": 24.5,
+      "worst": -19.2
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 33437,
+      "win": 43.5,
+      "avg": -0.46,
+      "med": -0.51,
+      "excess": 0.15,
+      "best": 183.1,
+      "worst": -56.7
+     },
+     "20": {
+      "n": 26162,
+      "win": 40.2,
+      "avg": -1.64,
+      "med": -1.64,
+      "excess": 0.67,
+      "best": 211.1,
+      "worst": -73.8
+     },
+     "1": {
+      "n": 35448,
+      "win": 47.8,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 57.8,
+      "worst": -24.7
+     }
+    },
+    "sig_value": {
+     "5": {
+      "n": 11768,
+      "win": 47.9,
+      "avg": -0.0,
+      "med": -0.14,
+      "excess": 0.19,
+      "best": 36.7,
+      "worst": -71.8
+     },
+     "20": {
+      "n": 8822,
+      "win": 40.0,
+      "avg": -1.13,
+      "med": -1.64,
+      "excess": 0.64,
+      "best": 47.4,
+      "worst": -45.6
+     },
+     "1": {
+      "n": 12543,
+      "win": 51.7,
+      "avg": 0.07,
+      "med": 0.1,
+      "excess": 0.04,
+      "best": 28.4,
+      "worst": -70.7
+     }
+    },
+    "sig_accel": {
+     "5": {
+      "n": 47313,
+      "win": 45.5,
+      "avg": -0.47,
+      "med": -0.39,
+      "excess": 0.02,
+      "best": 117.5,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 38864,
+      "win": 40.3,
+      "avg": -2.36,
+      "med": -1.95,
+      "excess": 0.06,
+      "best": 136.2,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 49561,
+      "win": 49.0,
+      "avg": -0.08,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 39.0,
+      "worst": -70.7
+     }
+    },
+    "sig_garp": {
+     "5": {
+      "n": 27142,
+      "win": 46.7,
+      "avg": -0.35,
+      "med": -0.27,
+      "excess": 0.07,
+      "best": 88.9,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 21561,
+      "win": 41.9,
+      "avg": -2.06,
+      "med": -1.62,
+      "excess": 0.15,
+      "best": 70.3,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 28623,
+      "win": 49.8,
+      "avg": -0.05,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 26.1,
+      "worst": -70.7
+     }
+    }
+   },
+   "sector": "Process Industries",
+   "industry": "Industrial Specialties",
+   "segment": "프라임",
+   "close": 5080.0,
+   "chg": 0.2,
+   "gap": 0.2,
+   "sma5": 5066.0,
+   "sma20": 4857.75,
+   "sma200": 4329.98,
+   "ext200": 17.32,
+   "rsi": 65.8,
+   "macd_h": 18.42,
+   "rvol": 0.82,
+   "pw": 5.72,
+   "p1": 16.11,
+   "p3": 11.89,
+   "ytd": 45.8,
+   "pos52": 94.0,
+   "hi52": 5180.0,
+   "lo52": 3445.0,
+   "val": 4.3,
+   "mcap": 1259.0,
+   "per": 9.3,
+   "pbr": 0.95,
+   "eps": 544.46,
+   "roe": 10.8,
+   "eqr": 63.9,
+   "div": 3.35,
+   "rev_q": 25.9,
+   "rev_ttm": 10.4,
+   "cagr5": -5.4,
+   "eps_q": 158.8,
+   "opm": 10.8,
+   "roic": 9.3,
+   "psr": 0.87,
+   "peg": 0.06,
+   "de": 0.2,
+   "inflow": 1.04,
+   "biz": "Central Glass Co., Ltd., together with its subsidiaries, engages in the chemical and glass businesses in Japan, Asia, Europe, and internationally. The company offers glass and automotive products, electronic materials, s",
+   "atr": 142.23,
+   "sma50": 4619.9,
+   "bb_up": 5193.09,
+   "bb_lo": 4522.41,
+   "adx": 19.2,
+   "stk": 80.3,
+   "std": 85.8,
+   "ich_base": 4725.0,
+   "ich_conv": 4970.0,
+   "ich_a": 4457.5,
+   "ich_b": 4457.5,
+   "piv_s1": 4176.67,
+   "piv_r1": 5041.67,
+   "tv_rec": 0.4,
+   "mtf": [
+    4655.0,
+    4061.0,
+    4066.0,
+    4062.0,
+    4070.0
+   ],
+   "rs": 91.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "2395",
+   "name": "新日本科学",
+   "ticker": "TSE:2395",
+   "bucket": "short",
+   "score": 6.0,
+   "signals": [
+    "sig_spike",
+    "sig_x5",
+    "sig_reclaim",
+    "sig_div",
+    "sig_accel",
+    "sig_garp"
+   ],
+   "baserate": {
+    "sig_spike": {
+     "5": {
+      "n": 5858,
+      "win": 38.2,
+      "avg": -1.53,
+      "med": -1.38,
+      "excess": -0.49,
+      "best": 245.9,
+      "worst": -60.0
+     },
+     "20": {
+      "n": 5046,
+      "win": 35.7,
+      "avg": -3.48,
+      "med": -2.94,
+      "excess": -1.02,
+      "best": 211.1,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 6111,
+      "win": 47.2,
+      "avg": -0.16,
+      "med": 0.0,
+      "excess": -0.08,
+      "best": 49.5,
+      "worst": -54.8
+     }
+    },
+    "sig_x5": {
+     "5": {
+      "n": 24160,
+      "win": 44.6,
+      "avg": -0.41,
+      "med": -0.41,
+      "excess": 0.08,
+      "best": 245.9,
+      "worst": -45.0
+     },
+     "20": {
+      "n": 18612,
+      "win": 38.9,
+      "avg": -2.26,
+      "med": -2.01,
+      "excess": 0.1,
+      "best": 211.1,
+      "worst": -71.2
+     },
+     "1": {
+      "n": 25574,
+      "win": 46.3,
+      "avg": -0.12,
+      "med": -0.08,
+      "excess": 0.0,
+      "best": 129.6,
+      "worst": -35.2
+     }
+    },
+    "sig_reclaim": {
+     "5": {
+      "n": 11036,
+      "win": 47.2,
+      "avg": -0.22,
+      "med": -0.16,
+      "excess": 0.18,
+      "best": 131.9,
+      "worst": -41.3
+     },
+     "20": {
+      "n": 9085,
+      "win": 41.6,
+      "avg": -1.23,
+      "med": -1.42,
+      "excess": 0.97,
+      "best": 211.1,
+      "worst": -67.9
+     },
+     "1": {
+      "n": 11533,
+      "win": 48.6,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 49.5,
+      "worst": -26.5
+     }
+    },
+    "sig_div": {
+     "5": {
+      "n": 22729,
+      "win": 45.9,
+      "avg": -0.13,
+      "med": -0.25,
+      "excess": 0.2,
+      "best": 63.3,
+      "worst": -24.2
+     },
+     "20": {
+      "n": 17541,
+      "win": 38.0,
+      "avg": -1.19,
+      "med": -1.67,
+      "excess": 0.84,
+      "best": 77.3,
+      "worst": -36.6
+     },
+     "1": {
+      "n": 24139,
+      "win": 49.3,
+      "avg": 0.02,
+      "med": 0.0,
+      "excess": 0.05,
+      "best": 37.2,
+      "worst": -18.5
+     }
+    },
+    "sig_accel": {
+     "5": {
+      "n": 47313,
+      "win": 45.5,
+      "avg": -0.47,
+      "med": -0.39,
+      "excess": 0.02,
+      "best": 117.5,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 38864,
+      "win": 40.3,
+      "avg": -2.36,
+      "med": -1.95,
+      "excess": 0.06,
+      "best": 136.2,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 49561,
+      "win": 49.0,
+      "avg": -0.08,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 39.0,
+      "worst": -70.7
+     }
+    },
+    "sig_garp": {
+     "5": {
+      "n": 27142,
+      "win": 46.7,
+      "avg": -0.35,
+      "med": -0.27,
+      "excess": 0.07,
+      "best": 88.9,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 21561,
+      "win": 41.9,
+      "avg": -2.06,
+      "med": -1.62,
+      "excess": 0.15,
+      "best": 70.3,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 28623,
+      "win": 49.8,
+      "avg": -0.05,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 26.1,
+      "worst": -70.7
+     }
+    }
+   },
+   "sector": "Commercial Services",
+   "industry": "Miscellaneous Commercial Services",
+   "segment": "프라임",
+   "close": 1384.0,
+   "chg": 13.72,
+   "gap": 0.9,
+   "sma5": 1228.8,
+   "sma20": 1153.85,
+   "sma200": 1325.46,
+   "ext200": 4.42,
+   "rsi": 71.5,
+   "macd_h": 29.63,
+   "rvol": 10.6,
+   "pw": 21.19,
+   "p1": 24.13,
+   "p3": 3.28,
+   "ytd": -18.0,
+   "pos52": 44.0,
+   "hi52": 1790.0,
+   "lo52": 1067.0,
+   "val": 31.5,
+   "mcap": 505.0,
+   "per": 10.1,
+   "pbr": 1.46,
+   "eps": 137.0,
+   "roe": 14.8,
+   "eqr": 43.7,
+   "div": 4.12,
+   "rev_q": 17.0,
+   "rev_ttm": 1.9,
+   "cagr5": 16.6,
+   "eps_q": 41.6,
+   "opm": 11.8,
+   "roic": 8.7,
+   "psr": 1.77,
+   "peg": 0.39,
+   "de": 1.24,
+   "inflow": 0.56,
+   "biz": "【特色】非臨床試験受託の最大手。臨床試験、医療機関支援も展開。米国市場は回復途上。経鼻薬も本腰 連結事業 【連結事業】ＣＲＯ96(22)、トランスレーショナルリサーチ0(-3723)、メディポリス2(-8)、米国不動産1(-1)、他1(1)",
+   "atr": 48.56,
+   "sma50": 1276.12,
+   "bb_up": 1279.1,
+   "bb_lo": 1028.6,
+   "adx": 23.1,
+   "stk": 94.1,
+   "std": 94.1,
+   "ich_base": 1237.5,
+   "ich_conv": 1257.5,
+   "ich_a": 1352.25,
+   "ich_b": 1360.5,
+   "piv_s1": 925.67,
+   "piv_r1": 1372.67,
+   "tv_rec": 0.69,
+   "mtf": [
+    4093.0,
+    4085.0,
+    4072.0,
+    4654.0,
+    2048.0
+   ],
+   "rs": 69.0,
+   "who": [
+    [
+     "JPMorgan Japan",
+     1.0,
+     0.09
+    ]
+   ],
+   "s_pct": 1.0,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "6627",
+   "name": "テラプローブ",
+   "ticker": "TSE:6627",
+   "bucket": "short",
+   "score": 5.0,
+   "signals": [
+    "sig_spike",
+    "sig_gap",
+    "sig_growth",
+    "sig_accel",
+    "sig_garp"
+   ],
+   "baserate": {
+    "sig_spike": {
+     "5": {
+      "n": 5858,
+      "win": 38.2,
+      "avg": -1.53,
+      "med": -1.38,
+      "excess": -0.49,
+      "best": 245.9,
+      "worst": -60.0
+     },
+     "20": {
+      "n": 5046,
+      "win": 35.7,
+      "avg": -3.48,
+      "med": -2.94,
+      "excess": -1.02,
+      "best": 211.1,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 6111,
+      "win": 47.2,
+      "avg": -0.16,
+      "med": 0.0,
+      "excess": -0.08,
+      "best": 49.5,
+      "worst": -54.8
+     }
+    },
+    "sig_gap": {
+     "5": {
+      "n": 4348,
+      "win": 39.1,
+      "avg": -1.82,
+      "med": -1.92,
+      "excess": -1.28,
+      "best": 245.9,
+      "worst": -56.7
+     },
+     "20": {
+      "n": 3483,
+      "win": 36.6,
+      "avg": -5.09,
+      "med": -4.53,
+      "excess": -3.38,
+      "best": 197.6,
+      "worst": -73.8
+     },
+     "1": {
+      "n": 4550,
+      "win": 44.1,
+      "avg": -0.36,
+      "med": -0.45,
+      "excess": -0.08,
+      "best": 46.9,
+      "worst": -29.3
+     }
+    },
+    "sig_growth": {
+     "5": {
+      "n": 15365,
+      "win": 44.3,
+      "avg": -0.81,
+      "med": -0.63,
+      "excess": -0.37,
+      "best": 79.2,
+      "worst": -60.0
+     },
+     "20": {
+      "n": 12286,
+      "win": 37.0,
+      "avg": -3.96,
+      "med": -3.6,
+      "excess": -1.68,
+      "best": 80.2,
+      "worst": -73.8
+     },
+     "1": {
+      "n": 16215,
+      "win": 47.4,
+      "avg": -0.16,
+      "med": -0.04,
+      "excess": -0.08,
+      "best": 33.8,
+      "worst": -25.2
+     }
+    },
+    "sig_accel": {
+     "5": {
+      "n": 47313,
+      "win": 45.5,
+      "avg": -0.47,
+      "med": -0.39,
+      "excess": 0.02,
+      "best": 117.5,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 38864,
+      "win": 40.3,
+      "avg": -2.36,
+      "med": -1.95,
+      "excess": 0.06,
+      "best": 136.2,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 49561,
+      "win": 49.0,
+      "avg": -0.08,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 39.0,
+      "worst": -70.7
+     }
+    },
+    "sig_garp": {
+     "5": {
+      "n": 27142,
+      "win": 46.7,
+      "avg": -0.35,
+      "med": -0.27,
+      "excess": 0.07,
+      "best": 88.9,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 21561,
+      "win": 41.9,
+      "avg": -2.06,
+      "med": -1.62,
+      "excess": 0.15,
+      "best": 70.3,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 28623,
+      "win": 49.8,
+      "avg": -0.05,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 26.1,
+      "worst": -70.7
+     }
+    }
+   },
+   "sector": "Commercial Services",
+   "industry": "Miscellaneous Commercial Services",
+   "segment": "스탠다드",
+   "close": 1607.0,
+   "chg": 6.42,
+   "gap": 3.64,
+   "sma5": 1522.2,
+   "sma20": 1445.65,
+   "sma200": 2025.08,
+   "ext200": -20.64,
+   "rsi": 57.0,
+   "macd_h": 34.35,
+   "rvol": 2.79,
+   "pw": 23.05,
+   "p1": 29.28,
+   "p3": -32.19,
+   "ytd": 26.1,
+   "pos52": 25.0,
+   "hi52": 2992.0,
+   "lo52": 1134.0,
+   "val": 17.9,
+   "mcap": 693.0,
+   "per": 12.3,
+   "pbr": 1.66,
+   "eps": 130.74,
+   "roe": 14.4,
+   "eqr": 68.1,
+   "div": 1.47,
+   "rev_q": 53.5,
+   "rev_ttm": 43.8,
+   "cagr5": 17.9,
+   "eps_q": 130.8,
+   "opm": 27.1,
+   "roic": 8.4,
+   "psr": 1.75,
+   "peg": 0.13,
+   "de": 1.07,
+   "inflow": 0.63,
+   "biz": "Tera Probe, Inc. engages in the wafer testing, final testing, testing technology development, and worker dispatching businesses in Japan, Taiwan, Asia, North America, and Europe. It provides wafer test and final test ser",
+   "atr": 123.02,
+   "sma50": 1596.0,
+   "bb_up": 1621.21,
+   "bb_lo": 1270.09,
+   "adx": 13.7,
+   "stk": 66.8,
+   "std": 59.7,
+   "ich_base": 1398.5,
+   "ich_conv": 1467.0,
+   "ich_a": 1693.25,
+   "ich_b": 1954.0,
+   "piv_s1": 1122.33,
+   "piv_r1": 1805.33,
+   "tv_rec": 0.22,
+   "mtf": [
+    4064.0,
+    4064.0,
+    3657.0,
+    2046.0,
+    4552.0
+   ],
+   "rs": 12.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "8918",
+   "name": "ランド",
+   "ticker": "TSE:8918",
+   "bucket": "short",
+   "score": 5.0,
+   "signals": [
+    "sig_x5",
+    "sig_x20",
+    "sig_macd",
+    "sig_growth",
+    "sig_accel"
+   ],
+   "baserate": {
+    "sig_x5": {
+     "5": {
+      "n": 24160,
+      "win": 44.6,
+      "avg": -0.41,
+      "med": -0.41,
+      "excess": 0.08,
+      "best": 245.9,
+      "worst": -45.0
+     },
+     "20": {
+      "n": 18612,
+      "win": 38.9,
+      "avg": -2.26,
+      "med": -2.01,
+      "excess": 0.1,
+      "best": 211.1,
+      "worst": -71.2
+     },
+     "1": {
+      "n": 25574,
+      "win": 46.3,
+      "avg": -0.12,
+      "med": -0.08,
+      "excess": 0.0,
+      "best": 129.6,
+      "worst": -35.2
+     }
+    },
+    "sig_x20": {
+     "5": {
+      "n": 9767,
+      "win": 43.7,
+      "avg": -0.54,
+      "med": -0.53,
+      "excess": -0.04,
+      "best": 245.9,
+      "worst": -45.0
+     },
+     "20": {
+      "n": 7207,
+      "win": 37.7,
+      "avg": -2.13,
+      "med": -2.17,
+      "excess": 0.15,
+      "best": 211.1,
+      "worst": -71.2
+     },
+     "1": {
+      "n": 10401,
+      "win": 45.7,
+      "avg": -0.15,
+      "med": -0.12,
+      "excess": -0.01,
+      "best": 129.6,
+      "worst": -26.5
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 33437,
+      "win": 43.5,
+      "avg": -0.46,
+      "med": -0.51,
+      "excess": 0.15,
+      "best": 183.1,
+      "worst": -56.7
+     },
+     "20": {
+      "n": 26162,
+      "win": 40.2,
+      "avg": -1.64,
+      "med": -1.64,
+      "excess": 0.67,
+      "best": 211.1,
+      "worst": -73.8
+     },
+     "1": {
+      "n": 35448,
+      "win": 47.8,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 57.8,
+      "worst": -24.7
+     }
+    },
+    "sig_growth": {
+     "5": {
+      "n": 15365,
+      "win": 44.3,
+      "avg": -0.81,
+      "med": -0.63,
+      "excess": -0.37,
+      "best": 79.2,
+      "worst": -60.0
+     },
+     "20": {
+      "n": 12286,
+      "win": 37.0,
+      "avg": -3.96,
+      "med": -3.6,
+      "excess": -1.68,
+      "best": 80.2,
+      "worst": -73.8
+     },
+     "1": {
+      "n": 16215,
+      "win": 47.4,
+      "avg": -0.16,
+      "med": -0.04,
+      "excess": -0.08,
+      "best": 33.8,
+      "worst": -25.2
+     }
+    },
+    "sig_accel": {
+     "5": {
+      "n": 47313,
+      "win": 45.5,
+      "avg": -0.47,
+      "med": -0.39,
+      "excess": 0.02,
+      "best": 117.5,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 38864,
+      "win": 40.3,
+      "avg": -2.36,
+      "med": -1.95,
+      "excess": 0.06,
+      "best": 136.2,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 49561,
+      "win": 49.0,
+      "avg": -0.08,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 39.0,
+      "worst": -70.7
+     }
+    }
+   },
+   "sector": "Finance",
+   "industry": "Real Estate Development",
+   "segment": "스탠다드",
+   "close": 9.0,
+   "chg": 12.5,
+   "gap": 0.0,
+   "sma5": 8.4,
+   "sma20": 8.55,
+   "sma200": 9.76,
+   "ext200": -7.79,
+   "rsi": 52.4,
+   "macd_h": 0.04,
+   "rvol": 1.05,
+   "pw": 0.0,
+   "p1": 0.0,
+   "p3": -10.0,
+   "ytd": 12.5,
+   "pos52": 40.0,
+   "hi52": 12.0,
+   "lo52": 7.0,
+   "val": 15.6,
+   "mcap": 138.0,
+   "per": 11.9,
+   "pbr": 1.41,
+   "eps": 0.76,
+   "roe": 12.8,
+   "eqr": 89.8,
+   "div": 0.0,
+   "rev_q": 256.0,
+   "rev_ttm": 72.2,
+   "cagr5": 21.4,
+   "eps_q": 8783.3,
+   "opm": 31.2,
+   "roic": 12.7,
+   "psr": 4.64,
+   "peg": 0.01,
+   "de": 0.06,
+   "inflow": 0.73,
+   "biz": "LAND Co., Ltd. engages in the real estate and renewable energy-related investment businesses in Japan. The company is involved in planning, developing, and selling various types of real estate, including condominiums and",
+   "atr": 1.06,
+   "sma50": 8.92,
+   "bb_up": 9.54,
+   "bb_lo": 7.55,
+   "adx": 16.1,
+   "stk": 66.7,
+   "std": 44.4,
+   "ich_base": 8.0,
+   "ich_conv": 8.5,
+   "ich_a": 9.25,
+   "ich_b": 9.5,
+   "piv_s1": 6.67,
+   "piv_r1": 9.67,
+   "tv_rec": 0.29,
+   "mtf": [
+    3754.0,
+    3754.0,
+    3752.0,
+    7447.0,
+    7449.0
+   ],
+   "rs": 31.0,
+   "who": [
+    [
+     "Morgan Stanley MUFG",
+     2.69,
+     -0.02
+    ],
+    [
+     "Barclays",
+     0.91,
+     0.02
+    ],
+    [
+     "Nomura Intl",
+     0.59,
+     -0.09
+    ]
+   ],
+   "s_pct": 4.19,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "5857",
+   "name": "ＡＲＥホールディングス",
+   "ticker": "TSE:5857",
+   "bucket": "long",
+   "score": 7.0,
+   "signals": [
+    "sig_x5",
+    "sig_gc",
+    "sig_reclaim",
+    "sig_trend",
+    "sig_macd",
+    "sig_growth",
+    "sig_garp"
+   ],
+   "baserate": {
+    "sig_x5": {
+     "5": {
+      "n": 24160,
+      "win": 44.6,
+      "avg": -0.41,
+      "med": -0.41,
+      "excess": 0.08,
+      "best": 245.9,
+      "worst": -45.0
+     },
+     "20": {
+      "n": 18612,
+      "win": 38.9,
+      "avg": -2.26,
+      "med": -2.01,
+      "excess": 0.1,
+      "best": 211.1,
+      "worst": -71.2
+     },
+     "1": {
+      "n": 25574,
+      "win": 46.3,
+      "avg": -0.12,
+      "med": -0.08,
+      "excess": 0.0,
+      "best": 129.6,
+      "worst": -35.2
+     }
+    },
+    "sig_gc": {
+     "5": {
+      "n": 8238,
+      "win": 47.2,
+      "avg": -0.25,
+      "med": -0.21,
+      "excess": 0.13,
+      "best": 88.9,
+      "worst": -44.6
+     },
+     "20": {
+      "n": 6871,
+      "win": 41.9,
+      "avg": -1.3,
+      "med": -1.35,
+      "excess": 0.71,
+      "best": 70.3,
+      "worst": -58.7
+     },
+     "1": {
+      "n": 8565,
+      "win": 48.6,
+      "avg": -0.05,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 24.5,
+      "worst": -21.7
+     }
+    },
+    "sig_reclaim": {
+     "5": {
+      "n": 11036,
+      "win": 47.2,
+      "avg": -0.22,
+      "med": -0.16,
+      "excess": 0.18,
+      "best": 131.9,
+      "worst": -41.3
+     },
+     "20": {
+      "n": 9085,
+      "win": 41.6,
+      "avg": -1.23,
+      "med": -1.42,
+      "excess": 0.97,
+      "best": 211.1,
+      "worst": -67.9
+     },
+     "1": {
+      "n": 11533,
+      "win": 48.6,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 49.5,
+      "worst": -26.5
+     }
+    },
+    "sig_trend": {
+     "5": {
+      "n": 11636,
+      "win": 42.8,
+      "avg": -0.45,
+      "med": -0.59,
+      "excess": 0.3,
+      "best": 97.4,
+      "worst": -31.9
+     },
+     "20": {
+      "n": 9372,
+      "win": 37.5,
+      "avg": -1.93,
+      "med": -2.13,
+      "excess": 0.76,
+      "best": 96.7,
+      "worst": -68.3
+     },
+     "1": {
+      "n": 12269,
+      "win": 44.7,
+      "avg": -0.16,
+      "med": -0.15,
+      "excess": 0.06,
+      "best": 24.5,
+      "worst": -19.2
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 33437,
+      "win": 43.5,
+      "avg": -0.46,
+      "med": -0.51,
+      "excess": 0.15,
+      "best": 183.1,
+      "worst": -56.7
+     },
+     "20": {
+      "n": 26162,
+      "win": 40.2,
+      "avg": -1.64,
+      "med": -1.64,
+      "excess": 0.67,
+      "best": 211.1,
+      "worst": -73.8
+     },
+     "1": {
+      "n": 35448,
+      "win": 47.8,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 57.8,
+      "worst": -24.7
+     }
+    },
+    "sig_growth": {
+     "5": {
+      "n": 15365,
+      "win": 44.3,
+      "avg": -0.81,
+      "med": -0.63,
+      "excess": -0.37,
+      "best": 79.2,
+      "worst": -60.0
+     },
+     "20": {
+      "n": 12286,
+      "win": 37.0,
+      "avg": -3.96,
+      "med": -3.6,
+      "excess": -1.68,
+      "best": 80.2,
+      "worst": -73.8
+     },
+     "1": {
+      "n": 16215,
+      "win": 47.4,
+      "avg": -0.16,
+      "med": -0.04,
+      "excess": -0.08,
+      "best": 33.8,
+      "worst": -25.2
+     }
+    },
+    "sig_garp": {
+     "5": {
+      "n": 27142,
+      "win": 46.7,
+      "avg": -0.35,
+      "med": -0.27,
+      "excess": 0.07,
+      "best": 88.9,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 21561,
+      "win": 41.9,
+      "avg": -2.06,
+      "med": -1.62,
+      "excess": 0.15,
+      "best": 70.3,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 28623,
+      "win": 49.8,
+      "avg": -0.05,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 26.1,
+      "worst": -70.7
+     }
+    }
+   },
+   "sector": "Distribution Services",
+   "industry": "Wholesale Distributors",
+   "segment": "프라임",
+   "close": 3575.0,
+   "chg": 0.7,
+   "gap": -0.42,
+   "sma5": 3559.0,
+   "sma20": 3489.25,
+   "sma200": 3481.24,
+   "ext200": 2.69,
+   "rsi": 56.0,
+   "macd_h": 10.78,
+   "rvol": 0.75,
+   "pw": 5.77,
+   "p1": 12.24,
+   "p3": -3.64,
+   "ytd": 10.0,
+   "pos52": 39.0,
+   "hi52": 4720.0,
+   "lo52": 2838.0,
+   "val": 9.0,
+   "mcap": 2986.0,
+   "per": 8.9,
+   "pbr": 1.54,
+   "eps": 417.42,
+   "roe": 20.8,
+   "eqr": 37.8,
+   "div": 3.9,
+   "rev_q": 66.1,
+   "rev_ttm": 38.3,
+   "cagr5": 29.4,
+   "eps_q": 68.7,
+   "opm": 7.0,
+   "roic": 14.7,
+   "psr": 0.51,
+   "peg": 0.11,
+   "de": 1.32,
+   "inflow": 0.68,
+   "biz": "【特色】貴金属リサイクル事業と、貴金属精錬、製造・販売事業、産業廃棄物処理の環境保全事業を展開 連結事業 【連結事業】貴金属100(6)、環境保全‥、他0(-140)(2026.3)",
+   "atr": 116.69,
+   "sma50": 3394.1,
+   "bb_up": 3635.48,
+   "bb_lo": 3343.02,
+   "adx": 10.1,
+   "stk": 85.7,
+   "std": 82.9,
+   "ich_base": 3355.0,
+   "ich_conv": 3467.5,
+   "ich_a": 3472.0,
+   "ich_b": 3531.5,
+   "piv_s1": 3013.67,
+   "piv_r1": 3905.67,
+   "tv_rec": 0.49,
+   "mtf": [
+    4961.0,
+    3758.0,
+    3756.0,
+    3753.0,
+    3758.0
+   ],
+   "rs": 75.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "1878",
+   "name": "大東建託",
+   "ticker": "TSE:1878",
+   "bucket": "long",
+   "score": 6.0,
+   "signals": [
+    "sig_gc",
+    "sig_reclaim",
+    "sig_trend",
+    "sig_macd",
+    "sig_div",
+    "sig_accel"
+   ],
+   "baserate": {
+    "sig_gc": {
+     "5": {
+      "n": 8238,
+      "win": 47.2,
+      "avg": -0.25,
+      "med": -0.21,
+      "excess": 0.13,
+      "best": 88.9,
+      "worst": -44.6
+     },
+     "20": {
+      "n": 6871,
+      "win": 41.9,
+      "avg": -1.3,
+      "med": -1.35,
+      "excess": 0.71,
+      "best": 70.3,
+      "worst": -58.7
+     },
+     "1": {
+      "n": 8565,
+      "win": 48.6,
+      "avg": -0.05,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 24.5,
+      "worst": -21.7
+     }
+    },
+    "sig_reclaim": {
+     "5": {
+      "n": 11036,
+      "win": 47.2,
+      "avg": -0.22,
+      "med": -0.16,
+      "excess": 0.18,
+      "best": 131.9,
+      "worst": -41.3
+     },
+     "20": {
+      "n": 9085,
+      "win": 41.6,
+      "avg": -1.23,
+      "med": -1.42,
+      "excess": 0.97,
+      "best": 211.1,
+      "worst": -67.9
+     },
+     "1": {
+      "n": 11533,
+      "win": 48.6,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 49.5,
+      "worst": -26.5
+     }
+    },
+    "sig_trend": {
+     "5": {
+      "n": 11636,
+      "win": 42.8,
+      "avg": -0.45,
+      "med": -0.59,
+      "excess": 0.3,
+      "best": 97.4,
+      "worst": -31.9
+     },
+     "20": {
+      "n": 9372,
+      "win": 37.5,
+      "avg": -1.93,
+      "med": -2.13,
+      "excess": 0.76,
+      "best": 96.7,
+      "worst": -68.3
+     },
+     "1": {
+      "n": 12269,
+      "win": 44.7,
+      "avg": -0.16,
+      "med": -0.15,
+      "excess": 0.06,
+      "best": 24.5,
+      "worst": -19.2
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 33437,
+      "win": 43.5,
+      "avg": -0.46,
+      "med": -0.51,
+      "excess": 0.15,
+      "best": 183.1,
+      "worst": -56.7
+     },
+     "20": {
+      "n": 26162,
+      "win": 40.2,
+      "avg": -1.64,
+      "med": -1.64,
+      "excess": 0.67,
+      "best": 211.1,
+      "worst": -73.8
+     },
+     "1": {
+      "n": 35448,
+      "win": 47.8,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 57.8,
+      "worst": -24.7
+     }
+    },
+    "sig_div": {
+     "5": {
+      "n": 22729,
+      "win": 45.9,
+      "avg": -0.13,
+      "med": -0.25,
+      "excess": 0.2,
+      "best": 63.3,
+      "worst": -24.2
+     },
+     "20": {
+      "n": 17541,
+      "win": 38.0,
+      "avg": -1.19,
+      "med": -1.67,
+      "excess": 0.84,
+      "best": 77.3,
+      "worst": -36.6
+     },
+     "1": {
+      "n": 24139,
+      "win": 49.3,
+      "avg": 0.02,
+      "med": 0.0,
+      "excess": 0.05,
+      "best": 37.2,
+      "worst": -18.5
+     }
+    },
+    "sig_accel": {
+     "5": {
+      "n": 47313,
+      "win": 45.5,
+      "avg": -0.47,
+      "med": -0.39,
+      "excess": 0.02,
+      "best": 117.5,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 38864,
+      "win": 40.3,
+      "avg": -2.36,
+      "med": -1.95,
+      "excess": 0.06,
+      "best": 136.2,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 49561,
+      "win": 49.0,
+      "avg": -0.08,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 39.0,
+      "worst": -70.7
+     }
+    }
+   },
+   "sector": "Finance",
+   "industry": "Real Estate Development",
+   "segment": "프라임",
+   "close": 3427.0,
+   "chg": -0.98,
+   "gap": -0.03,
+   "sma5": 3384.6,
+   "sma20": 3337.7,
+   "sma200": 3328.17,
+   "ext200": 2.97,
+   "rsi": 57.2,
+   "macd_h": 9.45,
+   "rvol": 0.55,
+   "pw": 1.09,
+   "p1": 4.1,
+   "p3": 3.6,
+   "ytd": 14.7,
+   "pos52": 55.0,
+   "hi52": 3848.0,
+   "lo52": 2915.5,
+   "val": 39.3,
+   "mcap": 11607.0,
+   "per": 9.9,
+   "pbr": 2.08,
+   "eps": 345.39,
+   "roe": 22.2,
+   "eqr": 44.4,
+   "div": 4.83,
+   "rev_q": 5.7,
+   "rev_ttm": 6.3,
+   "cagr5": 5.9,
+   "eps_q": 59.7,
+   "opm": 7.2,
+   "roic": 14.4,
+   "psr": 0.57,
+   "peg": 0.43,
+   "de": 0.78,
+   "inflow": 0.79,
+   "biz": "Daito Trust Construction Co.,Ltd., together with its subsidiaries, engages in construction, real estate leasing, real estate development, and other businesses in Japan. The company constructs apartments and condominiums;",
+   "atr": 77.23,
+   "sma50": 3297.3,
+   "bb_up": 3444.14,
+   "bb_lo": 3231.26,
+   "adx": 11.8,
+   "stk": 87.1,
+   "std": 77.0,
+   "ich_base": 3304.0,
+   "ich_conv": 3381.0,
+   "ich_a": 3353.0,
+   "ich_b": 3300.5,
+   "piv_s1": 3102.0,
+   "piv_r1": 3522.0,
+   "tv_rec": 0.38,
+   "mtf": [
+    4660.0,
+    4060.0,
+    3757.0,
+    3760.0,
+    3755.0
+   ],
+   "rs": 80.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "8601",
+   "name": "大和証券グループ本社",
+   "ticker": "TSE:8601",
+   "bucket": "long",
+   "score": 6.0,
+   "signals": [
+    "sig_x20",
+    "sig_gc",
+    "sig_reclaim",
+    "sig_macd",
+    "sig_div",
+    "sig_garp"
+   ],
+   "baserate": {
+    "sig_x20": {
+     "5": {
+      "n": 9767,
+      "win": 43.7,
+      "avg": -0.54,
+      "med": -0.53,
+      "excess": -0.04,
+      "best": 245.9,
+      "worst": -45.0
+     },
+     "20": {
+      "n": 7207,
+      "win": 37.7,
+      "avg": -2.13,
+      "med": -2.17,
+      "excess": 0.15,
+      "best": 211.1,
+      "worst": -71.2
+     },
+     "1": {
+      "n": 10401,
+      "win": 45.7,
+      "avg": -0.15,
+      "med": -0.12,
+      "excess": -0.01,
+      "best": 129.6,
+      "worst": -26.5
+     }
+    },
+    "sig_gc": {
+     "5": {
+      "n": 8238,
+      "win": 47.2,
+      "avg": -0.25,
+      "med": -0.21,
+      "excess": 0.13,
+      "best": 88.9,
+      "worst": -44.6
+     },
+     "20": {
+      "n": 6871,
+      "win": 41.9,
+      "avg": -1.3,
+      "med": -1.35,
+      "excess": 0.71,
+      "best": 70.3,
+      "worst": -58.7
+     },
+     "1": {
+      "n": 8565,
+      "win": 48.6,
+      "avg": -0.05,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 24.5,
+      "worst": -21.7
+     }
+    },
+    "sig_reclaim": {
+     "5": {
+      "n": 11036,
+      "win": 47.2,
+      "avg": -0.22,
+      "med": -0.16,
+      "excess": 0.18,
+      "best": 131.9,
+      "worst": -41.3
+     },
+     "20": {
+      "n": 9085,
+      "win": 41.6,
+      "avg": -1.23,
+      "med": -1.42,
+      "excess": 0.97,
+      "best": 211.1,
+      "worst": -67.9
+     },
+     "1": {
+      "n": 11533,
+      "win": 48.6,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 49.5,
+      "worst": -26.5
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 33437,
+      "win": 43.5,
+      "avg": -0.46,
+      "med": -0.51,
+      "excess": 0.15,
+      "best": 183.1,
+      "worst": -56.7
+     },
+     "20": {
+      "n": 26162,
+      "win": 40.2,
+      "avg": -1.64,
+      "med": -1.64,
+      "excess": 0.67,
+      "best": 211.1,
+      "worst": -73.8
+     },
+     "1": {
+      "n": 35448,
+      "win": 47.8,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 57.8,
+      "worst": -24.7
+     }
+    },
+    "sig_div": {
+     "5": {
+      "n": 22729,
+      "win": 45.9,
+      "avg": -0.13,
+      "med": -0.25,
+      "excess": 0.2,
+      "best": 63.3,
+      "worst": -24.2
+     },
+     "20": {
+      "n": 17541,
+      "win": 38.0,
+      "avg": -1.19,
+      "med": -1.67,
+      "excess": 0.84,
+      "best": 77.3,
+      "worst": -36.6
+     },
+     "1": {
+      "n": 24139,
+      "win": 49.3,
+      "avg": 0.02,
+      "med": 0.0,
+      "excess": 0.05,
+      "best": 37.2,
+      "worst": -18.5
+     }
+    },
+    "sig_garp": {
+     "5": {
+      "n": 27142,
+      "win": 46.7,
+      "avg": -0.35,
+      "med": -0.27,
+      "excess": 0.07,
+      "best": 88.9,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 21561,
+      "win": 41.9,
+      "avg": -2.06,
+      "med": -1.62,
+      "excess": 0.15,
+      "best": 70.3,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 28623,
+      "win": 49.8,
+      "avg": -0.05,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 26.1,
+      "worst": -70.7
+     }
+    }
+   },
+   "sector": "Finance",
+   "industry": "Investment Banks/Brokers",
+   "segment": "프라임",
+   "close": 1700.5,
+   "chg": 0.21,
+   "gap": 0.18,
+   "sma5": 1679.4,
+   "sma20": 1693.12,
+   "sma200": 1664.98,
+   "ext200": 2.13,
+   "rsi": 50.9,
+   "macd_h": 3.76,
+   "rvol": 0.77,
+   "pw": 6.95,
+   "p1": -0.32,
+   "p3": -8.33,
+   "ytd": 23.2,
+   "pos52": 63.0,
+   "hi52": 1898.0,
+   "lo52": 1368.0,
+   "val": 66.0,
+   "mcap": 22966.0,
+   "per": 11.7,
+   "pbr": 1.29,
+   "eps": 147.2,
+   "roe": 11.6,
+   "eqr": 10.8,
+   "div": 4.01,
+   "rev_q": 15.8,
+   "rev_ttm": 18.4,
+   "cagr5": 20.6,
+   "eps_q": 7.5,
+   "opm": 17.2,
+   "roic": 4.3,
+   "psr": 1.62,
+   "peg": 0.36,
+   "de": 3.28,
+   "inflow": 0.99,
+   "biz": "Daiwa Securities Group Inc., together with its subsidiaries, operates in the financial and capital markets in Japan and internationally. It operates through Wealth Management, Asset Management, Global Markets & Investmen",
+   "atr": 40.63,
+   "sma50": 1713.7,
+   "bb_up": 1785.79,
+   "bb_lo": 1600.46,
+   "adx": 17.1,
+   "stk": 63.1,
+   "std": 52.4,
+   "ich_base": 1683.0,
+   "ich_conv": 1645.5,
+   "ich_a": 1715.75,
+   "ich_b": 1760.5,
+   "piv_s1": 1654.17,
+   "piv_r1": 1839.67,
+   "tv_rec": 0.11,
+   "mtf": [
+    4962.0,
+    1056.0,
+    3651.0,
+    4550.0,
+    4065.0
+   ],
+   "rs": 65.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "2975",
+   "name": "スター・マイカ・ホールディングス",
+   "ticker": "TSE:2975",
+   "bucket": "long",
+   "score": 6.0,
+   "signals": [
+    "sig_spike",
+    "sig_macd",
+    "sig_value",
+    "sig_div",
+    "sig_growth",
+    "sig_garp"
+   ],
+   "baserate": {
+    "sig_spike": {
+     "5": {
+      "n": 5858,
+      "win": 38.2,
+      "avg": -1.53,
+      "med": -1.38,
+      "excess": -0.49,
+      "best": 245.9,
+      "worst": -60.0
+     },
+     "20": {
+      "n": 5046,
+      "win": 35.7,
+      "avg": -3.48,
+      "med": -2.94,
+      "excess": -1.02,
+      "best": 211.1,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 6111,
+      "win": 47.2,
+      "avg": -0.16,
+      "med": 0.0,
+      "excess": -0.08,
+      "best": 49.5,
+      "worst": -54.8
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 33437,
+      "win": 43.5,
+      "avg": -0.46,
+      "med": -0.51,
+      "excess": 0.15,
+      "best": 183.1,
+      "worst": -56.7
+     },
+     "20": {
+      "n": 26162,
+      "win": 40.2,
+      "avg": -1.64,
+      "med": -1.64,
+      "excess": 0.67,
+      "best": 211.1,
+      "worst": -73.8
+     },
+     "1": {
+      "n": 35448,
+      "win": 47.8,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 57.8,
+      "worst": -24.7
+     }
+    },
+    "sig_value": {
+     "5": {
+      "n": 11768,
+      "win": 47.9,
+      "avg": -0.0,
+      "med": -0.14,
+      "excess": 0.19,
+      "best": 36.7,
+      "worst": -71.8
+     },
+     "20": {
+      "n": 8822,
+      "win": 40.0,
+      "avg": -1.13,
+      "med": -1.64,
+      "excess": 0.64,
+      "best": 47.4,
+      "worst": -45.6
+     },
+     "1": {
+      "n": 12543,
+      "win": 51.7,
+      "avg": 0.07,
+      "med": 0.1,
+      "excess": 0.04,
+      "best": 28.4,
+      "worst": -70.7
+     }
+    },
+    "sig_div": {
+     "5": {
+      "n": 22729,
+      "win": 45.9,
+      "avg": -0.13,
+      "med": -0.25,
+      "excess": 0.2,
+      "best": 63.3,
+      "worst": -24.2
+     },
+     "20": {
+      "n": 17541,
+      "win": 38.0,
+      "avg": -1.19,
+      "med": -1.67,
+      "excess": 0.84,
+      "best": 77.3,
+      "worst": -36.6
+     },
+     "1": {
+      "n": 24139,
+      "win": 49.3,
+      "avg": 0.02,
+      "med": 0.0,
+      "excess": 0.05,
+      "best": 37.2,
+      "worst": -18.5
+     }
+    },
+    "sig_growth": {
+     "5": {
+      "n": 15365,
+      "win": 44.3,
+      "avg": -0.81,
+      "med": -0.63,
+      "excess": -0.37,
+      "best": 79.2,
+      "worst": -60.0
+     },
+     "20": {
+      "n": 12286,
+      "win": 37.0,
+      "avg": -3.96,
+      "med": -3.6,
+      "excess": -1.68,
+      "best": 80.2,
+      "worst": -73.8
+     },
+     "1": {
+      "n": 16215,
+      "win": 47.4,
+      "avg": -0.16,
+      "med": -0.04,
+      "excess": -0.08,
+      "best": 33.8,
+      "worst": -25.2
+     }
+    },
+    "sig_garp": {
+     "5": {
+      "n": 27142,
+      "win": 46.7,
+      "avg": -0.35,
+      "med": -0.27,
+      "excess": 0.07,
+      "best": 88.9,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 21561,
+      "win": 41.9,
+      "avg": -2.06,
+      "med": -1.62,
+      "excess": 0.15,
+      "best": 70.3,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 28623,
+      "win": 49.8,
+      "avg": -0.05,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 26.1,
+      "worst": -70.7
+     }
+    }
+   },
+   "sector": "Finance",
+   "industry": "Real Estate Development",
+   "segment": "프라임",
+   "close": 977.0,
+   "chg": -6.24,
+   "gap": -2.88,
+   "sma5": 1035.8,
+   "sma20": 1052.05,
+   "sma200": 1454.04,
+   "ext200": -32.81,
+   "rsi": 27.7,
+   "macd_h": 1.35,
+   "rvol": 4.12,
+   "pw": -8.52,
+   "p1": -10.94,
+   "p3": -31.49,
+   "ytd": -28.5,
+   "pos52": 1.0,
+   "hi52": 1846.0,
+   "lo52": 965.0,
+   "val": 8.6,
+   "mcap": 393.0,
+   "per": 5.1,
+   "pbr": 0.9,
+   "eps": 195.79,
+   "roe": 19.5,
+   "eqr": 40.9,
+   "div": 4.9,
+   "rev_q": 47.2,
+   "rev_ttm": 34.6,
+   "cagr5": 11.8,
+   "eps_q": 50.6,
+   "opm": 13.1,
+   "roic": 5.9,
+   "psr": 0.48,
+   "peg": 0.08,
+   "de": 2.4,
+   "inflow": 0.97,
+   "biz": "【特色】中古区分所有マンションへ投資し賃貸、退去後に改装し売却する独自事業。１９年に持株会社移行 連結事業 【連結事業】リノベマンション95(10)、インベストメント3(10)、アドバイザリー1(54)(2025.11)",
+   "atr": 33.18,
+   "sma50": 1142.22,
+   "bb_up": 1096.22,
+   "bb_lo": 1007.88,
+   "adx": 39.6,
+   "stk": 25.2,
+   "std": 41.6,
+   "ich_base": 1081.5,
+   "ich_conv": 1030.0,
+   "ich_a": 1223.0,
+   "ich_b": 1372.5,
+   "piv_s1": 981.0,
+   "piv_r1": 1215.0,
+   "tv_rec": -0.56,
+   "mtf": [
+    8026.0,
+    8025.0,
+    7128.0,
+    8027.0,
+    7441.0
+   ],
+   "rs": 6.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [
+    {
+     "pub": "2026-12-18 15:30",
+     "title": "通期連結業績予想の修正に関するお知らせ",
+     "url": "https://webapi.yanoshin.jp/rd.php?https://www.release.tdnet.info/inbs/140120261218599144.pdf",
+     "bits": 128,
+     "strong": false
+    }
+   ],
+   "llm": null
+  },
+  {
+   "code": "1925",
+   "name": "大和ハウス工業",
+   "ticker": "TSE:1925",
+   "bucket": "long",
+   "score": 5.0,
+   "signals": [
+    "sig_reclaim",
+    "sig_macd",
+    "sig_value",
+    "sig_div",
+    "sig_garp"
+   ],
+   "baserate": {
+    "sig_reclaim": {
+     "5": {
+      "n": 11036,
+      "win": 47.2,
+      "avg": -0.22,
+      "med": -0.16,
+      "excess": 0.18,
+      "best": 131.9,
+      "worst": -41.3
+     },
+     "20": {
+      "n": 9085,
+      "win": 41.6,
+      "avg": -1.23,
+      "med": -1.42,
+      "excess": 0.97,
+      "best": 211.1,
+      "worst": -67.9
+     },
+     "1": {
+      "n": 11533,
+      "win": 48.6,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 49.5,
+      "worst": -26.5
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 33437,
+      "win": 43.5,
+      "avg": -0.46,
+      "med": -0.51,
+      "excess": 0.15,
+      "best": 183.1,
+      "worst": -56.7
+     },
+     "20": {
+      "n": 26162,
+      "win": 40.2,
+      "avg": -1.64,
+      "med": -1.64,
+      "excess": 0.67,
+      "best": 211.1,
+      "worst": -73.8
+     },
+     "1": {
+      "n": 35448,
+      "win": 47.8,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 57.8,
+      "worst": -24.7
+     }
+    },
+    "sig_value": {
+     "5": {
+      "n": 11768,
+      "win": 47.9,
+      "avg": -0.0,
+      "med": -0.14,
+      "excess": 0.19,
+      "best": 36.7,
+      "worst": -71.8
+     },
+     "20": {
+      "n": 8822,
+      "win": 40.0,
+      "avg": -1.13,
+      "med": -1.64,
+      "excess": 0.64,
+      "best": 47.4,
+      "worst": -45.6
+     },
+     "1": {
+      "n": 12543,
+      "win": 51.7,
+      "avg": 0.07,
+      "med": 0.1,
+      "excess": 0.04,
+      "best": 28.4,
+      "worst": -70.7
+     }
+    },
+    "sig_div": {
+     "5": {
+      "n": 22729,
+      "win": 45.9,
+      "avg": -0.13,
+      "med": -0.25,
+      "excess": 0.2,
+      "best": 63.3,
+      "worst": -24.2
+     },
+     "20": {
+      "n": 17541,
+      "win": 38.0,
+      "avg": -1.19,
+      "med": -1.67,
+      "excess": 0.84,
+      "best": 77.3,
+      "worst": -36.6
+     },
+     "1": {
+      "n": 24139,
+      "win": 49.3,
+      "avg": 0.02,
+      "med": 0.0,
+      "excess": 0.05,
+      "best": 37.2,
+      "worst": -18.5
+     }
+    },
+    "sig_garp": {
+     "5": {
+      "n": 27142,
+      "win": 46.7,
+      "avg": -0.35,
+      "med": -0.27,
+      "excess": 0.07,
+      "best": 88.9,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 21561,
+      "win": 41.9,
+      "avg": -2.06,
+      "med": -1.62,
+      "excess": 0.15,
+      "best": 70.3,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 28623,
+      "win": 49.8,
+      "avg": -0.05,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 26.1,
+      "worst": -70.7
+     }
+    }
+   },
+   "sector": "Consumer Durables",
+   "industry": "Homebuilding",
+   "segment": "프라임",
+   "close": 2344.0,
+   "chg": -0.06,
+   "gap": 0.96,
+   "sma5": 2308.8,
+   "sma20": 2313.68,
+   "sma200": 2328.65,
+   "ext200": 0.66,
+   "rsi": 55.6,
+   "macd_h": 1.53,
+   "rvol": 0.85,
+   "pw": 1.91,
+   "p1": -0.45,
+   "p3": 3.24,
+   "ytd": -10.5,
+   "pos52": 35.0,
+   "hi52": 2902.5,
+   "lo52": 2040.5,
+   "val": 80.9,
+   "mcap": 30059.0,
+   "per": 8.0,
+   "pbr": 0.97,
+   "eps": 293.07,
+   "roe": 12.9,
+   "eqr": 40.7,
+   "div": 4.05,
+   "rev_q": 12.4,
+   "rev_ttm": 8.2,
+   "cagr5": 6.2,
+   "eps_q": 8.7,
+   "opm": 11.0,
+   "roic": 7.6,
+   "psr": 0.52,
+   "peg": 0.42,
+   "de": 1.25,
+   "inflow": 1.21,
+   "biz": "【特色】賃貸住宅や商業施設、物流などの事業施設の３事業が柱。戸建てや都市開発も。海外深耕に注力 連結事業 【連結事業】戸建24(12)、賃貸26(10)、マンション5(2)、商業23(13)、事業20(11)、環境エネルギー2(10)、他0(8)",
+   "atr": 40.61,
+   "sma50": 2304.47,
+   "bb_up": 2356.32,
+   "bb_lo": 2271.03,
+   "adx": 13.7,
+   "stk": 72.5,
+   "std": 54.3,
+   "ich_base": 2339.0,
+   "ich_conv": 2313.25,
+   "ich_a": 2315.5,
+   "ich_b": 2274.0,
+   "piv_s1": 2245.67,
+   "piv_r1": 2405.17,
+   "tv_rec": 0.4,
+   "mtf": [
+    4062.0,
+    3760.0,
+    3756.0,
+    3653.0,
+    1850.0
+   ],
+   "rs": 67.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "1719",
+   "name": "安藤・間",
+   "ticker": "TSE:1719",
+   "bucket": "long",
+   "score": 5.0,
+   "signals": [
+    "sig_reclaim",
+    "sig_div",
+    "sig_qual",
+    "sig_accel",
+    "sig_garp"
+   ],
+   "baserate": {
+    "sig_reclaim": {
+     "5": {
+      "n": 11036,
+      "win": 47.2,
+      "avg": -0.22,
+      "med": -0.16,
+      "excess": 0.18,
+      "best": 131.9,
+      "worst": -41.3
+     },
+     "20": {
+      "n": 9085,
+      "win": 41.6,
+      "avg": -1.23,
+      "med": -1.42,
+      "excess": 0.97,
+      "best": 211.1,
+      "worst": -67.9
+     },
+     "1": {
+      "n": 11533,
+      "win": 48.6,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 49.5,
+      "worst": -26.5
+     }
+    },
+    "sig_div": {
+     "5": {
+      "n": 22729,
+      "win": 45.9,
+      "avg": -0.13,
+      "med": -0.25,
+      "excess": 0.2,
+      "best": 63.3,
+      "worst": -24.2
+     },
+     "20": {
+      "n": 17541,
+      "win": 38.0,
+      "avg": -1.19,
+      "med": -1.67,
+      "excess": 0.84,
+      "best": 77.3,
+      "worst": -36.6
+     },
+     "1": {
+      "n": 24139,
+      "win": 49.3,
+      "avg": 0.02,
+      "med": 0.0,
+      "excess": 0.05,
+      "best": 37.2,
+      "worst": -18.5
+     }
+    },
+    "sig_qual": {
+     "5": {
+      "n": 19861,
+      "win": 47.2,
+      "avg": -0.2,
+      "med": -0.19,
+      "excess": 0.18,
+      "best": 131.9,
+      "worst": -49.0
+     },
+     "20": {
+      "n": 15624,
+      "win": 44.7,
+      "avg": -1.59,
+      "med": -1.14,
+      "excess": 0.49,
+      "best": 136.2,
+      "worst": -67.9
+     },
+     "1": {
+      "n": 21019,
+      "win": 48.7,
+      "avg": -0.01,
+      "med": 0.0,
+      "excess": 0.04,
+      "best": 26.3,
+      "worst": -25.2
+     }
+    },
+    "sig_accel": {
+     "5": {
+      "n": 47313,
+      "win": 45.5,
+      "avg": -0.47,
+      "med": -0.39,
+      "excess": 0.02,
+      "best": 117.5,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 38864,
+      "win": 40.3,
+      "avg": -2.36,
+      "med": -1.95,
+      "excess": 0.06,
+      "best": 136.2,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 49561,
+      "win": 49.0,
+      "avg": -0.08,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 39.0,
+      "worst": -70.7
+     }
+    },
+    "sig_garp": {
+     "5": {
+      "n": 27142,
+      "win": 46.7,
+      "avg": -0.35,
+      "med": -0.27,
+      "excess": 0.07,
+      "best": 88.9,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 21561,
+      "win": 41.9,
+      "avg": -2.06,
+      "med": -1.62,
+      "excess": 0.15,
+      "best": 70.3,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 28623,
+      "win": 49.8,
+      "avg": -0.05,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 26.1,
+      "worst": -70.7
+     }
+    }
+   },
+   "sector": "Industrial Services",
+   "industry": "Engineering & Construction",
+   "segment": "프라임",
+   "close": 1855.5,
+   "chg": 0.3,
+   "gap": 0.27,
+   "sma5": 1816.8,
+   "sma20": 1781.48,
+   "sma200": 1842.81,
+   "ext200": 0.69,
+   "rsi": 62.5,
+   "macd_h": 10.53,
+   "rvol": 0.8,
+   "pw": 5.91,
+   "p1": 6.55,
+   "p3": -3.21,
+   "ytd": -2.8,
+   "pos52": 29.0,
+   "hi52": 2270.0,
+   "lo52": 1690.0,
+   "val": 10.6,
+   "mcap": 3280.0,
+   "per": 8.0,
+   "pbr": 1.32,
+   "eps": 231.33,
+   "roe": 18.0,
+   "eqr": 54.0,
+   "div": 4.5,
+   "rev_q": 14.4,
+   "rev_ttm": 6.2,
+   "cagr5": 4.5,
+   "eps_q": 118.0,
+   "opm": 8.6,
+   "roic": 17.3,
+   "psr": 0.66,
+   "peg": 0.26,
+   "de": 0.13,
+   "inflow": 1.08,
+   "biz": "Hazama Ando Corporation engages in construction and related business in Japan and internationally. The company offers civil engineering, building, and other construction services. Its projects include offices, production",
+   "atr": 34.25,
+   "sma50": 1768.8,
+   "bb_up": 1849.88,
+   "bb_lo": 1713.07,
+   "adx": 13.0,
+   "stk": 90.3,
+   "std": 77.8,
+   "ich_base": 1792.75,
+   "ich_conv": 1796.75,
+   "ich_a": 1792.0,
+   "ich_b": 1825.25,
+   "piv_s1": 1690.0,
+   "piv_r1": 1894.0,
+   "tv_rec": 0.51,
+   "mtf": [
+    4972.0,
+    4070.0,
+    4062.0,
+    3754.0,
+    4960.0
+   ],
+   "rs": 59.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "3861",
+   "name": "王子ホールディングス",
+   "ticker": "TSE:3861",
+   "bucket": "long",
+   "score": 5.0,
+   "signals": [
+    "sig_gc",
+    "sig_reclaim",
+    "sig_trend",
+    "sig_macd",
+    "sig_div"
+   ],
+   "baserate": {
+    "sig_gc": {
+     "5": {
+      "n": 8238,
+      "win": 47.2,
+      "avg": -0.25,
+      "med": -0.21,
+      "excess": 0.13,
+      "best": 88.9,
+      "worst": -44.6
+     },
+     "20": {
+      "n": 6871,
+      "win": 41.9,
+      "avg": -1.3,
+      "med": -1.35,
+      "excess": 0.71,
+      "best": 70.3,
+      "worst": -58.7
+     },
+     "1": {
+      "n": 8565,
+      "win": 48.6,
+      "avg": -0.05,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 24.5,
+      "worst": -21.7
+     }
+    },
+    "sig_reclaim": {
+     "5": {
+      "n": 11036,
+      "win": 47.2,
+      "avg": -0.22,
+      "med": -0.16,
+      "excess": 0.18,
+      "best": 131.9,
+      "worst": -41.3
+     },
+     "20": {
+      "n": 9085,
+      "win": 41.6,
+      "avg": -1.23,
+      "med": -1.42,
+      "excess": 0.97,
+      "best": 211.1,
+      "worst": -67.9
+     },
+     "1": {
+      "n": 11533,
+      "win": 48.6,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 49.5,
+      "worst": -26.5
+     }
+    },
+    "sig_trend": {
+     "5": {
+      "n": 11636,
+      "win": 42.8,
+      "avg": -0.45,
+      "med": -0.59,
+      "excess": 0.3,
+      "best": 97.4,
+      "worst": -31.9
+     },
+     "20": {
+      "n": 9372,
+      "win": 37.5,
+      "avg": -1.93,
+      "med": -2.13,
+      "excess": 0.76,
+      "best": 96.7,
+      "worst": -68.3
+     },
+     "1": {
+      "n": 12269,
+      "win": 44.7,
+      "avg": -0.16,
+      "med": -0.15,
+      "excess": 0.06,
+      "best": 24.5,
+      "worst": -19.2
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 33437,
+      "win": 43.5,
+      "avg": -0.46,
+      "med": -0.51,
+      "excess": 0.15,
+      "best": 183.1,
+      "worst": -56.7
+     },
+     "20": {
+      "n": 26162,
+      "win": 40.2,
+      "avg": -1.64,
+      "med": -1.64,
+      "excess": 0.67,
+      "best": 211.1,
+      "worst": -73.8
+     },
+     "1": {
+      "n": 35448,
+      "win": 47.8,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 57.8,
+      "worst": -24.7
+     }
+    },
+    "sig_div": {
+     "5": {
+      "n": 22729,
+      "win": 45.9,
+      "avg": -0.13,
+      "med": -0.25,
+      "excess": 0.2,
+      "best": 63.3,
+      "worst": -24.2
+     },
+     "20": {
+      "n": 17541,
+      "win": 38.0,
+      "avg": -1.19,
+      "med": -1.67,
+      "excess": 0.84,
+      "best": 77.3,
+      "worst": -36.6
+     },
+     "1": {
+      "n": 24139,
+      "win": 49.3,
+      "avg": 0.02,
+      "med": 0.0,
+      "excess": 0.05,
+      "best": 37.2,
+      "worst": -18.5
+     }
+    }
+   },
+   "sector": "Process Industries",
+   "industry": "Containers/Packaging",
+   "segment": "프라임",
+   "close": 853.9,
+   "chg": -0.23,
+   "gap": 0.44,
+   "sma5": 846.86,
+   "sma20": 844.64,
+   "sma200": 842.94,
+   "ext200": 1.3,
+   "rsi": 55.9,
+   "macd_h": 0.52,
+   "rvol": 0.83,
+   "pw": 0.35,
+   "p1": 5.13,
+   "p3": -2.49,
+   "ytd": -1.5,
+   "pos52": 42.0,
+   "hi52": 990.7,
+   "lo52": 754.5,
+   "val": 23.0,
+   "mcap": 7141.0,
+   "per": 13.6,
+   "pbr": 0.66,
+   "eps": 64.13,
+   "roe": 5.3,
+   "eqr": 43.4,
+   "div": 4.28,
+   "rev_q": 7.0,
+   "rev_ttm": 3.4,
+   "cagr5": 6.5,
+   "eps_q": -42.2,
+   "opm": 1.8,
+   "roic": 3.3,
+   "psr": 0.42,
+   "peg": 0.16,
+   "de": 0.94,
+   "inflow": 0.99,
+   "biz": "【特色】１８７３年創立。製紙国内首位、段ボール、パルプ、感熱紙のアジア、南米展開など海外先行 連結事業 【連結事業】生活産業資材47(2)、機能材12(5)、資源環境ビジネス19(2)、印刷情報メディア11(3)、他11(-3)",
+   "atr": 13.7,
+   "sma50": 834.88,
+   "bb_up": 858.27,
+   "bb_lo": 831.02,
+   "adx": 10.9,
+   "stk": 63.5,
+   "std": 54.3,
+   "ich_base": 836.65,
+   "ich_conv": 849.85,
+   "ich_a": 823.2,
+   "ich_b": 843.2,
+   "piv_s1": 802.9,
+   "piv_r1": 861.1,
+   "tv_rec": 0.6,
+   "mtf": [
+    3758.0,
+    3757.0,
+    3756.0,
+    3753.0,
+    4658.0
+   ],
+   "rs": 63.0,
+   "who": [
+    [
+     "Barclays",
+     0.91,
+     0.03
+    ]
+   ],
+   "s_pct": 0.91,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "9101",
+   "name": "日本郵船",
+   "ticker": "TSE:9101",
+   "bucket": "long",
+   "score": 5.0,
+   "signals": [
+    "sig_macd",
+    "sig_value",
+    "sig_div",
+    "sig_accel",
+    "sig_garp"
+   ],
+   "baserate": {
+    "sig_macd": {
+     "5": {
+      "n": 33437,
+      "win": 43.5,
+      "avg": -0.46,
+      "med": -0.51,
+      "excess": 0.15,
+      "best": 183.1,
+      "worst": -56.7
+     },
+     "20": {
+      "n": 26162,
+      "win": 40.2,
+      "avg": -1.64,
+      "med": -1.64,
+      "excess": 0.67,
+      "best": 211.1,
+      "worst": -73.8
+     },
+     "1": {
+      "n": 35448,
+      "win": 47.8,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 57.8,
+      "worst": -24.7
+     }
+    },
+    "sig_value": {
+     "5": {
+      "n": 11768,
+      "win": 47.9,
+      "avg": -0.0,
+      "med": -0.14,
+      "excess": 0.19,
+      "best": 36.7,
+      "worst": -71.8
+     },
+     "20": {
+      "n": 8822,
+      "win": 40.0,
+      "avg": -1.13,
+      "med": -1.64,
+      "excess": 0.64,
+      "best": 47.4,
+      "worst": -45.6
+     },
+     "1": {
+      "n": 12543,
+      "win": 51.7,
+      "avg": 0.07,
+      "med": 0.1,
+      "excess": 0.04,
+      "best": 28.4,
+      "worst": -70.7
+     }
+    },
+    "sig_div": {
+     "5": {
+      "n": 22729,
+      "win": 45.9,
+      "avg": -0.13,
+      "med": -0.25,
+      "excess": 0.2,
+      "best": 63.3,
+      "worst": -24.2
+     },
+     "20": {
+      "n": 17541,
+      "win": 38.0,
+      "avg": -1.19,
+      "med": -1.67,
+      "excess": 0.84,
+      "best": 77.3,
+      "worst": -36.6
+     },
+     "1": {
+      "n": 24139,
+      "win": 49.3,
+      "avg": 0.02,
+      "med": 0.0,
+      "excess": 0.05,
+      "best": 37.2,
+      "worst": -18.5
+     }
+    },
+    "sig_accel": {
+     "5": {
+      "n": 47313,
+      "win": 45.5,
+      "avg": -0.47,
+      "med": -0.39,
+      "excess": 0.02,
+      "best": 117.5,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 38864,
+      "win": 40.3,
+      "avg": -2.36,
+      "med": -1.95,
+      "excess": 0.06,
+      "best": 136.2,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 49561,
+      "win": 49.0,
+      "avg": -0.08,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 39.0,
+      "worst": -70.7
+     }
+    },
+    "sig_garp": {
+     "5": {
+      "n": 27142,
+      "win": 46.7,
+      "avg": -0.35,
+      "med": -0.27,
+      "excess": 0.07,
+      "best": 88.9,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 21561,
+      "win": 41.9,
+      "avg": -2.06,
+      "med": -1.62,
+      "excess": 0.15,
+      "best": 70.3,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 28623,
+      "win": 49.8,
+      "avg": -0.05,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 26.1,
+      "worst": -70.7
+     }
+    }
+   },
+   "sector": "Transportation",
+   "industry": "Marine Shipping",
+   "segment": "프라임",
+   "close": 6979.0,
+   "chg": 1.15,
+   "gap": 0.85,
+   "sma5": 6778.0,
+   "sma20": 6790.4,
+   "sma200": 6266.34,
+   "ext200": 11.37,
+   "rsi": 56.6,
+   "macd_h": 28.41,
+   "rvol": 0.83,
+   "pw": 7.37,
+   "p1": 8.17,
+   "p3": -7.28,
+   "ytd": 37.1,
+   "pos52": 77.0,
+   "hi52": 7599.0,
+   "lo52": 4906.0,
+   "val": 129.5,
+   "mcap": 27078.0,
+   "per": 9.0,
+   "pbr": 0.88,
+   "eps": 771.74,
+   "roe": 10.4,
+   "eqr": 63.7,
+   "div": 4.13,
+   "rev_q": 33.8,
+   "rev_ttm": 11.9,
+   "cagr5": 8.5,
+   "eps_q": 197.9,
+   "opm": 6.8,
+   "roic": 7.9,
+   "psr": 1.21,
+   "peg": 1.3,
+   "de": 0.49,
+   "inflow": 0.91,
+   "biz": "【特色】海運国内首位。総合物流志向、傘下に郵船ロジ。欧州社ヘルスケア物流事業を２５年買収し育成中 連結事業 【連結事業】定期船7(28)、航空運送2(5)、物流33(1)、自動車22(19)、ドライバルク22(2)、エネルギー10(23)、他4(0)(2026.3)",
+   "atr": 154.33,
+   "sma50": 6948.74,
+   "bb_up": 7085.89,
+   "bb_lo": 6494.91,
+   "adx": 17.3,
+   "stk": 73.2,
+   "std": 54.6,
+   "ich_base": 6744.0,
+   "ich_conv": 6754.5,
+   "ich_a": 7016.75,
+   "ich_b": 7060.0,
+   "piv_s1": 6288.0,
+   "piv_r1": 7402.0,
+   "tv_rec": 0.56,
+   "mtf": [
+    4073.0,
+    4063.0,
+    3757.0,
+    4655.0,
+    4064.0
+   ],
+   "rs": 83.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "3282",
+   "name": "Comforia Residential REIT, Inc.",
+   "ticker": "TSE:3282",
+   "bucket": "news",
+   "score": 4.0,
+   "signals": [
+    "sig_spike",
+    "sig_reclaim",
+    "sig_div",
+    "sig_inflow"
+   ],
+   "baserate": {
+    "sig_spike": {
+     "5": {
+      "n": 5858,
+      "win": 38.2,
+      "avg": -1.53,
+      "med": -1.38,
+      "excess": -0.49,
+      "best": 245.9,
+      "worst": -60.0
+     },
+     "20": {
+      "n": 5046,
+      "win": 35.7,
+      "avg": -3.48,
+      "med": -2.94,
+      "excess": -1.02,
+      "best": 211.1,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 6111,
+      "win": 47.2,
+      "avg": -0.16,
+      "med": 0.0,
+      "excess": -0.08,
+      "best": 49.5,
+      "worst": -54.8
+     }
+    },
+    "sig_reclaim": {
+     "5": {
+      "n": 11036,
+      "win": 47.2,
+      "avg": -0.22,
+      "med": -0.16,
+      "excess": 0.18,
+      "best": 131.9,
+      "worst": -41.3
+     },
+     "20": {
+      "n": 9085,
+      "win": 41.6,
+      "avg": -1.23,
+      "med": -1.42,
+      "excess": 0.97,
+      "best": 211.1,
+      "worst": -67.9
+     },
+     "1": {
+      "n": 11533,
+      "win": 48.6,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 49.5,
+      "worst": -26.5
+     }
+    },
+    "sig_div": {
+     "5": {
+      "n": 22729,
+      "win": 45.9,
+      "avg": -0.13,
+      "med": -0.25,
+      "excess": 0.2,
+      "best": 63.3,
+      "worst": -24.2
+     },
+     "20": {
+      "n": 17541,
+      "win": 38.0,
+      "avg": -1.19,
+      "med": -1.67,
+      "excess": 0.84,
+      "best": 77.3,
+      "worst": -36.6
+     },
+     "1": {
+      "n": 24139,
+      "win": 49.3,
+      "avg": 0.02,
+      "med": 0.0,
+      "excess": 0.05,
+      "best": 37.2,
+      "worst": -18.5
+     }
+    },
+    "sig_inflow": {
+     "5": {
+      "n": 11591,
+      "win": 46.0,
+      "avg": -0.77,
+      "med": -0.32,
+      "excess": -0.25,
+      "best": 240.8,
+      "worst": -60.0
+     },
+     "20": {
+      "n": 9976,
+      "win": 43.7,
+      "avg": -2.79,
+      "med": -1.25,
+      "excess": -0.53,
+      "best": 145.8,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 12019,
+      "win": 47.8,
+      "avg": -0.18,
+      "med": 0.0,
+      "excess": -0.06,
+      "best": 49.5,
+      "worst": -35.2
+     }
+    }
+   },
+   "sector": "Finance",
+   "industry": "Real Estate Investment Trusts",
+   "segment": "기타",
+   "close": 101400.0,
+   "chg": 2.12,
+   "gap": 0.7,
+   "sma5": 93440.0,
+   "sma20": 88470.0,
+   "sma200": 100130.0,
+   "ext200": 1.27,
+   "rsi": 77.5,
+   "macd_h": 1528.1,
+   "rvol": 3.31,
+   "pw": 13.3,
+   "p1": 15.36,
+   "p3": 5.62,
+   "ytd": -9.2,
+   "pos52": 56.0,
+   "hi52": 115667.0,
+   "lo52": 83300.0,
+   "val": 43.0,
+   "mcap": 2159.0,
+   "per": 23.1,
+   "pbr": 1.46,
+   "eps": 4388.23,
+   "roe": 6.3,
+   "eqr": 45.4,
+   "div": 4.69,
+   "rev_q": null,
+   "rev_ttm": 17.3,
+   "cagr5": 4.5,
+   "eps_q": null,
+   "opm": 41.1,
+   "roic": 3.2,
+   "psr": 7.87,
+   "peg": 2.31,
+   "de": 1.16,
+   "inflow": 2.25,
+   "biz": "Comforia Residential Investment Corporation (the Investment Corporation) an investment corporation under the Act on Investment Trusts and Investment Corporations (Act No. 198 of 1951, as amended; the Investment Trust Act",
+   "atr": 2256.48,
+   "sma50": 88306.0,
+   "bb_up": 97135.4,
+   "bb_lo": 79804.6,
+   "adx": 27.9,
+   "stk": 87.3,
+   "std": 84.9,
+   "ich_base": 92450.0,
+   "ich_conv": 93900.0,
+   "ich_a": 87600.0,
+   "ich_b": 92450.0,
+   "piv_s1": 84066.7,
+   "piv_r1": 89666.7,
+   "tv_rec": 0.6,
+   "mtf": [
+    4089.0,
+    4084.0,
+    4077.0,
+    4061.0,
+    1850.0
+   ],
+   "rs": 66.0,
+   "who": [
+    [
+     "Goldman Sachs",
+     0.51,
+     0.06
+    ]
+   ],
+   "s_pct": 0.51,
+   "gy": null,
+   "tdnet": [
+    {
+     "pub": "2026-12-22 11:50",
+     "title": "コンフォリア・レジデンシャル投資法人投資口に対する公開買付けの開始に関するお知らせ",
+     "url": "https://webapi.yanoshin.jp/rd.php?https://www.release.tdnet.info/inbs/140120261222500668.pdf",
+     "bits": 1024,
+     "strong": true
+    }
+   ],
+   "llm": null
+  },
+  {
+   "code": "3360",
+   "name": "シップヘルスケアホールディングス",
+   "ticker": "TSE:3360",
+   "bucket": "news",
+   "score": 4.0,
+   "signals": [
+    "sig_x5",
+    "sig_trend",
+    "sig_macd",
+    "sig_accel"
+   ],
+   "baserate": {
+    "sig_x5": {
+     "5": {
+      "n": 24160,
+      "win": 44.6,
+      "avg": -0.41,
+      "med": -0.41,
+      "excess": 0.08,
+      "best": 245.9,
+      "worst": -45.0
+     },
+     "20": {
+      "n": 18612,
+      "win": 38.9,
+      "avg": -2.26,
+      "med": -2.01,
+      "excess": 0.1,
+      "best": 211.1,
+      "worst": -71.2
+     },
+     "1": {
+      "n": 25574,
+      "win": 46.3,
+      "avg": -0.12,
+      "med": -0.08,
+      "excess": 0.0,
+      "best": 129.6,
+      "worst": -35.2
+     }
+    },
+    "sig_trend": {
+     "5": {
+      "n": 11636,
+      "win": 42.8,
+      "avg": -0.45,
+      "med": -0.59,
+      "excess": 0.3,
+      "best": 97.4,
+      "worst": -31.9
+     },
+     "20": {
+      "n": 9372,
+      "win": 37.5,
+      "avg": -1.93,
+      "med": -2.13,
+      "excess": 0.76,
+      "best": 96.7,
+      "worst": -68.3
+     },
+     "1": {
+      "n": 12269,
+      "win": 44.7,
+      "avg": -0.16,
+      "med": -0.15,
+      "excess": 0.06,
+      "best": 24.5,
+      "worst": -19.2
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 33437,
+      "win": 43.5,
+      "avg": -0.46,
+      "med": -0.51,
+      "excess": 0.15,
+      "best": 183.1,
+      "worst": -56.7
+     },
+     "20": {
+      "n": 26162,
+      "win": 40.2,
+      "avg": -1.64,
+      "med": -1.64,
+      "excess": 0.67,
+      "best": 211.1,
+      "worst": -73.8
+     },
+     "1": {
+      "n": 35448,
+      "win": 47.8,
+      "avg": -0.07,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 57.8,
+      "worst": -24.7
+     }
+    },
+    "sig_accel": {
+     "5": {
+      "n": 47313,
+      "win": 45.5,
+      "avg": -0.47,
+      "med": -0.39,
+      "excess": 0.02,
+      "best": 117.5,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 38864,
+      "win": 40.3,
+      "avg": -2.36,
+      "med": -1.95,
+      "excess": 0.06,
+      "best": 136.2,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 49561,
+      "win": 49.0,
+      "avg": -0.08,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 39.0,
+      "worst": -70.7
+     }
+    }
+   },
+   "sector": "Distribution Services",
+   "industry": "Medical Distributors",
+   "segment": "프라임",
+   "close": 2507.0,
+   "chg": 2.77,
+   "gap": 0.7,
+   "sma5": 2444.7,
+   "sma20": 2442.3,
+   "sma200": 2378.72,
+   "ext200": 5.39,
+   "rsi": 57.4,
+   "macd_h": 6.11,
+   "rvol": 1.37,
+   "pw": 1.35,
+   "p1": 0.28,
+   "p3": 1.77,
+   "ytd": -4.9,
+   "pos52": 63.0,
+   "hi52": 2839.0,
+   "lo52": 1938.0,
+   "val": 7.2,
+   "mcap": 2110.0,
+   "per": 16.3,
+   "pbr": 1.53,
+   "eps": 153.59,
+   "roe": 9.6,
+   "eqr": 37.8,
+   "div": 2.48,
+   "rev_q": 9.3,
+   "rev_ttm": 6.5,
+   "cagr5": 7.6,
+   "eps_q": 21.5,
+   "opm": 3.3,
+   "roic": 8.1,
+   "psr": 0.32,
+   "peg": null,
+   "de": 0.18,
+   "inflow": 0.86,
+   "biz": "Ship Healthcare Holdings, Inc. engages in the medical, healthcare, welfare, and nursing care businesses in Japan and internationally. It operates through four segments: Total Pack Produce Business, Medical Supply Busines",
+   "atr": 51.06,
+   "sma50": 2502.33,
+   "bb_up": 2487.0,
+   "bb_lo": 2397.6,
+   "adx": 20.1,
+   "stk": 49.7,
+   "std": 34.8,
+   "ich_base": 2520.25,
+   "ich_conv": 2464.5,
+   "ich_a": 2532.0,
+   "ich_b": 2500.25,
+   "piv_s1": 2348.67,
+   "piv_r1": 2590.67,
+   "tv_rec": 0.6,
+   "mtf": [
+    4068.0,
+    4065.0,
+    3757.0,
+    4654.0,
+    3754.0
+   ],
+   "rs": 73.0,
+   "who": [],
+   "s_pct": null,
+   "gy": 0.05,
+   "tdnet": [
+    {
+     "pub": "2026-12-22 16:00",
+     "title": "株式会社チャーム・ケア・コーポレーションに対する公開買付けの結果及び子会社の異動並びに財務上の特約が付された金銭消費貸借契約の締結に関するお知らせ",
+     "url": "https://webapi.yanoshin.jp/rd.php?https://www.release.tdnet.info/inbs/140120261222500875.pdf",
+     "bits": 1024,
+     "strong": true
+    },
+    {
+     "pub": "2026-12-22 16:00",
+     "title": "通期連結業績予想の修正に関するお知らせ",
+     "url": "https://webapi.yanoshin.jp/rd.php?https://www.release.tdnet.info/inbs/140120261222500955.pdf",
+     "bits": 128,
+     "strong": false
+    }
+   ],
+   "llm": null
+  },
+  {
+   "code": "8957",
+   "name": "TOKYU REIT, Inc.",
+   "ticker": "TSE:8957",
+   "bucket": "news",
+   "score": 3.0,
+   "signals": [
+    "sig_spike",
+    "sig_div",
+    "sig_inflow"
+   ],
+   "baserate": {
+    "sig_spike": {
+     "5": {
+      "n": 5858,
+      "win": 38.2,
+      "avg": -1.53,
+      "med": -1.38,
+      "excess": -0.49,
+      "best": 245.9,
+      "worst": -60.0
+     },
+     "20": {
+      "n": 5046,
+      "win": 35.7,
+      "avg": -3.48,
+      "med": -2.94,
+      "excess": -1.02,
+      "best": 211.1,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 6111,
+      "win": 47.2,
+      "avg": -0.16,
+      "med": 0.0,
+      "excess": -0.08,
+      "best": 49.5,
+      "worst": -54.8
+     }
+    },
+    "sig_div": {
+     "5": {
+      "n": 22729,
+      "win": 45.9,
+      "avg": -0.13,
+      "med": -0.25,
+      "excess": 0.2,
+      "best": 63.3,
+      "worst": -24.2
+     },
+     "20": {
+      "n": 17541,
+      "win": 38.0,
+      "avg": -1.19,
+      "med": -1.67,
+      "excess": 0.84,
+      "best": 77.3,
+      "worst": -36.6
+     },
+     "1": {
+      "n": 24139,
+      "win": 49.3,
+      "avg": 0.02,
+      "med": 0.0,
+      "excess": 0.05,
+      "best": 37.2,
+      "worst": -18.5
+     }
+    },
+    "sig_inflow": {
+     "5": {
+      "n": 11591,
+      "win": 46.0,
+      "avg": -0.77,
+      "med": -0.32,
+      "excess": -0.25,
+      "best": 240.8,
+      "worst": -60.0
+     },
+     "20": {
+      "n": 9976,
+      "win": 43.7,
+      "avg": -2.79,
+      "med": -1.25,
+      "excess": -0.53,
+      "best": 145.8,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 12019,
+      "win": 47.8,
+      "avg": -0.18,
+      "med": 0.0,
+      "excess": -0.06,
+      "best": 49.5,
+      "worst": -35.2
+     }
+    }
+   },
+   "sector": "Finance",
+   "industry": "Real Estate Investment Trusts",
+   "segment": "기타",
+   "close": 209300.0,
+   "chg": -0.24,
+   "gap": 0.05,
+   "sma5": 192080.0,
+   "sma20": 181055.0,
+   "sma200": 187826.0,
+   "ext200": 11.43,
+   "rsi": 81.3,
+   "macd_h": 3500.96,
+   "rvol": 3.43,
+   "pw": 15.13,
+   "p1": 13.94,
+   "p3": 15.25,
+   "ytd": 0.4,
+   "pos52": 86.0,
+   "hi52": 215200.0,
+   "lo52": 172100.0,
+   "val": 21.9,
+   "mcap": 1743.0,
+   "per": 18.8,
+   "pbr": 1.59,
+   "eps": 11141.5,
+   "roe": 8.6,
+   "eqr": 51.8,
+   "div": 4.42,
+   "rev_q": null,
+   "rev_ttm": 10.4,
+   "cagr5": 10.0,
+   "eps_q": null,
+   "opm": 38.9,
+   "roic": 4.9,
+   "psr": 6.71,
+   "peg": 1.42,
+   "de": 0.82,
+   "inflow": 1.83,
+   "biz": "TOKYU REIT, Inc. was incorporated to invest in real estate on June 20, 2003 under the Law Concerning Investment Trusts and Investment Corporations of Japan (Law No. 198 of 1952, as amended), or the Investment Trust Law. ",
+   "atr": 4771.18,
+   "sma50": 181658.0,
+   "bb_up": 200876.0,
+   "bb_lo": 161234.0,
+   "adx": 25.9,
+   "stk": 93.5,
+   "std": 87.0,
+   "ich_base": 191750.0,
+   "ich_conv": 193350.0,
+   "ich_a": 180150.0,
+   "ich_b": 181850.0,
+   "piv_s1": 173133.0,
+   "piv_r1": 185133.0,
+   "tv_rec": 0.42,
+   "mtf": [
+    4083.0,
+    4084.0,
+    4081.0,
+    4071.0,
+    4964.0
+   ],
+   "rs": 85.0,
+   "who": [],
+   "s_pct": null,
+   "gy": 5.0,
+   "tdnet": [
+    {
+     "pub": "2026-12-22 12:00",
+     "title": "東急リアル・エステート投資法人投資口に対する公開買付けの開始に関するお知らせ",
+     "url": "https://webapi.yanoshin.jp/rd.php?https://www.release.tdnet.info/inbs/140120261222500724.pdf",
+     "bits": 1024,
+     "strong": true
+    }
+   ],
+   "llm": null
+  },
+  {
+   "code": "6062",
+   "name": "チャーム・ケア・コーポレーション",
+   "ticker": "TSE:6062",
+   "bucket": "news",
+   "score": 3.0,
+   "signals": [
+    "sig_high",
+    "sig_accel",
+    "sig_garp"
+   ],
+   "baserate": {
+    "sig_high": {
+     "5": {
+      "n": 6120,
+      "win": 40.1,
+      "avg": -0.72,
+      "med": -0.59,
+      "excess": -0.03,
+      "best": 109.2,
+      "worst": -41.6
+     },
+     "20": {
+      "n": 5000,
+      "win": 38.1,
+      "avg": -2.62,
+      "med": -1.76,
+      "excess": -0.3,
+      "best": 83.5,
+      "worst": -63.1
+     },
+     "1": {
+      "n": 6410,
+      "win": 40.2,
+      "avg": -0.28,
+      "med": -0.14,
+      "excess": 0.03,
+      "best": 33.1,
+      "worst": -29.4
+     }
+    },
+    "sig_accel": {
+     "5": {
+      "n": 47313,
+      "win": 45.5,
+      "avg": -0.47,
+      "med": -0.39,
+      "excess": 0.02,
+      "best": 117.5,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 38864,
+      "win": 40.3,
+      "avg": -2.36,
+      "med": -1.95,
+      "excess": 0.06,
+      "best": 136.2,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 49561,
+      "win": 49.0,
+      "avg": -0.08,
+      "med": 0.0,
+      "excess": 0.01,
+      "best": 39.0,
+      "worst": -70.7
+     }
+    },
+    "sig_garp": {
+     "5": {
+      "n": 27142,
+      "win": 46.7,
+      "avg": -0.35,
+      "med": -0.27,
+      "excess": 0.07,
+      "best": 88.9,
+      "worst": -73.6
+     },
+     "20": {
+      "n": 21561,
+      "win": 41.9,
+      "avg": -2.06,
+      "med": -1.62,
+      "excess": 0.15,
+      "best": 70.3,
+      "worst": -77.5
+     },
+     "1": {
+      "n": 28623,
+      "win": 49.8,
+      "avg": -0.05,
+      "med": 0.0,
+      "excess": 0.03,
+      "best": 26.1,
+      "worst": -70.7
+     }
+    }
+   },
+   "sector": "Health Services",
+   "industry": "Hospital/Nursing Management",
+   "segment": "프라임",
+   "close": 1947.0,
+   "chg": 0.1,
+   "gap": 0.1,
+   "sma5": 1949.6,
+   "sma20": 1962.15,
+   "sma200": 1451.1,
+   "ext200": 34.17,
+   "rsi": 71.3,
+   "macd_h": -19.53,
+   "rvol": 0.54,
+   "pw": -1.02,
+   "p1": -0.92,
+   "p3": 35.21,
+   "ytd": 52.7,
+   "pos52": 97.0,
+   "hi52": 1972.0,
+   "lo52": 1175.0,
+   "val": 4.3,
+   "mcap": 634.0,
+   "per": 14.3,
+   "pbr": 2.72,
+   "eps": 136.07,
+   "roe": 20.3,
+   "eqr": 44.9,
+   "div": 2.21,
+   "rev_q": 12.5,
+   "rev_ttm": 5.5,
+   "cagr5": 16.4,
+   "eps_q": 53.1,
+   "opm": 11.3,
+   "roic": 16.1,
+   "psr": 1.3,
+   "peg": 0.32,
+   "de": 0.49,
+   "inflow": 1.04,
+   "biz": "Charm Care Corporation, together with its subsidiaries, provides nursing care services in Japan. It operates in two segments, Long-Term Care Business and Other Businesses. The company develops, manages, and operates paid",
+   "atr": 11.27,
+   "sma50": 1751.4,
+   "bb_up": 1978.91,
+   "bb_lo": 1945.39,
+   "adx": 57.5,
+   "stk": 12.2,
+   "std": 11.2,
+   "ich_base": 1957.0,
+   "ich_conv": 1957.0,
+   "ich_a": 1655.0,
+   "ich_b": 1655.0,
+   "piv_s1": 1551.67,
+   "piv_r1": 2172.67,
+   "tv_rec": 0.27,
+   "mtf": [
+    6544.0,
+    1841.0,
+    4971.0,
+    4078.0,
+    4070.0
+   ],
+   "rs": 96.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [
+    {
+     "pub": "2026-12-22 16:00",
+     "title": "シップヘルスケアホールディングス株式会社による当社株券等に対する公開買付けの結果並びに親会社、主要株主及び主要株主である筆頭株主の異動に関するお知らせ",
+     "url": "https://webapi.yanoshin.jp/rd.php?https://www.release.tdnet.info/inbs/140120261222500971.pdf",
+     "bits": 1024,
+     "strong": true
+    }
+   ],
+   "llm": null
+  }
+ ],
+ "config": {
+  "MIN_VAL": 3.0,
+  "MIN_MCAP": 100.0,
+  "MIN_PRICE": 0.0,
+  "N_SHORT": 8,
+  "N_LONG": 8,
+  "N_NEWS": 4,
+  "MAX_PER_INDUSTRY": 3,
+  "COOLDOWN_DAYS": 3
+ }
+}
