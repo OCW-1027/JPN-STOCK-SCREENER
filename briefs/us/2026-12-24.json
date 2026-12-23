@@ -1,0 +1,4058 @@
+{
+ "date": "2026-12-24",
+ "market": "us",
+ "generated": "2026-12-24 06:37 JST",
+ "label_ko": "🇺🇸 미국",
+ "label_ja": "🇺🇸 米国",
+ "unit_ko": "$M",
+ "unit_ja": "$M",
+ "llm_mode": "off",
+ "baserate_days": 90,
+ "universe": {
+  "total": 5154,
+  "liquid": 2032,
+  "candidates": 16,
+  "regime": "off",
+  "a200": 30.7,
+  "a50": 33.8,
+  "nh": 200,
+  "nl": 1051,
+  "short": 8,
+  "long": 8,
+  "news": 0
+ },
+ "picks": [
+  {
+   "code": "INMD",
+   "name": "InMode Ltd.",
+   "ticker": "NASDAQ:INMD",
+   "bucket": "short",
+   "score": 4.0,
+   "signals": [
+    "sig_spike",
+    "sig_x5",
+    "sig_oversold",
+    "sig_macd"
+   ],
+   "baserate": {
+    "sig_spike": {
+     "5": {
+      "n": 13191,
+      "win": 43.0,
+      "avg": -2.16,
+      "med": -0.1,
+      "excess": -1.35,
+      "best": 356.2,
+      "worst": -96.0
+     },
+     "20": {
+      "n": 10531,
+      "win": 42.7,
+      "avg": -5.85,
+      "med": -1.15,
+      "excess": -2.22,
+      "best": 429.1,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 14490,
+      "win": 41.3,
+      "avg": -0.64,
+      "med": 0.0,
+      "excess": -0.51,
+      "best": 440.3,
+      "worst": -72.5
+     }
+    },
+    "sig_x5": {
+     "5": {
+      "n": 59728,
+      "win": 43.7,
+      "avg": -0.86,
+      "med": -0.6,
+      "excess": 0.04,
+      "best": 356.2,
+      "worst": -96.0
+     },
+     "20": {
+      "n": 49471,
+      "win": 38.9,
+      "avg": -3.44,
+      "med": -2.97,
+      "excess": 0.21,
+      "best": 367.8,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 63531,
+      "win": 45.9,
+      "avg": -0.16,
+      "med": -0.12,
+      "excess": 0.04,
+      "best": 355.6,
+      "worst": -70.3
+     }
+    },
+    "sig_oversold": {
+     "5": {
+      "n": 7468,
+      "win": 42.9,
+      "avg": -1.53,
+      "med": -0.94,
+      "excess": -1.09,
+      "best": 356.2,
+      "worst": -83.2
+     },
+     "20": {
+      "n": 6134,
+      "win": 39.2,
+      "avg": -4.94,
+      "med": -3.58,
+      "excess": -1.95,
+      "best": 367.8,
+      "worst": -94.2
+     },
+     "1": {
+      "n": 8188,
+      "win": 45.9,
+      "avg": -0.41,
+      "med": -0.19,
+      "excess": -0.42,
+      "best": 146.8,
+      "worst": -70.3
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 61241,
+      "win": 45.2,
+      "avg": -0.58,
+      "med": -0.34,
+      "excess": 0.57,
+      "best": 356.2,
+      "worst": -85.1
+     },
+     "20": {
+      "n": 50891,
+      "win": 40.5,
+      "avg": -2.36,
+      "med": -2.24,
+      "excess": 1.17,
+      "best": 252.9,
+      "worst": -90.1
+     },
+     "1": {
+      "n": 63734,
+      "win": 46.2,
+      "avg": -0.13,
+      "med": -0.05,
+      "excess": 0.11,
+      "best": 253.9,
+      "worst": -71.3
+     }
+    }
+   },
+   "sector": "Health Technology",
+   "industry": "Medical Specialties",
+   "segment": "NASDAQ",
+   "close": 12.16,
+   "chg": 0.41,
+   "gap": 0.17,
+   "sma5": 12.15,
+   "sma20": 12.45,
+   "sma200": 14.03,
+   "ext200": -13.31,
+   "rsi": 31.1,
+   "macd_h": 0.01,
+   "rvol": 4.42,
+   "pw": 0.58,
+   "p1": -2.25,
+   "p3": -14.61,
+   "ytd": -17.5,
+   "pos52": 3.0,
+   "hi52": 16.67,
+   "lo52": 12.01,
+   "val": 30.6,
+   "mcap": 697.0,
+   "per": 10.0,
+   "pbr": 1.07,
+   "eps": 1.23,
+   "roe": 11.4,
+   "eqr": 88.8,
+   "div": 0.0,
+   "rev_q": -1.1,
+   "rev_ttm": 2.5,
+   "cagr5": 12.4,
+   "eps_q": -5.4,
+   "opm": 17.6,
+   "roic": 11.3,
+   "psr": 2.15,
+   "peg": null,
+   "de": 0.01,
+   "inflow": 1.18,
+   "biz": "InMode Ltd. designs, develops, manufactures, and markets minimally invasive aesthetic medical products based on its proprietary radio frequency assisted lipolysis and deep subdermal fractional radiofrequency technologies",
+   "atr": 0.21,
+   "sma50": 13.1,
+   "bb_up": 13.05,
+   "bb_lo": 11.86,
+   "adx": 38.7,
+   "stk": 8.8,
+   "std": 8.0,
+   "ich_base": 12.56,
+   "ich_conv": 12.19,
+   "ich_a": 13.61,
+   "ich_b": 13.9,
+   "piv_s1": 12.01,
+   "piv_r1": 14.15,
+   "tv_rec": -0.26,
+   "mtf": [
+    3653.0,
+    7139.0,
+    7131.0,
+    8030.0,
+    7137.0
+   ],
+   "rs": 41.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "XIFR",
+   "name": "XPLR Infrastructure, LP",
+   "ticker": "NYSE:XIFR",
+   "bucket": "short",
+   "score": 4.0,
+   "signals": [
+    "sig_spike",
+    "sig_x5",
+    "sig_oversold",
+    "sig_value"
+   ],
+   "baserate": {
+    "sig_spike": {
+     "5": {
+      "n": 13191,
+      "win": 43.0,
+      "avg": -2.16,
+      "med": -0.1,
+      "excess": -1.35,
+      "best": 356.2,
+      "worst": -96.0
+     },
+     "20": {
+      "n": 10531,
+      "win": 42.7,
+      "avg": -5.85,
+      "med": -1.15,
+      "excess": -2.22,
+      "best": 429.1,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 14490,
+      "win": 41.3,
+      "avg": -0.64,
+      "med": 0.0,
+      "excess": -0.51,
+      "best": 440.3,
+      "worst": -72.5
+     }
+    },
+    "sig_x5": {
+     "5": {
+      "n": 59728,
+      "win": 43.7,
+      "avg": -0.86,
+      "med": -0.6,
+      "excess": 0.04,
+      "best": 356.2,
+      "worst": -96.0
+     },
+     "20": {
+      "n": 49471,
+      "win": 38.9,
+      "avg": -3.44,
+      "med": -2.97,
+      "excess": 0.21,
+      "best": 367.8,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 63531,
+      "win": 45.9,
+      "avg": -0.16,
+      "med": -0.12,
+      "excess": 0.04,
+      "best": 355.6,
+      "worst": -70.3
+     }
+    },
+    "sig_oversold": {
+     "5": {
+      "n": 7468,
+      "win": 42.9,
+      "avg": -1.53,
+      "med": -0.94,
+      "excess": -1.09,
+      "best": 356.2,
+      "worst": -83.2
+     },
+     "20": {
+      "n": 6134,
+      "win": 39.2,
+      "avg": -4.94,
+      "med": -3.58,
+      "excess": -1.95,
+      "best": 367.8,
+      "worst": -94.2
+     },
+     "1": {
+      "n": 8188,
+      "win": 45.9,
+      "avg": -0.41,
+      "med": -0.19,
+      "excess": -0.42,
+      "best": 146.8,
+      "worst": -70.3
+     }
+    },
+    "sig_value": {
+     "5": {
+      "n": 7345,
+      "win": 41.8,
+      "avg": -1.03,
+      "med": -0.89,
+      "excess": -0.36,
+      "best": 287.0,
+      "worst": -85.1
+     },
+     "20": {
+      "n": 5540,
+      "win": 33.2,
+      "avg": -4.22,
+      "med": -4.37,
+      "excess": -1.08,
+      "best": 203.0,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 7959,
+      "win": 45.8,
+      "avg": -0.26,
+      "med": -0.15,
+      "excess": -0.11,
+      "best": 227.5,
+      "worst": -70.9
+     }
+    }
+   },
+   "sector": "Utilities",
+   "industry": "Alternative Power Generation",
+   "segment": "NYSE",
+   "close": 5.51,
+   "chg": 0.18,
+   "gap": -1.09,
+   "sma5": 5.45,
+   "sma20": 5.88,
+   "sma200": 10.28,
+   "ext200": -46.42,
+   "rsi": 29.0,
+   "macd_h": 0.08,
+   "rvol": 4.33,
+   "pw": 7.62,
+   "p1": -18.13,
+   "p3": -48.07,
+   "ytd": -45.1,
+   "pos52": 6.0,
+   "hi52": 13.25,
+   "lo52": 5.04,
+   "val": 53.4,
+   "mcap": 1062.0,
+   "per": 3.4,
+   "pbr": 0.16,
+   "eps": 1.6,
+   "roe": 4.7,
+   "eqr": 53.9,
+   "div": 0.0,
+   "rev_q": 5.8,
+   "rev_ttm": -1.2,
+   "cagr5": 5.3,
+   "eps_q": null,
+   "opm": 3.3,
+   "roic": 1.8,
+   "psr": 0.44,
+   "peg": null,
+   "de": 1.86,
+   "inflow": 0.87,
+   "biz": "XPLR Infrastructure, LP engages in the energy selling business in the United States. It operates a portfolio of contracted clean energy assets, including wind, solar, and battery storage projects. The company was formerl",
+   "atr": 0.25,
+   "sma50": 7.37,
+   "bb_up": 6.96,
+   "bb_lo": 4.81,
+   "adx": 60.5,
+   "stk": 28.7,
+   "std": 24.6,
+   "ich_base": 6.18,
+   "ich_conv": 5.36,
+   "ich_a": 8.02,
+   "ich_b": 9.71,
+   "piv_s1": 5.43,
+   "piv_r1": 8.86,
+   "tv_rec": -0.26,
+   "mtf": [
+    1957.0,
+    6542.0,
+    7129.0,
+    8023.0,
+    7127.0
+   ],
+   "rs": 18.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "NATL",
+   "name": "NCR Atleos Corporation",
+   "ticker": "NYSE:NATL",
+   "bucket": "short",
+   "score": 4.0,
+   "signals": [
+    "sig_x5",
+    "sig_x20",
+    "sig_high",
+    "sig_trend"
+   ],
+   "baserate": {
+    "sig_x5": {
+     "5": {
+      "n": 59728,
+      "win": 43.7,
+      "avg": -0.86,
+      "med": -0.6,
+      "excess": 0.04,
+      "best": 356.2,
+      "worst": -96.0
+     },
+     "20": {
+      "n": 49471,
+      "win": 38.9,
+      "avg": -3.44,
+      "med": -2.97,
+      "excess": 0.21,
+      "best": 367.8,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 63531,
+      "win": 45.9,
+      "avg": -0.16,
+      "med": -0.12,
+      "excess": 0.04,
+      "best": 355.6,
+      "worst": -70.3
+     }
+    },
+    "sig_x20": {
+     "5": {
+      "n": 22128,
+      "win": 42.8,
+      "avg": -1.23,
+      "med": -0.76,
+      "excess": -0.21,
+      "best": 308.4,
+      "worst": -88.8
+     },
+     "20": {
+      "n": 17432,
+      "win": 37.5,
+      "avg": -3.79,
+      "med": -3.24,
+      "excess": -0.11,
+      "best": 264.5,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 23646,
+      "win": 45.3,
+      "avg": -0.23,
+      "med": -0.16,
+      "excess": 0.0,
+      "best": 355.6,
+      "worst": -70.3
+     }
+    },
+    "sig_high": {
+     "5": {
+      "n": 12112,
+      "win": 47.6,
+      "avg": -0.59,
+      "med": 0.0,
+      "excess": 0.55,
+      "best": 308.4,
+      "worst": -58.7
+     },
+     "20": {
+      "n": 9947,
+      "win": 52.5,
+      "avg": -1.55,
+      "med": 0.1,
+      "excess": 2.29,
+      "best": 230.5,
+      "worst": -72.3
+     },
+     "1": {
+      "n": 12692,
+      "win": 40.3,
+      "avg": -0.15,
+      "med": 0.0,
+      "excess": 0.12,
+      "best": 355.6,
+      "worst": -24.4
+     }
+    },
+    "sig_trend": {
+     "5": {
+      "n": 19622,
+      "win": 44.4,
+      "avg": -0.56,
+      "med": -0.34,
+      "excess": 0.64,
+      "best": 272.6,
+      "worst": -66.8
+     },
+     "20": {
+      "n": 16477,
+      "win": 37.0,
+      "avg": -2.64,
+      "med": -2.56,
+      "excess": 1.21,
+      "best": 91.8,
+      "worst": -74.1
+     },
+     "1": {
+      "n": 20318,
+      "win": 45.2,
+      "avg": -0.15,
+      "med": -0.07,
+      "excess": 0.14,
+      "best": 44.4,
+      "worst": -38.1
+     }
+    }
+   },
+   "sector": "Electronic Technology",
+   "industry": "Computer Processing Hardware",
+   "segment": "NYSE",
+   "close": 50.27,
+   "chg": 1.13,
+   "gap": 0.1,
+   "sma5": 49.78,
+   "sma20": 49.56,
+   "sma200": 45.88,
+   "ext200": 9.57,
+   "rsi": 64.8,
+   "macd_h": -0.04,
+   "rvol": 1.14,
+   "pw": 2.22,
+   "p1": 5.17,
+   "p3": 9.43,
+   "ytd": 32.4,
+   "pos52": 99.0,
+   "hi52": 50.46,
+   "lo52": 35.94,
+   "val": 55.8,
+   "mcap": 3676.0,
+   "per": 14.3,
+   "pbr": 6.59,
+   "eps": 3.62,
+   "roe": 59.7,
+   "eqr": 4.4,
+   "div": 0.0,
+   "rev_q": -2.0,
+   "rev_ttm": 2.2,
+   "cagr5": null,
+   "eps_q": 272.6,
+   "opm": 14.2,
+   "roic": 8.3,
+   "psr": 0.87,
+   "peg": 0.12,
+   "de": 4.78,
+   "inflow": 1.25,
+   "biz": "NCR Atleos Corporation, a financial technology company, engages in the provision of self-directed banking solutions to financial institutions, merchants, manufacturers, retailers, and consumers in the United States, rest",
+   "atr": 0.7,
+   "sma50": 48.09,
+   "bb_up": 50.15,
+   "bb_lo": 48.97,
+   "adx": 25.6,
+   "stk": 61.9,
+   "std": 55.0,
+   "ich_base": 48.63,
+   "ich_conv": 49.7,
+   "ich_a": 47.13,
+   "ich_b": 46.66,
+   "piv_s1": 46.85,
+   "piv_r1": 50.89,
+   "tv_rec": 0.56,
+   "mtf": [
+    4068.0,
+    4062.0,
+    4965.0,
+    4067.0,
+    3972.0
+   ],
+   "rs": 84.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "BXP",
+   "name": "BXP, Inc.",
+   "ticker": "NYSE:BXP",
+   "bucket": "short",
+   "score": 7.0,
+   "signals": [
+    "sig_x5",
+    "sig_x20",
+    "sig_gc",
+    "sig_reclaim",
+    "sig_trend",
+    "sig_macd",
+    "sig_div"
+   ],
+   "baserate": {
+    "sig_x5": {
+     "5": {
+      "n": 59728,
+      "win": 43.7,
+      "avg": -0.86,
+      "med": -0.6,
+      "excess": 0.04,
+      "best": 356.2,
+      "worst": -96.0
+     },
+     "20": {
+      "n": 49471,
+      "win": 38.9,
+      "avg": -3.44,
+      "med": -2.97,
+      "excess": 0.21,
+      "best": 367.8,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 63531,
+      "win": 45.9,
+      "avg": -0.16,
+      "med": -0.12,
+      "excess": 0.04,
+      "best": 355.6,
+      "worst": -70.3
+     }
+    },
+    "sig_x20": {
+     "5": {
+      "n": 22128,
+      "win": 42.8,
+      "avg": -1.23,
+      "med": -0.76,
+      "excess": -0.21,
+      "best": 308.4,
+      "worst": -88.8
+     },
+     "20": {
+      "n": 17432,
+      "win": 37.5,
+      "avg": -3.79,
+      "med": -3.24,
+      "excess": -0.11,
+      "best": 264.5,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 23646,
+      "win": 45.3,
+      "avg": -0.23,
+      "med": -0.16,
+      "excess": 0.0,
+      "best": 355.6,
+      "worst": -70.3
+     }
+    },
+    "sig_gc": {
+     "5": {
+      "n": 14989,
+      "win": 44.0,
+      "avg": -0.64,
+      "med": -0.37,
+      "excess": 0.28,
+      "best": 272.6,
+      "worst": -76.0
+     },
+     "20": {
+      "n": 12372,
+      "win": 41.1,
+      "avg": -2.35,
+      "med": -1.91,
+      "excess": 1.04,
+      "best": 235.1,
+      "worst": -85.5
+     },
+     "1": {
+      "n": 15613,
+      "win": 45.0,
+      "avg": -0.13,
+      "med": -0.06,
+      "excess": 0.06,
+      "best": 36.7,
+      "worst": -38.1
+     }
+    },
+    "sig_reclaim": {
+     "5": {
+      "n": 20612,
+      "win": 44.0,
+      "avg": -0.69,
+      "med": -0.4,
+      "excess": 0.24,
+      "best": 308.4,
+      "worst": -80.6
+     },
+     "20": {
+      "n": 17242,
+      "win": 39.8,
+      "avg": -2.6,
+      "med": -2.21,
+      "excess": 0.81,
+      "best": 218.1,
+      "worst": -86.2
+     },
+     "1": {
+      "n": 21466,
+      "win": 46.5,
+      "avg": -0.08,
+      "med": -0.02,
+      "excess": 0.1,
+      "best": 355.6,
+      "worst": -69.9
+     }
+    },
+    "sig_trend": {
+     "5": {
+      "n": 19622,
+      "win": 44.4,
+      "avg": -0.56,
+      "med": -0.34,
+      "excess": 0.64,
+      "best": 272.6,
+      "worst": -66.8
+     },
+     "20": {
+      "n": 16477,
+      "win": 37.0,
+      "avg": -2.64,
+      "med": -2.56,
+      "excess": 1.21,
+      "best": 91.8,
+      "worst": -74.1
+     },
+     "1": {
+      "n": 20318,
+      "win": 45.2,
+      "avg": -0.15,
+      "med": -0.07,
+      "excess": 0.14,
+      "best": 44.4,
+      "worst": -38.1
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 61241,
+      "win": 45.2,
+      "avg": -0.58,
+      "med": -0.34,
+      "excess": 0.57,
+      "best": 356.2,
+      "worst": -85.1
+     },
+     "20": {
+      "n": 50891,
+      "win": 40.5,
+      "avg": -2.36,
+      "med": -2.24,
+      "excess": 1.17,
+      "best": 252.9,
+      "worst": -90.1
+     },
+     "1": {
+      "n": 63734,
+      "win": 46.2,
+      "avg": -0.13,
+      "med": -0.05,
+      "excess": 0.11,
+      "best": 253.9,
+      "worst": -71.3
+     }
+    },
+    "sig_div": {
+     "5": {
+      "n": 31483,
+      "win": 42.5,
+      "avg": -0.67,
+      "med": -0.68,
+      "excess": 0.17,
+      "best": 111.9,
+      "worst": -65.0
+     },
+     "20": {
+      "n": 25543,
+      "win": 36.7,
+      "avg": -2.67,
+      "med": -2.99,
+      "excess": 0.66,
+      "best": 89.6,
+      "worst": -78.1
+     },
+     "1": {
+      "n": 33229,
+      "win": 45.9,
+      "avg": -0.12,
+      "med": -0.12,
+      "excess": 0.06,
+      "best": 42.9,
+      "worst": -63.9
+     }
+    }
+   },
+   "sector": "Finance",
+   "industry": "Real Estate Investment Trusts",
+   "segment": "NYSE",
+   "close": 63.24,
+   "chg": 0.83,
+   "gap": 0.24,
+   "sma5": 62.91,
+   "sma20": 62.9,
+   "sma200": 62.36,
+   "ext200": 1.42,
+   "rsi": 52.4,
+   "macd_h": 0.03,
+   "rvol": 0.68,
+   "pw": 2.28,
+   "p1": 1.18,
+   "p3": 1.33,
+   "ytd": -6.4,
+   "pos52": 54.0,
+   "hi52": 74.94,
+   "lo52": 49.72,
+   "val": 60.8,
+   "mcap": 10017.0,
+   "per": 18.9,
+   "pbr": 1.94,
+   "eps": 3.36,
+   "roe": 10.4,
+   "eqr": 29.7,
+   "div": 4.46,
+   "rev_q": 4.6,
+   "rev_ttm": 2.7,
+   "cagr5": 4.7,
+   "eps_q": null,
+   "opm": 29.2,
+   "roic": 2.7,
+   "psr": 2.89,
+   "peg": null,
+   "de": 3.33,
+   "inflow": 1.08,
+   "biz": "BXP, Inc. is the largest publicly traded developer, owner, and manager of premier workplaces in the United States. It is concentrated in six dynamic gateway markets - Boston, Los Angeles, New York, San Francisco, Seattle",
+   "atr": 1.51,
+   "sma50": 62.49,
+   "bb_up": 64.27,
+   "bb_lo": 61.52,
+   "adx": 10.2,
+   "stk": 70.1,
+   "std": 67.6,
+   "ich_base": 62.54,
+   "ich_conv": 62.21,
+   "ich_a": 63.47,
+   "ich_b": 62.89,
+   "piv_s1": 60.1,
+   "piv_r1": 66.39,
+   "tv_rec": 0.27,
+   "mtf": [
+    3760.0,
+    3754.0,
+    3752.0,
+    7449.0,
+    6547.0
+   ],
+   "rs": 60.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "BSM",
+   "name": "Black Stone Minerals, L.P.",
+   "ticker": "NYSE:BSM",
+   "bucket": "short",
+   "score": 6.0,
+   "signals": [
+    "sig_x5",
+    "sig_x20",
+    "sig_macd",
+    "sig_div",
+    "sig_qual",
+    "sig_inflow"
+   ],
+   "baserate": {
+    "sig_x5": {
+     "5": {
+      "n": 59728,
+      "win": 43.7,
+      "avg": -0.86,
+      "med": -0.6,
+      "excess": 0.04,
+      "best": 356.2,
+      "worst": -96.0
+     },
+     "20": {
+      "n": 49471,
+      "win": 38.9,
+      "avg": -3.44,
+      "med": -2.97,
+      "excess": 0.21,
+      "best": 367.8,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 63531,
+      "win": 45.9,
+      "avg": -0.16,
+      "med": -0.12,
+      "excess": 0.04,
+      "best": 355.6,
+      "worst": -70.3
+     }
+    },
+    "sig_x20": {
+     "5": {
+      "n": 22128,
+      "win": 42.8,
+      "avg": -1.23,
+      "med": -0.76,
+      "excess": -0.21,
+      "best": 308.4,
+      "worst": -88.8
+     },
+     "20": {
+      "n": 17432,
+      "win": 37.5,
+      "avg": -3.79,
+      "med": -3.24,
+      "excess": -0.11,
+      "best": 264.5,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 23646,
+      "win": 45.3,
+      "avg": -0.23,
+      "med": -0.16,
+      "excess": 0.0,
+      "best": 355.6,
+      "worst": -70.3
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 61241,
+      "win": 45.2,
+      "avg": -0.58,
+      "med": -0.34,
+      "excess": 0.57,
+      "best": 356.2,
+      "worst": -85.1
+     },
+     "20": {
+      "n": 50891,
+      "win": 40.5,
+      "avg": -2.36,
+      "med": -2.24,
+      "excess": 1.17,
+      "best": 252.9,
+      "worst": -90.1
+     },
+     "1": {
+      "n": 63734,
+      "win": 46.2,
+      "avg": -0.13,
+      "med": -0.05,
+      "excess": 0.11,
+      "best": 253.9,
+      "worst": -71.3
+     }
+    },
+    "sig_div": {
+     "5": {
+      "n": 31483,
+      "win": 42.5,
+      "avg": -0.67,
+      "med": -0.68,
+      "excess": 0.17,
+      "best": 111.9,
+      "worst": -65.0
+     },
+     "20": {
+      "n": 25543,
+      "win": 36.7,
+      "avg": -2.67,
+      "med": -2.99,
+      "excess": 0.66,
+      "best": 89.6,
+      "worst": -78.1
+     },
+     "1": {
+      "n": 33229,
+      "win": 45.9,
+      "avg": -0.12,
+      "med": -0.12,
+      "excess": 0.06,
+      "best": 42.9,
+      "worst": -63.9
+     }
+    },
+    "sig_qual": {
+     "5": {
+      "n": 30405,
+      "win": 46.9,
+      "avg": -0.42,
+      "med": -0.35,
+      "excess": 0.45,
+      "best": 78.3,
+      "worst": -52.2
+     },
+     "20": {
+      "n": 24542,
+      "win": 41.6,
+      "avg": -2.25,
+      "med": -2.16,
+      "excess": 1.14,
+      "best": 108.6,
+      "worst": -58.0
+     },
+     "1": {
+      "n": 31988,
+      "win": 49.0,
+      "avg": -0.06,
+      "med": -0.03,
+      "excess": 0.13,
+      "best": 133.3,
+      "worst": -54.7
+     }
+    },
+    "sig_inflow": {
+     "5": {
+      "n": 23332,
+      "win": 41.6,
+      "avg": -1.66,
+      "med": -0.82,
+      "excess": -0.26,
+      "best": 287.0,
+      "worst": -96.0
+     },
+     "20": {
+      "n": 19054,
+      "win": 43.5,
+      "avg": -3.32,
+      "med": -1.45,
+      "excess": 0.16,
+      "best": 252.1,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 25700,
+      "win": 46.3,
+      "avg": -0.31,
+      "med": -0.05,
+      "excess": -0.08,
+      "best": 227.5,
+      "worst": -72.5
+     }
+    }
+   },
+   "sector": "Miscellaneous",
+   "industry": "Investment Trusts/Mutual Funds",
+   "segment": "NYSE",
+   "close": 13.22,
+   "chg": 5.0,
+   "gap": 0.71,
+   "sma5": 12.9,
+   "sma20": 13.21,
+   "sma200": 14.25,
+   "ext200": -7.2,
+   "rsi": 47.7,
+   "macd_h": 0.02,
+   "rvol": 1.81,
+   "pw": 2.16,
+   "p1": -0.75,
+   "p3": -9.76,
+   "ytd": -0.2,
+   "pos52": 22.0,
+   "hi52": 15.49,
+   "lo52": 12.58,
+   "val": 22.7,
+   "mcap": 2680.0,
+   "per": 13.1,
+   "pbr": 3.55,
+   "eps": 1.01,
+   "roe": 22.0,
+   "eqr": 84.9,
+   "div": 10.09,
+   "rev_q": 23.5,
+   "rev_ttm": 5.7,
+   "cagr5": 7.3,
+   "eps_q": -46.9,
+   "opm": 64.1,
+   "roic": 19.5,
+   "psr": 6.63,
+   "peg": null,
+   "de": 0.18,
+   "inflow": 1.88,
+   "biz": "Black Stone Minerals, L.P., together with its subsidiaries, owns and manages oil and natural gas mineral interests. It owns mineral interests in approximately 16.9 million gross acres, nonparticipating royalty interests ",
+   "atr": 0.3,
+   "sma50": 13.87,
+   "bb_up": 13.81,
+   "bb_lo": 12.62,
+   "adx": 35.1,
+   "stk": 32.6,
+   "std": 22.6,
+   "ich_base": 13.34,
+   "ich_conv": 12.94,
+   "ich_a": 14.15,
+   "ich_b": 14.31,
+   "piv_s1": 12.74,
+   "piv_r1": 14.61,
+   "tv_rec": -0.02,
+   "mtf": [
+    3759.0,
+    3655.0,
+    948.0,
+    8040.0,
+    7443.0
+   ],
+   "rs": 52.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "CRCT",
+   "name": "Cricut, Inc.",
+   "ticker": "NASDAQ:CRCT",
+   "bucket": "short",
+   "score": 6.0,
+   "signals": [
+    "sig_x5",
+    "sig_high",
+    "sig_macd",
+    "sig_qual",
+    "sig_accel",
+    "sig_inflow"
+   ],
+   "baserate": {
+    "sig_x5": {
+     "5": {
+      "n": 59728,
+      "win": 43.7,
+      "avg": -0.86,
+      "med": -0.6,
+      "excess": 0.04,
+      "best": 356.2,
+      "worst": -96.0
+     },
+     "20": {
+      "n": 49471,
+      "win": 38.9,
+      "avg": -3.44,
+      "med": -2.97,
+      "excess": 0.21,
+      "best": 367.8,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 63531,
+      "win": 45.9,
+      "avg": -0.16,
+      "med": -0.12,
+      "excess": 0.04,
+      "best": 355.6,
+      "worst": -70.3
+     }
+    },
+    "sig_high": {
+     "5": {
+      "n": 12112,
+      "win": 47.6,
+      "avg": -0.59,
+      "med": 0.0,
+      "excess": 0.55,
+      "best": 308.4,
+      "worst": -58.7
+     },
+     "20": {
+      "n": 9947,
+      "win": 52.5,
+      "avg": -1.55,
+      "med": 0.1,
+      "excess": 2.29,
+      "best": 230.5,
+      "worst": -72.3
+     },
+     "1": {
+      "n": 12692,
+      "win": 40.3,
+      "avg": -0.15,
+      "med": 0.0,
+      "excess": 0.12,
+      "best": 355.6,
+      "worst": -24.4
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 61241,
+      "win": 45.2,
+      "avg": -0.58,
+      "med": -0.34,
+      "excess": 0.57,
+      "best": 356.2,
+      "worst": -85.1
+     },
+     "20": {
+      "n": 50891,
+      "win": 40.5,
+      "avg": -2.36,
+      "med": -2.24,
+      "excess": 1.17,
+      "best": 252.9,
+      "worst": -90.1
+     },
+     "1": {
+      "n": 63734,
+      "win": 46.2,
+      "avg": -0.13,
+      "med": -0.05,
+      "excess": 0.11,
+      "best": 253.9,
+      "worst": -71.3
+     }
+    },
+    "sig_qual": {
+     "5": {
+      "n": 30405,
+      "win": 46.9,
+      "avg": -0.42,
+      "med": -0.35,
+      "excess": 0.45,
+      "best": 78.3,
+      "worst": -52.2
+     },
+     "20": {
+      "n": 24542,
+      "win": 41.6,
+      "avg": -2.25,
+      "med": -2.16,
+      "excess": 1.14,
+      "best": 108.6,
+      "worst": -58.0
+     },
+     "1": {
+      "n": 31988,
+      "win": 49.0,
+      "avg": -0.06,
+      "med": -0.03,
+      "excess": 0.13,
+      "best": 133.3,
+      "worst": -54.7
+     }
+    },
+    "sig_accel": {
+     "5": {
+      "n": 81092,
+      "win": 46.3,
+      "avg": -0.42,
+      "med": -0.35,
+      "excess": 0.51,
+      "best": 113.2,
+      "worst": -63.3
+     },
+     "20": {
+      "n": 66466,
+      "win": 42.7,
+      "avg": -1.65,
+      "med": -1.71,
+      "excess": 1.7,
+      "best": 178.2,
+      "worst": -88.5
+     },
+     "1": {
+      "n": 85043,
+      "win": 48.1,
+      "avg": -0.08,
+      "med": -0.06,
+      "excess": 0.12,
+      "best": 80.2,
+      "worst": -57.0
+     }
+    },
+    "sig_inflow": {
+     "5": {
+      "n": 23332,
+      "win": 41.6,
+      "avg": -1.66,
+      "med": -0.82,
+      "excess": -0.26,
+      "best": 287.0,
+      "worst": -96.0
+     },
+     "20": {
+      "n": 19054,
+      "win": 43.5,
+      "avg": -3.32,
+      "med": -1.45,
+      "excess": 0.16,
+      "best": 252.1,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 25700,
+      "win": 46.3,
+      "avg": -0.31,
+      "med": -0.05,
+      "excess": -0.08,
+      "best": 227.5,
+      "worst": -72.5
+     }
+    }
+   },
+   "sector": "Distribution Services",
+   "industry": "Wholesale Distributors",
+   "segment": "NASDAQ",
+   "close": 10.62,
+   "chg": 1.63,
+   "gap": 0.0,
+   "sma5": 10.47,
+   "sma20": 9.7,
+   "sma200": 5.71,
+   "ext200": 85.92,
+   "rsi": 72.4,
+   "macd_h": 0.02,
+   "rvol": 1.17,
+   "pw": 8.87,
+   "p1": 25.24,
+   "p3": 80.92,
+   "ytd": 113.2,
+   "pos52": 99.0,
+   "hi52": 10.71,
+   "lo52": 3.73,
+   "val": 17.4,
+   "mcap": 2177.0,
+   "per": 23.7,
+   "pbr": 5.54,
+   "eps": 0.45,
+   "roe": 25.1,
+   "eqr": 62.0,
+   "div": 1.91,
+   "rev_q": 10.7,
+   "rev_ttm": -0.9,
+   "cagr5": -5.9,
+   "eps_q": 37.3,
+   "opm": 16.7,
+   "roic": 24.6,
+   "psr": 3.26,
+   "peg": 1.24,
+   "de": 0.02,
+   "inflow": 1.7,
+   "biz": "Cricut, Inc. engages in the design, marketing, and distribution of a creativity platform that enables users to turn ideas into professional-looking handmade goods in the United States, Canada, the United Kingdom, Ireland",
+   "atr": 0.43,
+   "sma50": 8.37,
+   "bb_up": 10.8,
+   "bb_lo": 8.6,
+   "adx": 36.9,
+   "stk": 89.3,
+   "std": 90.0,
+   "ich_base": 9.4,
+   "ich_conv": 9.95,
+   "ich_a": 8.41,
+   "ich_b": 7.51,
+   "piv_s1": 6.65,
+   "piv_r1": 10.42,
+   "tv_rec": 0.45,
+   "mtf": [
+    4063.0,
+    4070.0,
+    4072.0,
+    4083.0,
+    4069.0
+   ],
+   "rs": 98.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "PLUS",
+   "name": "ePlus inc.",
+   "ticker": "NASDAQ:PLUS",
+   "bucket": "short",
+   "score": 6.0,
+   "signals": [
+    "sig_x5",
+    "sig_high",
+    "sig_trend",
+    "sig_macd",
+    "sig_accel",
+    "sig_inflow"
+   ],
+   "baserate": {
+    "sig_x5": {
+     "5": {
+      "n": 59728,
+      "win": 43.7,
+      "avg": -0.86,
+      "med": -0.6,
+      "excess": 0.04,
+      "best": 356.2,
+      "worst": -96.0
+     },
+     "20": {
+      "n": 49471,
+      "win": 38.9,
+      "avg": -3.44,
+      "med": -2.97,
+      "excess": 0.21,
+      "best": 367.8,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 63531,
+      "win": 45.9,
+      "avg": -0.16,
+      "med": -0.12,
+      "excess": 0.04,
+      "best": 355.6,
+      "worst": -70.3
+     }
+    },
+    "sig_high": {
+     "5": {
+      "n": 12112,
+      "win": 47.6,
+      "avg": -0.59,
+      "med": 0.0,
+      "excess": 0.55,
+      "best": 308.4,
+      "worst": -58.7
+     },
+     "20": {
+      "n": 9947,
+      "win": 52.5,
+      "avg": -1.55,
+      "med": 0.1,
+      "excess": 2.29,
+      "best": 230.5,
+      "worst": -72.3
+     },
+     "1": {
+      "n": 12692,
+      "win": 40.3,
+      "avg": -0.15,
+      "med": 0.0,
+      "excess": 0.12,
+      "best": 355.6,
+      "worst": -24.4
+     }
+    },
+    "sig_trend": {
+     "5": {
+      "n": 19622,
+      "win": 44.4,
+      "avg": -0.56,
+      "med": -0.34,
+      "excess": 0.64,
+      "best": 272.6,
+      "worst": -66.8
+     },
+     "20": {
+      "n": 16477,
+      "win": 37.0,
+      "avg": -2.64,
+      "med": -2.56,
+      "excess": 1.21,
+      "best": 91.8,
+      "worst": -74.1
+     },
+     "1": {
+      "n": 20318,
+      "win": 45.2,
+      "avg": -0.15,
+      "med": -0.07,
+      "excess": 0.14,
+      "best": 44.4,
+      "worst": -38.1
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 61241,
+      "win": 45.2,
+      "avg": -0.58,
+      "med": -0.34,
+      "excess": 0.57,
+      "best": 356.2,
+      "worst": -85.1
+     },
+     "20": {
+      "n": 50891,
+      "win": 40.5,
+      "avg": -2.36,
+      "med": -2.24,
+      "excess": 1.17,
+      "best": 252.9,
+      "worst": -90.1
+     },
+     "1": {
+      "n": 63734,
+      "win": 46.2,
+      "avg": -0.13,
+      "med": -0.05,
+      "excess": 0.11,
+      "best": 253.9,
+      "worst": -71.3
+     }
+    },
+    "sig_accel": {
+     "5": {
+      "n": 81092,
+      "win": 46.3,
+      "avg": -0.42,
+      "med": -0.35,
+      "excess": 0.51,
+      "best": 113.2,
+      "worst": -63.3
+     },
+     "20": {
+      "n": 66466,
+      "win": 42.7,
+      "avg": -1.65,
+      "med": -1.71,
+      "excess": 1.7,
+      "best": 178.2,
+      "worst": -88.5
+     },
+     "1": {
+      "n": 85043,
+      "win": 48.1,
+      "avg": -0.08,
+      "med": -0.06,
+      "excess": 0.12,
+      "best": 80.2,
+      "worst": -57.0
+     }
+    },
+    "sig_inflow": {
+     "5": {
+      "n": 23332,
+      "win": 41.6,
+      "avg": -1.66,
+      "med": -0.82,
+      "excess": -0.26,
+      "best": 287.0,
+      "worst": -96.0
+     },
+     "20": {
+      "n": 19054,
+      "win": 43.5,
+      "avg": -3.32,
+      "med": -1.45,
+      "excess": 0.16,
+      "best": 252.1,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 25700,
+      "win": 46.3,
+      "avg": -0.31,
+      "med": -0.05,
+      "excess": -0.08,
+      "best": 227.5,
+      "worst": -72.5
+     }
+    }
+   },
+   "sector": "Technology Services",
+   "industry": "Packaged Software",
+   "segment": "NASDAQ",
+   "close": 105.67,
+   "chg": 3.29,
+   "gap": 0.55,
+   "sma5": 102.47,
+   "sma20": 99.84,
+   "sma200": 88.29,
+   "ext200": 19.69,
+   "rsi": 64.5,
+   "macd_h": 0.45,
+   "rvol": 0.96,
+   "pw": 9.5,
+   "p1": 9.36,
+   "p3": 15.12,
+   "ytd": 20.4,
+   "pos52": 98.0,
+   "hi52": 106.34,
+   "lo52": 73.08,
+   "val": 28.8,
+   "mcap": 2658.0,
+   "per": 21.0,
+   "pbr": 2.51,
+   "eps": 5.05,
+   "roe": 12.1,
+   "eqr": 62.6,
+   "div": 1.04,
+   "rev_q": 9.7,
+   "rev_ttm": 12.1,
+   "cagr5": 9.5,
+   "eps_q": 18.1,
+   "opm": 7.0,
+   "roic": 12.1,
+   "psr": 1.14,
+   "peg": 1.55,
+   "de": 0.0,
+   "inflow": 1.72,
+   "biz": "ePlus inc., together with its subsidiaries, provides information technology (IT) solutions that enable organizations to optimize IT environment and supply chain processes in the United States and internationally. The com",
+   "atr": 3.77,
+   "sma50": 96.41,
+   "bb_up": 105.55,
+   "bb_lo": 94.14,
+   "adx": 13.6,
+   "stk": 76.8,
+   "std": 69.0,
+   "ich_base": 98.88,
+   "ich_conv": 100.15,
+   "ich_a": 89.55,
+   "ich_b": 89.55,
+   "piv_s1": 84.29,
+   "piv_r1": 104.47,
+   "tv_rec": 0.56,
+   "mtf": [
+    4072.0,
+    4068.0,
+    4065.0,
+    4065.0,
+    4067.0
+   ],
+   "rs": 87.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "TRVI",
+   "name": "Trevi Therapeutics, Inc.",
+   "ticker": "NASDAQ:TRVI",
+   "bucket": "short",
+   "score": 6.0,
+   "signals": [
+    "sig_x5",
+    "sig_x20",
+    "sig_gc",
+    "sig_reclaim",
+    "sig_trend",
+    "sig_macd"
+   ],
+   "baserate": {
+    "sig_x5": {
+     "5": {
+      "n": 59728,
+      "win": 43.7,
+      "avg": -0.86,
+      "med": -0.6,
+      "excess": 0.04,
+      "best": 356.2,
+      "worst": -96.0
+     },
+     "20": {
+      "n": 49471,
+      "win": 38.9,
+      "avg": -3.44,
+      "med": -2.97,
+      "excess": 0.21,
+      "best": 367.8,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 63531,
+      "win": 45.9,
+      "avg": -0.16,
+      "med": -0.12,
+      "excess": 0.04,
+      "best": 355.6,
+      "worst": -70.3
+     }
+    },
+    "sig_x20": {
+     "5": {
+      "n": 22128,
+      "win": 42.8,
+      "avg": -1.23,
+      "med": -0.76,
+      "excess": -0.21,
+      "best": 308.4,
+      "worst": -88.8
+     },
+     "20": {
+      "n": 17432,
+      "win": 37.5,
+      "avg": -3.79,
+      "med": -3.24,
+      "excess": -0.11,
+      "best": 264.5,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 23646,
+      "win": 45.3,
+      "avg": -0.23,
+      "med": -0.16,
+      "excess": 0.0,
+      "best": 355.6,
+      "worst": -70.3
+     }
+    },
+    "sig_gc": {
+     "5": {
+      "n": 14989,
+      "win": 44.0,
+      "avg": -0.64,
+      "med": -0.37,
+      "excess": 0.28,
+      "best": 272.6,
+      "worst": -76.0
+     },
+     "20": {
+      "n": 12372,
+      "win": 41.1,
+      "avg": -2.35,
+      "med": -1.91,
+      "excess": 1.04,
+      "best": 235.1,
+      "worst": -85.5
+     },
+     "1": {
+      "n": 15613,
+      "win": 45.0,
+      "avg": -0.13,
+      "med": -0.06,
+      "excess": 0.06,
+      "best": 36.7,
+      "worst": -38.1
+     }
+    },
+    "sig_reclaim": {
+     "5": {
+      "n": 20612,
+      "win": 44.0,
+      "avg": -0.69,
+      "med": -0.4,
+      "excess": 0.24,
+      "best": 308.4,
+      "worst": -80.6
+     },
+     "20": {
+      "n": 17242,
+      "win": 39.8,
+      "avg": -2.6,
+      "med": -2.21,
+      "excess": 0.81,
+      "best": 218.1,
+      "worst": -86.2
+     },
+     "1": {
+      "n": 21466,
+      "win": 46.5,
+      "avg": -0.08,
+      "med": -0.02,
+      "excess": 0.1,
+      "best": 355.6,
+      "worst": -69.9
+     }
+    },
+    "sig_trend": {
+     "5": {
+      "n": 19622,
+      "win": 44.4,
+      "avg": -0.56,
+      "med": -0.34,
+      "excess": 0.64,
+      "best": 272.6,
+      "worst": -66.8
+     },
+     "20": {
+      "n": 16477,
+      "win": 37.0,
+      "avg": -2.64,
+      "med": -2.56,
+      "excess": 1.21,
+      "best": 91.8,
+      "worst": -74.1
+     },
+     "1": {
+      "n": 20318,
+      "win": 45.2,
+      "avg": -0.15,
+      "med": -0.07,
+      "excess": 0.14,
+      "best": 44.4,
+      "worst": -38.1
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 61241,
+      "win": 45.2,
+      "avg": -0.58,
+      "med": -0.34,
+      "excess": 0.57,
+      "best": 356.2,
+      "worst": -85.1
+     },
+     "20": {
+      "n": 50891,
+      "win": 40.5,
+      "avg": -2.36,
+      "med": -2.24,
+      "excess": 1.17,
+      "best": 252.9,
+      "worst": -90.1
+     },
+     "1": {
+      "n": 63734,
+      "win": 46.2,
+      "avg": -0.13,
+      "med": -0.05,
+      "excess": 0.11,
+      "best": 253.9,
+      "worst": -71.3
+     }
+    }
+   },
+   "sector": "Health Technology",
+   "industry": "Biotechnology",
+   "segment": "NASDAQ",
+   "close": 15.36,
+   "chg": 2.81,
+   "gap": 0.2,
+   "sma5": 15.33,
+   "sma20": 15.01,
+   "sma200": 14.97,
+   "ext200": 2.64,
+   "rsi": 55.9,
+   "macd_h": 0.02,
+   "rvol": 0.79,
+   "pw": 5.5,
+   "p1": 6.63,
+   "p3": 7.64,
+   "ytd": 22.1,
+   "pos52": 53.0,
+   "hi52": 20.22,
+   "lo52": 9.82,
+   "val": 19.1,
+   "mcap": 2130.0,
+   "per": null,
+   "pbr": 7.23,
+   "eps": -0.4,
+   "roe": -24.7,
+   "eqr": 96.7,
+   "div": 0.0,
+   "rev_q": null,
+   "rev_ttm": null,
+   "cagr5": null,
+   "eps_q": -65.2,
+   "opm": null,
+   "roic": -24.6,
+   "psr": null,
+   "peg": -5.75,
+   "de": 0.0,
+   "inflow": 0.91,
+   "biz": "Trevi Therapeutics, Inc., a clinical-stage biopharmaceutical company, develops and commercializes investigational therapy for the treatment of chronic cough in patients with idiopathic pulmonary fibrosis (IPF) and non-IP",
+   "atr": 0.76,
+   "sma50": 14.07,
+   "bb_up": 16.04,
+   "bb_lo": 13.97,
+   "adx": 16.2,
+   "stk": 62.1,
+   "std": 64.4,
+   "ich_base": 14.49,
+   "ich_conv": 14.86,
+   "ich_a": 13.87,
+   "ich_b": 14.51,
+   "piv_s1": 13.45,
+   "piv_r1": 16.32,
+   "tv_rec": 0.4,
+   "mtf": [
+    3755.0,
+    3756.0,
+    3756.0,
+    3753.0,
+    4963.0
+   ],
+   "rs": 75.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "DINO",
+   "name": "HF Sinclair Corporation",
+   "ticker": "NYSE:DINO",
+   "bucket": "long",
+   "score": 8.0,
+   "signals": [
+    "sig_gc",
+    "sig_reclaim",
+    "sig_trend",
+    "sig_qual",
+    "sig_growth",
+    "sig_accel",
+    "sig_garp",
+    "sig_inflow"
+   ],
+   "baserate": {
+    "sig_gc": {
+     "5": {
+      "n": 14989,
+      "win": 44.0,
+      "avg": -0.64,
+      "med": -0.37,
+      "excess": 0.28,
+      "best": 272.6,
+      "worst": -76.0
+     },
+     "20": {
+      "n": 12372,
+      "win": 41.1,
+      "avg": -2.35,
+      "med": -1.91,
+      "excess": 1.04,
+      "best": 235.1,
+      "worst": -85.5
+     },
+     "1": {
+      "n": 15613,
+      "win": 45.0,
+      "avg": -0.13,
+      "med": -0.06,
+      "excess": 0.06,
+      "best": 36.7,
+      "worst": -38.1
+     }
+    },
+    "sig_reclaim": {
+     "5": {
+      "n": 20612,
+      "win": 44.0,
+      "avg": -0.69,
+      "med": -0.4,
+      "excess": 0.24,
+      "best": 308.4,
+      "worst": -80.6
+     },
+     "20": {
+      "n": 17242,
+      "win": 39.8,
+      "avg": -2.6,
+      "med": -2.21,
+      "excess": 0.81,
+      "best": 218.1,
+      "worst": -86.2
+     },
+     "1": {
+      "n": 21466,
+      "win": 46.5,
+      "avg": -0.08,
+      "med": -0.02,
+      "excess": 0.1,
+      "best": 355.6,
+      "worst": -69.9
+     }
+    },
+    "sig_trend": {
+     "5": {
+      "n": 19622,
+      "win": 44.4,
+      "avg": -0.56,
+      "med": -0.34,
+      "excess": 0.64,
+      "best": 272.6,
+      "worst": -66.8
+     },
+     "20": {
+      "n": 16477,
+      "win": 37.0,
+      "avg": -2.64,
+      "med": -2.56,
+      "excess": 1.21,
+      "best": 91.8,
+      "worst": -74.1
+     },
+     "1": {
+      "n": 20318,
+      "win": 45.2,
+      "avg": -0.15,
+      "med": -0.07,
+      "excess": 0.14,
+      "best": 44.4,
+      "worst": -38.1
+     }
+    },
+    "sig_qual": {
+     "5": {
+      "n": 30405,
+      "win": 46.9,
+      "avg": -0.42,
+      "med": -0.35,
+      "excess": 0.45,
+      "best": 78.3,
+      "worst": -52.2
+     },
+     "20": {
+      "n": 24542,
+      "win": 41.6,
+      "avg": -2.25,
+      "med": -2.16,
+      "excess": 1.14,
+      "best": 108.6,
+      "worst": -58.0
+     },
+     "1": {
+      "n": 31988,
+      "win": 49.0,
+      "avg": -0.06,
+      "med": -0.03,
+      "excess": 0.13,
+      "best": 133.3,
+      "worst": -54.7
+     }
+    },
+    "sig_growth": {
+     "5": {
+      "n": 41098,
+      "win": 43.9,
+      "avg": -0.84,
+      "med": -0.82,
+      "excess": 0.1,
+      "best": 79.2,
+      "worst": -71.2
+     },
+     "20": {
+      "n": 33837,
+      "win": 36.6,
+      "avg": -3.93,
+      "med": -4.07,
+      "excess": -0.56,
+      "best": 143.5,
+      "worst": -74.5
+     },
+     "1": {
+      "n": 43082,
+      "win": 47.2,
+      "avg": -0.16,
+      "med": -0.12,
+      "excess": 0.04,
+      "best": 117.2,
+      "worst": -69.3
+     }
+    },
+    "sig_accel": {
+     "5": {
+      "n": 81092,
+      "win": 46.3,
+      "avg": -0.42,
+      "med": -0.35,
+      "excess": 0.51,
+      "best": 113.2,
+      "worst": -63.3
+     },
+     "20": {
+      "n": 66466,
+      "win": 42.7,
+      "avg": -1.65,
+      "med": -1.71,
+      "excess": 1.7,
+      "best": 178.2,
+      "worst": -88.5
+     },
+     "1": {
+      "n": 85043,
+      "win": 48.1,
+      "avg": -0.08,
+      "med": -0.06,
+      "excess": 0.12,
+      "best": 80.2,
+      "worst": -57.0
+     }
+    },
+    "sig_garp": {
+     "5": {
+      "n": 22386,
+      "win": 46.5,
+      "avg": -0.46,
+      "med": -0.4,
+      "excess": 0.42,
+      "best": 78.3,
+      "worst": -73.4
+     },
+     "20": {
+      "n": 17888,
+      "win": 40.3,
+      "avg": -2.38,
+      "med": -2.43,
+      "excess": 0.9,
+      "best": 143.5,
+      "worst": -78.9
+     },
+     "1": {
+      "n": 23609,
+      "win": 48.4,
+      "avg": -0.08,
+      "med": -0.03,
+      "excess": 0.11,
+      "best": 47.2,
+      "worst": -70.7
+     }
+    },
+    "sig_inflow": {
+     "5": {
+      "n": 23332,
+      "win": 41.6,
+      "avg": -1.66,
+      "med": -0.82,
+      "excess": -0.26,
+      "best": 287.0,
+      "worst": -96.0
+     },
+     "20": {
+      "n": 19054,
+      "win": 43.5,
+      "avg": -3.32,
+      "med": -1.45,
+      "excess": 0.16,
+      "best": 252.1,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 25700,
+      "win": 46.3,
+      "avg": -0.31,
+      "med": -0.05,
+      "excess": -0.08,
+      "best": 227.5,
+      "worst": -72.5
+     }
+    }
+   },
+   "sector": "Energy Minerals",
+   "industry": "Oil Refining/Marketing",
+   "segment": "NYSE",
+   "close": 88.17,
+   "chg": -0.29,
+   "gap": -1.18,
+   "sma5": 87.3,
+   "sma20": 87.06,
+   "sma200": 85.63,
+   "ext200": 2.96,
+   "rsi": 45.6,
+   "macd_h": 1.14,
+   "rvol": 0.35,
+   "pw": 9.51,
+   "p1": -0.93,
+   "p3": -17.83,
+   "ytd": 91.7,
+   "pos52": 51.0,
+   "hi52": 129.37,
+   "lo52": 45.71,
+   "val": 99.9,
+   "mcap": 15154.0,
+   "per": 4.5,
+   "pbr": 1.3,
+   "eps": 19.72,
+   "roe": 33.1,
+   "eqr": 63.9,
+   "div": 2.32,
+   "rev_q": 49.7,
+   "rev_ttm": 29.5,
+   "cagr5": 19.1,
+   "eps_q": 430.7,
+   "opm": 13.9,
+   "roic": 25.5,
+   "psr": 0.61,
+   "peg": 0.01,
+   "de": 0.28,
+   "inflow": 1.44,
+   "biz": "HF Sinclair Corporation operates as an independent energy company in the United States. It operates through five segments: Refining, Renewables, Marketing, Lubricants & Specialties, and Midstream. The company produces an",
+   "atr": 3.3,
+   "sma50": 99.67,
+   "bb_up": 93.89,
+   "bb_lo": 80.24,
+   "adx": 29.1,
+   "stk": 62.6,
+   "std": 57.8,
+   "ich_base": 89.99,
+   "ich_conv": 84.14,
+   "ich_a": 106.55,
+   "ich_b": 112.47,
+   "piv_s1": 76.56,
+   "piv_r1": 109.43,
+   "tv_rec": -0.07,
+   "mtf": [
+    4658.0,
+    956.0,
+    1146.0,
+    1847.0,
+    4061.0
+   ],
+   "rs": 82.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "ZIM",
+   "name": "ZIM Integrated Shipping Services Ltd.",
+   "ticker": "NYSE:ZIM",
+   "bucket": "long",
+   "score": 7.0,
+   "signals": [
+    "sig_high",
+    "sig_macd",
+    "sig_value",
+    "sig_div",
+    "sig_growth",
+    "sig_accel",
+    "sig_garp"
+   ],
+   "baserate": {
+    "sig_high": {
+     "5": {
+      "n": 12112,
+      "win": 47.6,
+      "avg": -0.59,
+      "med": 0.0,
+      "excess": 0.55,
+      "best": 308.4,
+      "worst": -58.7
+     },
+     "20": {
+      "n": 9947,
+      "win": 52.5,
+      "avg": -1.55,
+      "med": 0.1,
+      "excess": 2.29,
+      "best": 230.5,
+      "worst": -72.3
+     },
+     "1": {
+      "n": 12692,
+      "win": 40.3,
+      "avg": -0.15,
+      "med": 0.0,
+      "excess": 0.12,
+      "best": 355.6,
+      "worst": -24.4
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 61241,
+      "win": 45.2,
+      "avg": -0.58,
+      "med": -0.34,
+      "excess": 0.57,
+      "best": 356.2,
+      "worst": -85.1
+     },
+     "20": {
+      "n": 50891,
+      "win": 40.5,
+      "avg": -2.36,
+      "med": -2.24,
+      "excess": 1.17,
+      "best": 252.9,
+      "worst": -90.1
+     },
+     "1": {
+      "n": 63734,
+      "win": 46.2,
+      "avg": -0.13,
+      "med": -0.05,
+      "excess": 0.11,
+      "best": 253.9,
+      "worst": -71.3
+     }
+    },
+    "sig_value": {
+     "5": {
+      "n": 7345,
+      "win": 41.8,
+      "avg": -1.03,
+      "med": -0.89,
+      "excess": -0.36,
+      "best": 287.0,
+      "worst": -85.1
+     },
+     "20": {
+      "n": 5540,
+      "win": 33.2,
+      "avg": -4.22,
+      "med": -4.37,
+      "excess": -1.08,
+      "best": 203.0,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 7959,
+      "win": 45.8,
+      "avg": -0.26,
+      "med": -0.15,
+      "excess": -0.11,
+      "best": 227.5,
+      "worst": -70.9
+     }
+    },
+    "sig_div": {
+     "5": {
+      "n": 31483,
+      "win": 42.5,
+      "avg": -0.67,
+      "med": -0.68,
+      "excess": 0.17,
+      "best": 111.9,
+      "worst": -65.0
+     },
+     "20": {
+      "n": 25543,
+      "win": 36.7,
+      "avg": -2.67,
+      "med": -2.99,
+      "excess": 0.66,
+      "best": 89.6,
+      "worst": -78.1
+     },
+     "1": {
+      "n": 33229,
+      "win": 45.9,
+      "avg": -0.12,
+      "med": -0.12,
+      "excess": 0.06,
+      "best": 42.9,
+      "worst": -63.9
+     }
+    },
+    "sig_growth": {
+     "5": {
+      "n": 41098,
+      "win": 43.9,
+      "avg": -0.84,
+      "med": -0.82,
+      "excess": 0.1,
+      "best": 79.2,
+      "worst": -71.2
+     },
+     "20": {
+      "n": 33837,
+      "win": 36.6,
+      "avg": -3.93,
+      "med": -4.07,
+      "excess": -0.56,
+      "best": 143.5,
+      "worst": -74.5
+     },
+     "1": {
+      "n": 43082,
+      "win": 47.2,
+      "avg": -0.16,
+      "med": -0.12,
+      "excess": 0.04,
+      "best": 117.2,
+      "worst": -69.3
+     }
+    },
+    "sig_accel": {
+     "5": {
+      "n": 81092,
+      "win": 46.3,
+      "avg": -0.42,
+      "med": -0.35,
+      "excess": 0.51,
+      "best": 113.2,
+      "worst": -63.3
+     },
+     "20": {
+      "n": 66466,
+      "win": 42.7,
+      "avg": -1.65,
+      "med": -1.71,
+      "excess": 1.7,
+      "best": 178.2,
+      "worst": -88.5
+     },
+     "1": {
+      "n": 85043,
+      "win": 48.1,
+      "avg": -0.08,
+      "med": -0.06,
+      "excess": 0.12,
+      "best": 80.2,
+      "worst": -57.0
+     }
+    },
+    "sig_garp": {
+     "5": {
+      "n": 22386,
+      "win": 46.5,
+      "avg": -0.46,
+      "med": -0.4,
+      "excess": 0.42,
+      "best": 78.3,
+      "worst": -73.4
+     },
+     "20": {
+      "n": 17888,
+      "win": 40.3,
+      "avg": -2.38,
+      "med": -2.43,
+      "excess": 0.9,
+      "best": 143.5,
+      "worst": -78.9
+     },
+     "1": {
+      "n": 23609,
+      "win": 48.4,
+      "avg": -0.08,
+      "med": -0.03,
+      "excess": 0.11,
+      "best": 47.2,
+      "worst": -70.7
+     }
+    }
+   },
+   "sector": "Transportation",
+   "industry": "Marine Shipping",
+   "segment": "NYSE",
+   "close": 33.64,
+   "chg": 0.12,
+   "gap": -0.36,
+   "sma5": 33.17,
+   "sma20": 31.95,
+   "sma200": 27.54,
+   "ext200": 22.15,
+   "rsi": 70.9,
+   "macd_h": 0.1,
+   "rvol": 0.65,
+   "pw": 3.83,
+   "p1": 13.08,
+   "p3": 10.59,
+   "ytd": 55.2,
+   "pos52": 99.0,
+   "hi52": 33.74,
+   "lo52": 20.07,
+   "val": 30.5,
+   "mcap": 4054.0,
+   "per": 4.8,
+   "pbr": 0.86,
+   "eps": 7.01,
+   "roe": 19.4,
+   "eqr": 40.6,
+   "div": 8.6,
+   "rev_q": 52.6,
+   "rev_ttm": -2.8,
+   "cagr5": 11.6,
+   "eps_q": 573.6,
+   "opm": 17.1,
+   "roic": 9.7,
+   "psr": 0.59,
+   "peg": null,
+   "de": 1.11,
+   "inflow": 1.07,
+   "biz": "ZIM Integrated Shipping Services Ltd., together with its subsidiaries, provides container shipping and related services in Israel and internationally. The company offers door-to-door and port-to-port transportation servi",
+   "atr": 0.67,
+   "sma50": 30.27,
+   "bb_up": 34.13,
+   "bb_lo": 29.76,
+   "adx": 26.8,
+   "stk": 98.3,
+   "std": 97.9,
+   "ich_base": 31.35,
+   "ich_conv": 32.68,
+   "ich_a": 28.88,
+   "ich_b": 28.99,
+   "piv_s1": 27.5,
+   "piv_r1": 31.33,
+   "tv_rec": 0.51,
+   "mtf": [
+    4071.0,
+    4075.0,
+    4071.0,
+    4073.0,
+    4066.0
+   ],
+   "rs": 90.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "TEN",
+   "name": "Tsakos Energy Navigation Ltd",
+   "ticker": "NYSE:TEN",
+   "bucket": "long",
+   "score": 6.0,
+   "signals": [
+    "sig_trend",
+    "sig_value",
+    "sig_div",
+    "sig_qual",
+    "sig_accel",
+    "sig_garp"
+   ],
+   "baserate": {
+    "sig_trend": {
+     "5": {
+      "n": 19622,
+      "win": 44.4,
+      "avg": -0.56,
+      "med": -0.34,
+      "excess": 0.64,
+      "best": 272.6,
+      "worst": -66.8
+     },
+     "20": {
+      "n": 16477,
+      "win": 37.0,
+      "avg": -2.64,
+      "med": -2.56,
+      "excess": 1.21,
+      "best": 91.8,
+      "worst": -74.1
+     },
+     "1": {
+      "n": 20318,
+      "win": 45.2,
+      "avg": -0.15,
+      "med": -0.07,
+      "excess": 0.14,
+      "best": 44.4,
+      "worst": -38.1
+     }
+    },
+    "sig_value": {
+     "5": {
+      "n": 7345,
+      "win": 41.8,
+      "avg": -1.03,
+      "med": -0.89,
+      "excess": -0.36,
+      "best": 287.0,
+      "worst": -85.1
+     },
+     "20": {
+      "n": 5540,
+      "win": 33.2,
+      "avg": -4.22,
+      "med": -4.37,
+      "excess": -1.08,
+      "best": 203.0,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 7959,
+      "win": 45.8,
+      "avg": -0.26,
+      "med": -0.15,
+      "excess": -0.11,
+      "best": 227.5,
+      "worst": -70.9
+     }
+    },
+    "sig_div": {
+     "5": {
+      "n": 31483,
+      "win": 42.5,
+      "avg": -0.67,
+      "med": -0.68,
+      "excess": 0.17,
+      "best": 111.9,
+      "worst": -65.0
+     },
+     "20": {
+      "n": 25543,
+      "win": 36.7,
+      "avg": -2.67,
+      "med": -2.99,
+      "excess": 0.66,
+      "best": 89.6,
+      "worst": -78.1
+     },
+     "1": {
+      "n": 33229,
+      "win": 45.9,
+      "avg": -0.12,
+      "med": -0.12,
+      "excess": 0.06,
+      "best": 42.9,
+      "worst": -63.9
+     }
+    },
+    "sig_qual": {
+     "5": {
+      "n": 30405,
+      "win": 46.9,
+      "avg": -0.42,
+      "med": -0.35,
+      "excess": 0.45,
+      "best": 78.3,
+      "worst": -52.2
+     },
+     "20": {
+      "n": 24542,
+      "win": 41.6,
+      "avg": -2.25,
+      "med": -2.16,
+      "excess": 1.14,
+      "best": 108.6,
+      "worst": -58.0
+     },
+     "1": {
+      "n": 31988,
+      "win": 49.0,
+      "avg": -0.06,
+      "med": -0.03,
+      "excess": 0.13,
+      "best": 133.3,
+      "worst": -54.7
+     }
+    },
+    "sig_accel": {
+     "5": {
+      "n": 81092,
+      "win": 46.3,
+      "avg": -0.42,
+      "med": -0.35,
+      "excess": 0.51,
+      "best": 113.2,
+      "worst": -63.3
+     },
+     "20": {
+      "n": 66466,
+      "win": 42.7,
+      "avg": -1.65,
+      "med": -1.71,
+      "excess": 1.7,
+      "best": 178.2,
+      "worst": -88.5
+     },
+     "1": {
+      "n": 85043,
+      "win": 48.1,
+      "avg": -0.08,
+      "med": -0.06,
+      "excess": 0.12,
+      "best": 80.2,
+      "worst": -57.0
+     }
+    },
+    "sig_garp": {
+     "5": {
+      "n": 22386,
+      "win": 46.5,
+      "avg": -0.46,
+      "med": -0.4,
+      "excess": 0.42,
+      "best": 78.3,
+      "worst": -73.4
+     },
+     "20": {
+      "n": 17888,
+      "win": 40.3,
+      "avg": -2.38,
+      "med": -2.43,
+      "excess": 0.9,
+      "best": 143.5,
+      "worst": -78.9
+     },
+     "1": {
+      "n": 23609,
+      "win": 48.4,
+      "avg": -0.08,
+      "med": -0.03,
+      "excess": 0.11,
+      "best": 47.2,
+      "worst": -70.7
+     }
+    }
+   },
+   "sector": "Transportation",
+   "industry": "Marine Shipping",
+   "segment": "NYSE",
+   "close": 47.53,
+   "chg": -0.59,
+   "gap": -1.65,
+   "sma5": 46.46,
+   "sma20": 46.1,
+   "sma200": 42.85,
+   "ext200": 10.92,
+   "rsi": 54.6,
+   "macd_h": 0.35,
+   "rvol": 0.87,
+   "pw": 14.5,
+   "p1": 8.96,
+   "p3": 1.84,
+   "ytd": 115.3,
+   "pos52": 74.0,
+   "hi52": 56.73,
+   "lo52": 21.65,
+   "val": 10.3,
+   "mcap": 1408.0,
+   "per": 3.3,
+   "pbr": 0.63,
+   "eps": 14.39,
+   "roe": 22.6,
+   "eqr": 54.3,
+   "div": 4.18,
+   "rev_q": 60.9,
+   "rev_ttm": 40.3,
+   "cagr5": 4.4,
+   "eps_q": 430.9,
+   "opm": 42.3,
+   "roic": 11.3,
+   "psr": 1.77,
+   "peg": 0.01,
+   "de": 0.97,
+   "inflow": 0.68,
+   "biz": "Tsakos Energy Navigation Limited, together with its subsidiaries, provides seaborne crude oil and petroleum product transportation services in Greece and internationally. The company owns and operates various vessels, in",
+   "atr": 1.89,
+   "sma50": 47.64,
+   "bb_up": 50.09,
+   "bb_lo": 42.11,
+   "adx": 14.4,
+   "stk": 77.4,
+   "std": 69.9,
+   "ich_base": 44.9,
+   "ich_conv": 44.31,
+   "ich_a": 47.8,
+   "ich_b": 49.9,
+   "piv_s1": 41.83,
+   "piv_r1": 52.43,
+   "tv_rec": 0.42,
+   "mtf": [
+    4962.0,
+    3759.0,
+    3755.0,
+    4655.0,
+    4068.0
+   ],
+   "rs": 92.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "IHS",
+   "name": "IHS Holding Limited",
+   "ticker": "NYSE:IHS",
+   "bucket": "long",
+   "score": 6.0,
+   "signals": [
+    "sig_gc",
+    "sig_reclaim",
+    "sig_trend",
+    "sig_macd",
+    "sig_garp",
+    "sig_inflow"
+   ],
+   "baserate": {
+    "sig_gc": {
+     "5": {
+      "n": 14989,
+      "win": 44.0,
+      "avg": -0.64,
+      "med": -0.37,
+      "excess": 0.28,
+      "best": 272.6,
+      "worst": -76.0
+     },
+     "20": {
+      "n": 12372,
+      "win": 41.1,
+      "avg": -2.35,
+      "med": -1.91,
+      "excess": 1.04,
+      "best": 235.1,
+      "worst": -85.5
+     },
+     "1": {
+      "n": 15613,
+      "win": 45.0,
+      "avg": -0.13,
+      "med": -0.06,
+      "excess": 0.06,
+      "best": 36.7,
+      "worst": -38.1
+     }
+    },
+    "sig_reclaim": {
+     "5": {
+      "n": 20612,
+      "win": 44.0,
+      "avg": -0.69,
+      "med": -0.4,
+      "excess": 0.24,
+      "best": 308.4,
+      "worst": -80.6
+     },
+     "20": {
+      "n": 17242,
+      "win": 39.8,
+      "avg": -2.6,
+      "med": -2.21,
+      "excess": 0.81,
+      "best": 218.1,
+      "worst": -86.2
+     },
+     "1": {
+      "n": 21466,
+      "win": 46.5,
+      "avg": -0.08,
+      "med": -0.02,
+      "excess": 0.1,
+      "best": 355.6,
+      "worst": -69.9
+     }
+    },
+    "sig_trend": {
+     "5": {
+      "n": 19622,
+      "win": 44.4,
+      "avg": -0.56,
+      "med": -0.34,
+      "excess": 0.64,
+      "best": 272.6,
+      "worst": -66.8
+     },
+     "20": {
+      "n": 16477,
+      "win": 37.0,
+      "avg": -2.64,
+      "med": -2.56,
+      "excess": 1.21,
+      "best": 91.8,
+      "worst": -74.1
+     },
+     "1": {
+      "n": 20318,
+      "win": 45.2,
+      "avg": -0.15,
+      "med": -0.07,
+      "excess": 0.14,
+      "best": 44.4,
+      "worst": -38.1
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 61241,
+      "win": 45.2,
+      "avg": -0.58,
+      "med": -0.34,
+      "excess": 0.57,
+      "best": 356.2,
+      "worst": -85.1
+     },
+     "20": {
+      "n": 50891,
+      "win": 40.5,
+      "avg": -2.36,
+      "med": -2.24,
+      "excess": 1.17,
+      "best": 252.9,
+      "worst": -90.1
+     },
+     "1": {
+      "n": 63734,
+      "win": 46.2,
+      "avg": -0.13,
+      "med": -0.05,
+      "excess": 0.11,
+      "best": 253.9,
+      "worst": -71.3
+     }
+    },
+    "sig_garp": {
+     "5": {
+      "n": 22386,
+      "win": 46.5,
+      "avg": -0.46,
+      "med": -0.4,
+      "excess": 0.42,
+      "best": 78.3,
+      "worst": -73.4
+     },
+     "20": {
+      "n": 17888,
+      "win": 40.3,
+      "avg": -2.38,
+      "med": -2.43,
+      "excess": 0.9,
+      "best": 143.5,
+      "worst": -78.9
+     },
+     "1": {
+      "n": 23609,
+      "win": 48.4,
+      "avg": -0.08,
+      "med": -0.03,
+      "excess": 0.11,
+      "best": 47.2,
+      "worst": -70.7
+     }
+    },
+    "sig_inflow": {
+     "5": {
+      "n": 23332,
+      "win": 41.6,
+      "avg": -1.66,
+      "med": -0.82,
+      "excess": -0.26,
+      "best": 287.0,
+      "worst": -96.0
+     },
+     "20": {
+      "n": 19054,
+      "win": 43.5,
+      "avg": -3.32,
+      "med": -1.45,
+      "excess": 0.16,
+      "best": 252.1,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 25700,
+      "win": 46.3,
+      "avg": -0.31,
+      "med": -0.05,
+      "excess": -0.08,
+      "best": 227.5,
+      "worst": -72.5
+     }
+    }
+   },
+   "sector": "Industrial Services",
+   "industry": "Engineering & Construction",
+   "segment": "NYSE",
+   "close": 8.51,
+   "chg": 0.0,
+   "gap": 0.23,
+   "sma5": 8.51,
+   "sma20": 8.49,
+   "sma200": 8.33,
+   "ext200": 2.16,
+   "rsi": 54.8,
+   "macd_h": 0.0,
+   "rvol": 0.72,
+   "pw": -0.58,
+   "p1": 0.95,
+   "p3": 1.07,
+   "ytd": 12.9,
+   "pos52": 76.0,
+   "hi52": 8.95,
+   "lo52": 7.09,
+   "val": 19.8,
+   "mcap": 2879.0,
+   "per": null,
+   "pbr": null,
+   "eps": -0.05,
+   "roe": null,
+   "eqr": -11.3,
+   "div": 0.0,
+   "rev_q": 21.4,
+   "rev_ttm": -10.0,
+   "cagr5": 2.4,
+   "eps_q": -105.5,
+   "opm": 31.9,
+   "roic": 15.4,
+   "psr": 1.84,
+   "peg": null,
+   "de": null,
+   "inflow": 5.53,
+   "biz": "IHS Holding Limited, together with its subsidiaries, develops, owns, and operates shared communications infrastructure in Nigeria, Cameroon, Côte d'Ivoire, South Africa, and Zambia. The company offers colocation and leas",
+   "atr": 0.06,
+   "sma50": 8.46,
+   "bb_up": 8.57,
+   "bb_lo": 8.4,
+   "adx": 34.9,
+   "stk": 33.3,
+   "std": 33.2,
+   "ich_base": 8.53,
+   "ich_conv": 8.56,
+   "ich_a": 8.44,
+   "ich_b": 8.42,
+   "piv_s1": 8.39,
+   "piv_r1": 8.48,
+   "tv_rec": 0.42,
+   "mtf": [
+    7445.0,
+    1851.0,
+    3755.0,
+    4963.0,
+    4064.0
+   ],
+   "rs": 74.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "PSTL",
+   "name": "Postal Realty Trust, Inc.",
+   "ticker": "NYSE:PSTL",
+   "bucket": "long",
+   "score": 6.0,
+   "signals": [
+    "sig_gc",
+    "sig_reclaim",
+    "sig_macd",
+    "sig_div",
+    "sig_growth",
+    "sig_inflow"
+   ],
+   "baserate": {
+    "sig_gc": {
+     "5": {
+      "n": 14989,
+      "win": 44.0,
+      "avg": -0.64,
+      "med": -0.37,
+      "excess": 0.28,
+      "best": 272.6,
+      "worst": -76.0
+     },
+     "20": {
+      "n": 12372,
+      "win": 41.1,
+      "avg": -2.35,
+      "med": -1.91,
+      "excess": 1.04,
+      "best": 235.1,
+      "worst": -85.5
+     },
+     "1": {
+      "n": 15613,
+      "win": 45.0,
+      "avg": -0.13,
+      "med": -0.06,
+      "excess": 0.06,
+      "best": 36.7,
+      "worst": -38.1
+     }
+    },
+    "sig_reclaim": {
+     "5": {
+      "n": 20612,
+      "win": 44.0,
+      "avg": -0.69,
+      "med": -0.4,
+      "excess": 0.24,
+      "best": 308.4,
+      "worst": -80.6
+     },
+     "20": {
+      "n": 17242,
+      "win": 39.8,
+      "avg": -2.6,
+      "med": -2.21,
+      "excess": 0.81,
+      "best": 218.1,
+      "worst": -86.2
+     },
+     "1": {
+      "n": 21466,
+      "win": 46.5,
+      "avg": -0.08,
+      "med": -0.02,
+      "excess": 0.1,
+      "best": 355.6,
+      "worst": -69.9
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 61241,
+      "win": 45.2,
+      "avg": -0.58,
+      "med": -0.34,
+      "excess": 0.57,
+      "best": 356.2,
+      "worst": -85.1
+     },
+     "20": {
+      "n": 50891,
+      "win": 40.5,
+      "avg": -2.36,
+      "med": -2.24,
+      "excess": 1.17,
+      "best": 252.9,
+      "worst": -90.1
+     },
+     "1": {
+      "n": 63734,
+      "win": 46.2,
+      "avg": -0.13,
+      "med": -0.05,
+      "excess": 0.11,
+      "best": 253.9,
+      "worst": -71.3
+     }
+    },
+    "sig_div": {
+     "5": {
+      "n": 31483,
+      "win": 42.5,
+      "avg": -0.67,
+      "med": -0.68,
+      "excess": 0.17,
+      "best": 111.9,
+      "worst": -65.0
+     },
+     "20": {
+      "n": 25543,
+      "win": 36.7,
+      "avg": -2.67,
+      "med": -2.99,
+      "excess": 0.66,
+      "best": 89.6,
+      "worst": -78.1
+     },
+     "1": {
+      "n": 33229,
+      "win": 45.9,
+      "avg": -0.12,
+      "med": -0.12,
+      "excess": 0.06,
+      "best": 42.9,
+      "worst": -63.9
+     }
+    },
+    "sig_growth": {
+     "5": {
+      "n": 41098,
+      "win": 43.9,
+      "avg": -0.84,
+      "med": -0.82,
+      "excess": 0.1,
+      "best": 79.2,
+      "worst": -71.2
+     },
+     "20": {
+      "n": 33837,
+      "win": 36.6,
+      "avg": -3.93,
+      "med": -4.07,
+      "excess": -0.56,
+      "best": 143.5,
+      "worst": -74.5
+     },
+     "1": {
+      "n": 43082,
+      "win": 47.2,
+      "avg": -0.16,
+      "med": -0.12,
+      "excess": 0.04,
+      "best": 117.2,
+      "worst": -69.3
+     }
+    },
+    "sig_inflow": {
+     "5": {
+      "n": 23332,
+      "win": 41.6,
+      "avg": -1.66,
+      "med": -0.82,
+      "excess": -0.26,
+      "best": 287.0,
+      "worst": -96.0
+     },
+     "20": {
+      "n": 19054,
+      "win": 43.5,
+      "avg": -3.32,
+      "med": -1.45,
+      "excess": 0.16,
+      "best": 252.1,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 25700,
+      "win": 46.3,
+      "avg": -0.31,
+      "med": -0.05,
+      "excess": -0.08,
+      "best": 227.5,
+      "worst": -72.5
+     }
+    }
+   },
+   "sector": "Finance",
+   "industry": "Real Estate Investment Trusts",
+   "segment": "NYSE",
+   "close": 22.47,
+   "chg": -1.36,
+   "gap": 0.0,
+   "sma5": 22.47,
+   "sma20": 22.53,
+   "sma200": 22.44,
+   "ext200": 0.13,
+   "rsi": 50.7,
+   "macd_h": 0.02,
+   "rvol": 1.31,
+   "pw": 2.74,
+   "p1": -0.62,
+   "p3": -3.89,
+   "ytd": 39.4,
+   "pos52": 71.0,
+   "hi52": 25.22,
+   "lo52": 15.77,
+   "val": 10.6,
+   "mcap": 893.0,
+   "per": 39.4,
+   "pbr": 1.84,
+   "eps": 0.57,
+   "roe": 4.7,
+   "eqr": 57.1,
+   "div": 4.3,
+   "rev_q": 24.2,
+   "rev_ttm": 22.2,
+   "cagr5": 31.5,
+   "eps_q": 21.3,
+   "opm": 38.1,
+   "roic": 2.2,
+   "psr": 5.69,
+   "peg": 2.25,
+   "de": 1.01,
+   "inflow": 1.42,
+   "biz": "Postal Realty Trust, Inc. is an internally managed real estate investment trust that owns and manages over 2,300 properties leased primarily to the USPS. Postal Realty Trust, Inc. is based in Cedarhurst, New York.",
+   "atr": 0.52,
+   "sma50": 22.24,
+   "bb_up": 23.35,
+   "bb_lo": 21.7,
+   "adx": 9.1,
+   "stk": 52.8,
+   "std": 46.1,
+   "ich_base": 22.76,
+   "ich_conv": 22.25,
+   "ich_a": 22.15,
+   "ich_b": 22.86,
+   "piv_s1": 21.41,
+   "piv_r1": 24.03,
+   "tv_rec": 0.02,
+   "mtf": [
+    7248.0,
+    1051.0,
+    951.0,
+    4550.0,
+    4062.0
+   ],
+   "rs": 73.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "EOG",
+   "name": "EOG Resources, Inc.",
+   "ticker": "NYSE:EOG",
+   "bucket": "long",
+   "score": 6.0,
+   "signals": [
+    "sig_reclaim",
+    "sig_macd",
+    "sig_qual",
+    "sig_growth",
+    "sig_accel",
+    "sig_inflow"
+   ],
+   "baserate": {
+    "sig_reclaim": {
+     "5": {
+      "n": 20612,
+      "win": 44.0,
+      "avg": -0.69,
+      "med": -0.4,
+      "excess": 0.24,
+      "best": 308.4,
+      "worst": -80.6
+     },
+     "20": {
+      "n": 17242,
+      "win": 39.8,
+      "avg": -2.6,
+      "med": -2.21,
+      "excess": 0.81,
+      "best": 218.1,
+      "worst": -86.2
+     },
+     "1": {
+      "n": 21466,
+      "win": 46.5,
+      "avg": -0.08,
+      "med": -0.02,
+      "excess": 0.1,
+      "best": 355.6,
+      "worst": -69.9
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 61241,
+      "win": 45.2,
+      "avg": -0.58,
+      "med": -0.34,
+      "excess": 0.57,
+      "best": 356.2,
+      "worst": -85.1
+     },
+     "20": {
+      "n": 50891,
+      "win": 40.5,
+      "avg": -2.36,
+      "med": -2.24,
+      "excess": 1.17,
+      "best": 252.9,
+      "worst": -90.1
+     },
+     "1": {
+      "n": 63734,
+      "win": 46.2,
+      "avg": -0.13,
+      "med": -0.05,
+      "excess": 0.11,
+      "best": 253.9,
+      "worst": -71.3
+     }
+    },
+    "sig_qual": {
+     "5": {
+      "n": 30405,
+      "win": 46.9,
+      "avg": -0.42,
+      "med": -0.35,
+      "excess": 0.45,
+      "best": 78.3,
+      "worst": -52.2
+     },
+     "20": {
+      "n": 24542,
+      "win": 41.6,
+      "avg": -2.25,
+      "med": -2.16,
+      "excess": 1.14,
+      "best": 108.6,
+      "worst": -58.0
+     },
+     "1": {
+      "n": 31988,
+      "win": 49.0,
+      "avg": -0.06,
+      "med": -0.03,
+      "excess": 0.13,
+      "best": 133.3,
+      "worst": -54.7
+     }
+    },
+    "sig_growth": {
+     "5": {
+      "n": 41098,
+      "win": 43.9,
+      "avg": -0.84,
+      "med": -0.82,
+      "excess": 0.1,
+      "best": 79.2,
+      "worst": -71.2
+     },
+     "20": {
+      "n": 33837,
+      "win": 36.6,
+      "avg": -3.93,
+      "med": -4.07,
+      "excess": -0.56,
+      "best": 143.5,
+      "worst": -74.5
+     },
+     "1": {
+      "n": 43082,
+      "win": 47.2,
+      "avg": -0.16,
+      "med": -0.12,
+      "excess": 0.04,
+      "best": 117.2,
+      "worst": -69.3
+     }
+    },
+    "sig_accel": {
+     "5": {
+      "n": 81092,
+      "win": 46.3,
+      "avg": -0.42,
+      "med": -0.35,
+      "excess": 0.51,
+      "best": 113.2,
+      "worst": -63.3
+     },
+     "20": {
+      "n": 66466,
+      "win": 42.7,
+      "avg": -1.65,
+      "med": -1.71,
+      "excess": 1.7,
+      "best": 178.2,
+      "worst": -88.5
+     },
+     "1": {
+      "n": 85043,
+      "win": 48.1,
+      "avg": -0.08,
+      "med": -0.06,
+      "excess": 0.12,
+      "best": 80.2,
+      "worst": -57.0
+     }
+    },
+    "sig_inflow": {
+     "5": {
+      "n": 23332,
+      "win": 41.6,
+      "avg": -1.66,
+      "med": -0.82,
+      "excess": -0.26,
+      "best": 287.0,
+      "worst": -96.0
+     },
+     "20": {
+      "n": 19054,
+      "win": 43.5,
+      "avg": -3.32,
+      "med": -1.45,
+      "excess": 0.16,
+      "best": 252.1,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 25700,
+      "win": 46.3,
+      "avg": -0.31,
+      "med": -0.05,
+      "excess": -0.08,
+      "best": 227.5,
+      "worst": -72.5
+     }
+    }
+   },
+   "sector": "Energy Minerals",
+   "industry": "Integrated Oil",
+   "segment": "NYSE",
+   "close": 146.37,
+   "chg": -0.01,
+   "gap": -1.03,
+   "sma5": 143.27,
+   "sma20": 145.82,
+   "sma200": 142.76,
+   "ext200": 2.53,
+   "rsi": 50.5,
+   "macd_h": 0.35,
+   "rvol": 0.6,
+   "pw": 8.21,
+   "p1": -1.59,
+   "p3": 2.09,
+   "ytd": 39.4,
+   "pos52": 69.0,
+   "hi52": 165.93,
+   "lo52": 102.28,
+   "val": 378.3,
+   "mcap": 75896.0,
+   "per": 9.5,
+   "pbr": 2.3,
+   "eps": 15.57,
+   "roe": 25.8,
+   "eqr": 61.1,
+   "div": 2.79,
+   "rev_q": 43.1,
+   "rev_ttm": 28.9,
+   "cagr5": 17.9,
+   "eps_q": 97.0,
+   "opm": 37.2,
+   "roic": 20.7,
+   "psr": 3.53,
+   "peg": 0.17,
+   "de": 0.25,
+   "inflow": 1.33,
+   "biz": "EOG Resources, Inc., together with its subsidiaries, explores for, develops, produces, and markets crude oil, natural gas liquids, and natural gas in producing basins in the United States, the Republic of Trinidad and To",
+   "atr": 3.67,
+   "sma50": 151.18,
+   "bb_up": 157.12,
+   "bb_lo": 134.52,
+   "adx": 17.1,
+   "stk": 58.6,
+   "std": 46.2,
+   "ich_base": 145.93,
+   "ich_conv": 140.94,
+   "ich_a": 153.15,
+   "ich_b": 151.64,
+   "piv_s1": 142.58,
+   "piv_r1": 162.03,
+   "tv_rec": -0.05,
+   "mtf": [
+    4964.0,
+    1057.0,
+    950.0,
+    1851.0,
+    3756.0
+   ],
+   "rs": 81.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "HPE",
+   "name": "Hewlett Packard Enterprise Company",
+   "ticker": "NYSE:HPE",
+   "bucket": "long",
+   "score": 6.0,
+   "signals": [
+    "sig_x5",
+    "sig_gc",
+    "sig_trend",
+    "sig_growth",
+    "sig_accel",
+    "sig_garp"
+   ],
+   "baserate": {
+    "sig_x5": {
+     "5": {
+      "n": 59728,
+      "win": 43.7,
+      "avg": -0.86,
+      "med": -0.6,
+      "excess": 0.04,
+      "best": 356.2,
+      "worst": -96.0
+     },
+     "20": {
+      "n": 49471,
+      "win": 38.9,
+      "avg": -3.44,
+      "med": -2.97,
+      "excess": 0.21,
+      "best": 367.8,
+      "worst": -98.8
+     },
+     "1": {
+      "n": 63531,
+      "win": 45.9,
+      "avg": -0.16,
+      "med": -0.12,
+      "excess": 0.04,
+      "best": 355.6,
+      "worst": -70.3
+     }
+    },
+    "sig_gc": {
+     "5": {
+      "n": 14989,
+      "win": 44.0,
+      "avg": -0.64,
+      "med": -0.37,
+      "excess": 0.28,
+      "best": 272.6,
+      "worst": -76.0
+     },
+     "20": {
+      "n": 12372,
+      "win": 41.1,
+      "avg": -2.35,
+      "med": -1.91,
+      "excess": 1.04,
+      "best": 235.1,
+      "worst": -85.5
+     },
+     "1": {
+      "n": 15613,
+      "win": 45.0,
+      "avg": -0.13,
+      "med": -0.06,
+      "excess": 0.06,
+      "best": 36.7,
+      "worst": -38.1
+     }
+    },
+    "sig_trend": {
+     "5": {
+      "n": 19622,
+      "win": 44.4,
+      "avg": -0.56,
+      "med": -0.34,
+      "excess": 0.64,
+      "best": 272.6,
+      "worst": -66.8
+     },
+     "20": {
+      "n": 16477,
+      "win": 37.0,
+      "avg": -2.64,
+      "med": -2.56,
+      "excess": 1.21,
+      "best": 91.8,
+      "worst": -74.1
+     },
+     "1": {
+      "n": 20318,
+      "win": 45.2,
+      "avg": -0.15,
+      "med": -0.07,
+      "excess": 0.14,
+      "best": 44.4,
+      "worst": -38.1
+     }
+    },
+    "sig_growth": {
+     "5": {
+      "n": 41098,
+      "win": 43.9,
+      "avg": -0.84,
+      "med": -0.82,
+      "excess": 0.1,
+      "best": 79.2,
+      "worst": -71.2
+     },
+     "20": {
+      "n": 33837,
+      "win": 36.6,
+      "avg": -3.93,
+      "med": -4.07,
+      "excess": -0.56,
+      "best": 143.5,
+      "worst": -74.5
+     },
+     "1": {
+      "n": 43082,
+      "win": 47.2,
+      "avg": -0.16,
+      "med": -0.12,
+      "excess": 0.04,
+      "best": 117.2,
+      "worst": -69.3
+     }
+    },
+    "sig_accel": {
+     "5": {
+      "n": 81092,
+      "win": 46.3,
+      "avg": -0.42,
+      "med": -0.35,
+      "excess": 0.51,
+      "best": 113.2,
+      "worst": -63.3
+     },
+     "20": {
+      "n": 66466,
+      "win": 42.7,
+      "avg": -1.65,
+      "med": -1.71,
+      "excess": 1.7,
+      "best": 178.2,
+      "worst": -88.5
+     },
+     "1": {
+      "n": 85043,
+      "win": 48.1,
+      "avg": -0.08,
+      "med": -0.06,
+      "excess": 0.12,
+      "best": 80.2,
+      "worst": -57.0
+     }
+    },
+    "sig_garp": {
+     "5": {
+      "n": 22386,
+      "win": 46.5,
+      "avg": -0.46,
+      "med": -0.4,
+      "excess": 0.42,
+      "best": 78.3,
+      "worst": -73.4
+     },
+     "20": {
+      "n": 17888,
+      "win": 40.3,
+      "avg": -2.38,
+      "med": -2.43,
+      "excess": 0.9,
+      "best": 143.5,
+      "worst": -78.9
+     },
+     "1": {
+      "n": 23609,
+      "win": 48.4,
+      "avg": -0.08,
+      "med": -0.03,
+      "excess": 0.11,
+      "best": 47.2,
+      "worst": -70.7
+     }
+    }
+   },
+   "sector": "Electronic Technology",
+   "industry": "Computer Processing Hardware",
+   "segment": "NYSE",
+   "close": 49.95,
+   "chg": 2.93,
+   "gap": -0.76,
+   "sma5": 48.48,
+   "sma20": 45.52,
+   "sma200": 45.3,
+   "ext200": 10.26,
+   "rsi": 56.6,
+   "macd_h": 0.99,
+   "rvol": 0.86,
+   "pw": 13.32,
+   "p1": -2.06,
+   "p3": -18.2,
+   "ytd": 105.7,
+   "pos52": 56.0,
+   "hi52": 73.56,
+   "lo52": 19.84,
+   "val": 808.4,
+   "mcap": 63748.0,
+   "per": 16.3,
+   "pbr": 2.39,
+   "eps": 3.23,
+   "roe": 17.0,
+   "eqr": 31.2,
+   "div": 1.18,
+   "rev_q": 49.3,
+   "rev_ttm": 36.0,
+   "cagr5": 10.9,
+   "eps_q": 1071.9,
+   "opm": 10.4,
+   "roic": 10.1,
+   "psr": 1.55,
+   "peg": null,
+   "de": 0.74,
+   "inflow": 0.86,
+   "biz": "Hewlett Packard Enterprise Company, together with its subsidiaries, develops intelligent solutions in the United States, the Americas, Europe, the Middle East, Africa, the Asia Pacific, Japan, and internationally. It ope",
+   "atr": 2.81,
+   "sma50": 49.28,
+   "bb_up": 50.72,
+   "bb_lo": 40.32,
+   "adx": 14.3,
+   "stk": 94.7,
+   "std": 92.3,
+   "ich_base": 44.02,
+   "ich_conv": 45.58,
+   "ich_a": 52.43,
+   "ich_b": 58.47,
+   "piv_s1": 35.88,
+   "piv_r1": 54.57,
+   "tv_rec": 0.42,
+   "mtf": [
+    4076.0,
+    4066.0,
+    3757.0,
+    4651.0,
+    4064.0
+   ],
+   "rs": 81.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  },
+  {
+   "code": "REXR",
+   "name": "Rexford Industrial Realty, Inc.",
+   "ticker": "NYSE:REXR",
+   "bucket": "long",
+   "score": 5.0,
+   "signals": [
+    "sig_gc",
+    "sig_reclaim",
+    "sig_trend",
+    "sig_macd",
+    "sig_div"
+   ],
+   "baserate": {
+    "sig_gc": {
+     "5": {
+      "n": 14989,
+      "win": 44.0,
+      "avg": -0.64,
+      "med": -0.37,
+      "excess": 0.28,
+      "best": 272.6,
+      "worst": -76.0
+     },
+     "20": {
+      "n": 12372,
+      "win": 41.1,
+      "avg": -2.35,
+      "med": -1.91,
+      "excess": 1.04,
+      "best": 235.1,
+      "worst": -85.5
+     },
+     "1": {
+      "n": 15613,
+      "win": 45.0,
+      "avg": -0.13,
+      "med": -0.06,
+      "excess": 0.06,
+      "best": 36.7,
+      "worst": -38.1
+     }
+    },
+    "sig_reclaim": {
+     "5": {
+      "n": 20612,
+      "win": 44.0,
+      "avg": -0.69,
+      "med": -0.4,
+      "excess": 0.24,
+      "best": 308.4,
+      "worst": -80.6
+     },
+     "20": {
+      "n": 17242,
+      "win": 39.8,
+      "avg": -2.6,
+      "med": -2.21,
+      "excess": 0.81,
+      "best": 218.1,
+      "worst": -86.2
+     },
+     "1": {
+      "n": 21466,
+      "win": 46.5,
+      "avg": -0.08,
+      "med": -0.02,
+      "excess": 0.1,
+      "best": 355.6,
+      "worst": -69.9
+     }
+    },
+    "sig_trend": {
+     "5": {
+      "n": 19622,
+      "win": 44.4,
+      "avg": -0.56,
+      "med": -0.34,
+      "excess": 0.64,
+      "best": 272.6,
+      "worst": -66.8
+     },
+     "20": {
+      "n": 16477,
+      "win": 37.0,
+      "avg": -2.64,
+      "med": -2.56,
+      "excess": 1.21,
+      "best": 91.8,
+      "worst": -74.1
+     },
+     "1": {
+      "n": 20318,
+      "win": 45.2,
+      "avg": -0.15,
+      "med": -0.07,
+      "excess": 0.14,
+      "best": 44.4,
+      "worst": -38.1
+     }
+    },
+    "sig_macd": {
+     "5": {
+      "n": 61241,
+      "win": 45.2,
+      "avg": -0.58,
+      "med": -0.34,
+      "excess": 0.57,
+      "best": 356.2,
+      "worst": -85.1
+     },
+     "20": {
+      "n": 50891,
+      "win": 40.5,
+      "avg": -2.36,
+      "med": -2.24,
+      "excess": 1.17,
+      "best": 252.9,
+      "worst": -90.1
+     },
+     "1": {
+      "n": 63734,
+      "win": 46.2,
+      "avg": -0.13,
+      "med": -0.05,
+      "excess": 0.11,
+      "best": 253.9,
+      "worst": -71.3
+     }
+    },
+    "sig_div": {
+     "5": {
+      "n": 31483,
+      "win": 42.5,
+      "avg": -0.67,
+      "med": -0.68,
+      "excess": 0.17,
+      "best": 111.9,
+      "worst": -65.0
+     },
+     "20": {
+      "n": 25543,
+      "win": 36.7,
+      "avg": -2.67,
+      "med": -2.99,
+      "excess": 0.66,
+      "best": 89.6,
+      "worst": -78.1
+     },
+     "1": {
+      "n": 33229,
+      "win": 45.9,
+      "avg": -0.12,
+      "med": -0.12,
+      "excess": 0.06,
+      "best": 42.9,
+      "worst": -63.9
+     }
+    }
+   },
+   "sector": "Finance",
+   "industry": "Real Estate Investment Trusts",
+   "segment": "NYSE",
+   "close": 37.13,
+   "chg": 2.6,
+   "gap": 0.03,
+   "sma5": 36.17,
+   "sma20": 36.11,
+   "sma200": 36.09,
+   "ext200": 2.88,
+   "rsi": 57.1,
+   "macd_h": 0.15,
+   "rvol": 0.52,
+   "pw": 5.63,
+   "p1": 2.6,
+   "p3": -3.21,
+   "ytd": -4.2,
+   "pos52": 53.0,
+   "hi52": 41.6,
+   "lo52": 32.14,
+   "val": 60.0,
+   "mcap": 7677.0,
+   "per": null,
+   "pbr": 1.14,
+   "eps": -2.11,
+   "roe": -5.9,
+   "eqr": 65.0,
+   "div": 4.79,
+   "rev_q": -5.1,
+   "rev_ttm": -1.8,
+   "cagr5": 24.4,
+   "eps_q": -82.1,
+   "opm": 39.9,
+   "roic": -4.2,
+   "psr": 8.65,
+   "peg": null,
+   "de": 0.4,
+   "inflow": 1.31,
+   "biz": "Rexford Industrial Realty, Inc. creates value by investing in, operating and repositioning industrial properties throughout infill Southern California, the world's fourth largest industrial market and consistently the hi",
+   "atr": 0.78,
+   "sma50": 36.89,
+   "bb_up": 37.35,
+   "bb_lo": 34.87,
+   "adx": 15.8,
+   "stk": 73.9,
+   "std": 60.9,
+   "ich_base": 36.06,
+   "ich_conv": 35.91,
+   "ich_a": 37.9,
+   "ich_b": 37.78,
+   "piv_s1": 34.54,
+   "piv_r1": 39.09,
+   "tv_rec": 0.56,
+   "mtf": [
+    4081.0,
+    4064.0,
+    3757.0,
+    4651.0,
+    6546.0
+   ],
+   "rs": 60.0,
+   "who": null,
+   "s_pct": null,
+   "gy": null,
+   "tdnet": [],
+   "llm": null
+  }
+ ],
+ "config": {
+  "MIN_VAL": 10.0,
+  "MIN_MCAP": 500.0,
+  "MIN_PRICE": 5.0,
+  "N_SHORT": 8,
+  "N_LONG": 8,
+  "N_NEWS": 4,
+  "MAX_PER_INDUSTRY": 3,
+  "COOLDOWN_DAYS": 3
+ }
+}
