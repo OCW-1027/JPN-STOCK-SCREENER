@@ -54,8 +54,23 @@ DROP = {
     "ebitda",
     "name",                                       # code와 같음
     "m_name", "m_segment", "m_biz",               # disp_name·segment_final과 같음
+    "vcp_pivot", "vcp_stop", "vcp_gap",           # radar.py가 history로 다시 계산 (sig_vcp는 남긴다)
     "sig_streak",                                 # sig_* 열에서 다시 계산
 }
+
+
+# 휴장일에 저장된 스냅샷(전 거래일을 다시 찍은 것) 판정 기준: 종가가 그대로인 종목의 비율.
+# 실제 거래일은 세 시장 모두 0.11 이하, 휴장일은 1.0. 한국은 시간외 시세가 섞여 0.24~0.26까지 내려간다
+# (9/19·9/24·12/25가 예전 기준 0.97을 빠져나가 거래일로 잘못 세어지고 있었다).
+SAME_DAY = 0.15
+
+
+def is_repeat(cur, prev):
+    """cur·prev: code→종가 Series. 같은 거래일을 다시 저장한 스냅샷이면 True."""
+    if prev is None:
+        return False
+    both = cur.index.intersection(prev.index)
+    return len(both) > 100 and float((cur.loc[both] == prev.loc[both]).mean()) > SAME_DAY
 
 
 def _round(series, sig, maxdec):

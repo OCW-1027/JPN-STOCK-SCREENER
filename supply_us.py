@@ -6,16 +6,17 @@ supply_us.py — 미국 수급 데이터 수집
    → 당일 거래량 중 공매도 비중(%). "오늘 얼마나 숏이 걸렸나"를 매일 볼 수 있다.
    미국에만 있는 데이터로, 일본·한국에는 대응물이 없다.
 
-② 나스닥 Short Interest — 격주 공시 잔고 + Days to Cover.
-   종목당 1회 호출이라 전 종목은 무리. 거래대금 상위 N개(기본 300)만 받는다.
+② FINRA Short Interest — 월 2회(15일·말일 결제분) 공시 잔고 + Days to Cover. 파일 1개로 전 종목.
+   예전엔 나스닥 API(종목당 1회 호출, 상위 300종목)를 썼지만 GitHub Actions에서 응답이 끊겨
+   12월 내내 0종목이었다(si_count=0). 2026-12-25에 FINRA 공식 파일로 교체.
 
 출력: supply/us.json
   {code: {sv_pct, sv_pct_prev, sv_chg, si_shares, si_days}}
     sv_pct       당일 공매도 거래량 비중(%)
     sv_pct_prev  직전 영업일 비중(%)
     sv_chg       증감(%p)
-    si_shares    Short Interest 잔고(주) — 상위 종목만
-    si_days      Days to Cover — 상위 종목만
+    si_shares    Short Interest 잔고(주)
+    si_days      Days to Cover
 
 주의: ①의 sv_pct는 '잔고'가 아니라 '당일 거래 중 숏 비중'이다. 40~60%도 흔하며
       시장조성자의 헤지 물량이 상당수 포함되므로, 높다고 곧 하락 신호는 아니다.
@@ -23,9 +24,7 @@ supply_us.py — 미국 수급 데이터 수집
 """
 import io
 import json
-import os
 import sys
-import time
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -44,10 +43,7 @@ ET = ZoneInfo("America/New_York")
 UA = {"User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                      "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")}
 FINRA = "https://cdn.finra.org/equity/regsho/daily/CNMSshvol{d}.txt"
-NASDAQ = "https://api.nasdaq.com/api/quote/{sym}/short-interest?assetClass=stocks"
-
-SI_TOP = int(os.environ.get("US_SI_TOP", "300"))    # Short Interest 수집 종목 수
-SI_SLEEP = float(os.environ.get("US_SI_SLEEP", "0.3"))
+SI_URL = "https://cdn.finra.org/equity/otcmarket/biweekly/shrt{d}.csv"
 
 
 def finra_day(d):
@@ -93,50 +89,34 @@ def fetch_finra():
     return out, cur_day
 
 
-def top_symbols(n):
-    """거래대금 상위 n종목 (Short Interest 대상)."""
-    from tradingview_screener import Query, col
-    _, df = (Query().set_markets("america").select("name", "Value.Traded", "subtype")
-             .where(col("type") == "stock",
-                    col("exchange").isin(["NYSE", "NASDAQ", "AMEX"]))
-             .limit(12000).get_scanner_data())
-    df = df[~df["subtype"].isin(["preferred", "unit"])]
-    df = df.sort_values("Value.Traded", ascending=False)
-    return [str(x) for x in df["name"].tolist()[:n]]
+def si_dates(now, months=3):
+    """Short Interest 결제일 후보(최신순): 매월 15일과 말일, 휴일이면 직전 영업일이라 며칠씩 앞으로 훑는다."""
+    out, y, m = [], now.year, now.month
+    for _ in range(months):
+        nxt = datetime(y + (m == 12), m % 12 + 1, 1)
+        for end in (nxt - timedelta(days=1), datetime(y, m, 15)):
+            out += [end - timedelta(days=k) for k in range(5) if (end - timedelta(days=k)).weekday() < 5]
+        y, m = (y - 1, 12) if m == 1 else (y, m - 1)
+    return [d for d in out if d.date() < now.date()]
 
 
-def fetch_short_interest(syms):
-    """나스닥 격주 공시 — 최신 1건만."""
-    s = requests.Session()
-    out, ok, fail, consec = {}, 0, 0, 0
-    for i, sym in enumerate(syms, 1):
-        try:
-            r = s.get(NASDAQ.format(sym=sym),
-                      headers={**UA, "Accept": "application/json"}, timeout=12)
-            rows = (((r.json() or {}).get("data") or {})
-                    .get("shortInterestTable") or {}).get("rows") or []
-            if rows:
-                row = rows[0]
-                si = row.get("interest", "").replace(",", "")
-                dtc = row.get("daysToCover")
-                out[sym] = {"si_shares": int(si) if si.isdigit() else None,
-                            "si_days": round(float(dtc), 2) if dtc else None}
-                ok += 1
-                consec = 0
-            else:
-                fail += 1
-                consec += 1
-        except Exception:
-            fail += 1
-            consec += 1
-        if consec >= 30:
-            print(f"  [나스닥] 연속 실패 {consec}회 — 중단")
-            break
-        if i % 100 == 0:
-            print(f"    {i}/{len(syms)} (성공 {ok})")
-        time.sleep(SI_SLEEP)
-    print(f"  [나스닥] Short Interest {ok}종목 (실패 {fail})")
-    return out
+def fetch_short_interest():
+    """FINRA 격주 공시 파일 1개로 전 종목 잔고·Days to Cover. (공개 전 날짜는 403)"""
+    for d in si_dates(datetime.now(ET).replace(tzinfo=None)):
+        r = requests.get(SI_URL.format(d=d.strftime("%Y%m%d")), headers=UA, timeout=60)
+        if r.status_code != 200 or len(r.content) < 100000:
+            continue
+        # 티커 "NA"가 결측으로 바뀌지 않게 빈 칸만 결측으로 읽는다
+        df = pd.read_csv(io.StringIO(r.text), sep="|", dtype=str, keep_default_na=False, na_values=[""])
+        q = pd.to_numeric(df["currentShortPositionQuantity"], errors="coerce")
+        dtc = pd.to_numeric(df["daysToCoverQuantity"], errors="coerce")
+        out = {s: {"si_shares": int(a), "si_days": round(float(b), 2) if b == b else None}
+               for s, a, b in zip(df["symbolCode"], q, dtc) if isinstance(s, str) and a == a}
+        if len(out) < 5000:
+            raise RuntimeError(f"Short Interest {len(out)}종목뿐 — 파일 형식 변경 의심")
+        print(f"  [FINRA] Short Interest {d:%Y-%m-%d} 결제분 {len(out)}종목")
+        return out, d.strftime("%Y-%m-%d")
+    raise RuntimeError("최근 3개월 Short Interest 파일 없음 — URL 변경 의심")
 
 
 def main():
@@ -153,15 +133,18 @@ def main():
     except Exception as e:  # noqa: BLE001
         print(f"  [FINRA] 실패: {type(e).__name__}: {str(e)[:80]}")
 
-    if SI_TOP > 0:
-        try:
-            syms = top_symbols(SI_TOP)
-            si = fetch_short_interest(syms)
-            meta["si_count"] = len(si)
-            for k, v in si.items():
-                merged.setdefault(k, {}).update(v)
-        except Exception as e:  # noqa: BLE001
-            print(f"  [나스닥] 실패: {type(e).__name__}: {str(e)[:80]}")
+    try:
+        si, meta["si_asof"] = fetch_short_interest()
+        if not merged:                       # 당일 비중(FINRA 일별)이 실패한 날
+            merged = {k: {} for k in si}
+        n = 0
+        for k, v in si.items():              # 장외 종목까지 2만여 개라, 이미 있는 종목에만 붙인다(파일 크기)
+            if k in merged:
+                merged[k].update(v)
+                n += 1
+        meta["si_count"] = n
+    except Exception as e:  # noqa: BLE001
+        print(f"  [Short Interest] ★ 실패: {type(e).__name__}: {str(e)[:80]}")
 
     if not merged:
         print("  수집 0건 — 기존 파일 유지")

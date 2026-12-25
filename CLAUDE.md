@@ -16,12 +16,13 @@ GitHub Pages와 Cloudflare Pages(gh-pages 브랜치)에 동시 배포한다.
 | `tradingview_screener.py` | TradingView 스캐너 최소 클라이언트. 원 패키지가 2026-12-02 PyPI·GitHub에서 삭제돼 직접 구현 | requirements.txt에 `tradingview-screener`를 다시 넣지 말 것 |
 | `supply.py` | 일본 수급: JPX 신용잔고(**일별** `YYYYMMDD_mtall.pdf`, `margin/01.html`) + 공개 숏포지션(일별 xls, 기관명 상위5 `s_who`) + 역일보(`margin/02.html` Premium_Charges.xlsx) → `supply/jp.json` | pdfplumber·openpyxl 필요 |
 | `supply_kr.py` | 한국 수급: 네이버 투자자별 매매 → `supply/kr.json` | 종목당 1회 호출, 21분 소요 |
-| `supply_us.py` | 미국 수급: FINRA 일별 공매도 + 나스닥 SI → `supply/us.json` | |
+| `supply_us.py` | 미국 수급: FINRA 일별 공매도 + FINRA Short Interest(월 2회, `shrtYYYYMMDD.csv`) → `supply/us.json` | 둘 다 파일 1개로 전 종목. 나스닥 API는 Actions에서 막혀 폐기 |
 | `profiles.py` | 회사 소개문 수집 (야후) → `profiles/` | 250건/일, 40분 소요 |
 | `histfmt.py` | 종가 스냅샷 저장 형식 — 안 읽는 열 제외(`DROP`) + 자릿수 반올림(`RULES`). `screener.py`가 저장할 때 호출 | history에서 **새 열을 읽게 되면 `DROP`에 없는지 확인**. 종가·고가·저가는 반올림하지 않는다 |
 | `backtest.py` | history/ 스냅샷으로 시그널별 +1/+5/+20일 성과 → `/backtest/` | |
 | `ranking.py` | 거래대금·시총 상위 100위 순위 추이 → `/ranking/` | |
 | `brief.py` | 운용 데스크 브리프 → `/brief/`. 상세에 **포지션 계산기**(계좌·리스크%·손절→수량, 단원주·갭·기대값)와 테크니컬 레벨 14종 | 계산기 데이터는 스냅샷의 ATR·SMA50·BB·Ichimoku·Pivot·ADX·Stoch (2026-09-30 이후 스냅샷) |
+| `radar.py` | 셋업 레이더 → `/radar/` (시장 체력·업종 로테이션·VCP). history만 사용. `radar/vcp.json`(피벗·손절)을 `screener.py`의 `load_vcp()`가 읽어 `sig_vcp`를 만든다 | **`screener.py`보다 먼저** 돌아야 한다. 화면의 규칙마다 실측 성적을 같이 계산 — 우위가 없으면 없다고 표시 |
 | `volcurve.py` | 장중 거래량 곡선 기록 (RVOL 보정용 재료 수집 중) | 아직 보정 미적용 |
 
 ## 워크플로 — 반드시 분리 유지
@@ -49,6 +50,12 @@ GitHub Pages와 Cloudflare Pages(gh-pages 브랜치)에 동시 배포한다.
 
 ## 데이터 흐름의 함정
 
+- **휴장일 스냅샷 판정은 `histfmt.is_repeat()` 하나만 쓴다** (백테스트·순위·레이더·유입배·신호 지속성 공통). 휴장일에도 종가판이 저장되는데,
+  한국은 시간외 시세가 섞여 종가가 24%만 같다. 예전 기준(97% 동일)은 9/19·9/24·12/25를 거래일로 잘못 셌다.
+- **파일 목록에서 '최신'을 고를 때는 경로가 아니라 날짜로 정렬한다.** JPX 공매도 파일의 폴더 이름이 12/14에 `t13vrt…`→`e89ag…`로 바뀌자
+  경로 정렬이 옛 파일을 계속 최신으로 골라 2주간 멈췄다.
+- **수집 건수 0은 로그를 봐야 안다.** 미국 Short Interest가 `si_count: 0`인 채로 12월 내내 지나갔다. 점검할 때 `supply/*.json`의 `meta`부터 볼 것.
+
 - **history 스냅샷은 한 번 커밋하면 git에 영구히 남는다** (지워도 리포 크기는 안 줄어든다). 2026-12-05부터 `histfmt.py`로
   줄여서 저장(하루 9MB → 약 3MB, 111열 안팎). 그 전 파일 263개도 같은 날 전부 새 형식으로 변환했고(631MB → 231MB),
   원본 형식이 담긴 옛 커밋 이력은 정리했다(main을 커밋 1개로 다시 시작). 이력 정리 전 PC 클론은 쓰지 말고 다시 받을 것.
@@ -68,11 +75,11 @@ GitHub Pages와 Cloudflare Pages(gh-pages 브랜치)에 동시 배포한다.
 
 ## 화면 규칙
 
-- 행 배열은 현재 85열(0~84). 68=숏 기관 배열, 69=역일보(엔), 70=역일보 연율%,
+- 행 배열은 현재 96열(0~95). 85~89=멀티TF, 90=RS, 91=스테이지, 92=실적 D-day, 93~95=VCP 피벗까지%·피벗·손절. 68=숏 기관 배열, 69=역일보(엔), 70=역일보 연율%,
   71~84=ATR·50MA·BB상하·ADX·StochK/D·일목(기준·전환·선행A/B)·피벗S1/R1·TV종합 (포지션 계산기용).
 - 포지션 계산기는 상세 영역(사업내용 클릭)에 3개 시장 공통. 기대값은 `CFG.win5`(backtest results.json의 +5일 승률)에서 —
-  그래서 `daily.yml`에서 **backtest.py가 screener.py보다 먼저** 돈다. 순서를 바꾸면 기대값이 빈다.
-- 시그널 21종은 비트마스크(`r[18]`). 추가 시 `SIG_KEYS`·`SIG_WEIGHT`(screener.py),
+  그래서 `daily.yml`에서 **backtest.py → radar.py → screener.py** 순서로 돈다. 순서를 바꾸면 기대값·VCP가 빈다.
+- 시그널 23종(비트 0~22)은 비트마스크(`r[18]`). `sig_vcp`(22)는 점수 가중치 0 — 실측 우위가 확인되기 전에는 올리지 말 것. 추가 시 `SIG_KEYS`·`SIG_WEIGHT`(screener.py),
   `SIGS`·마스크(template.html), `UI.s_*`·`HELP_SIG`·`SIGNAL_I18N`(i18n.py), `SIGNALS`(backtest.py) 전부 수정.
 - 컬럼은 `COLS`에 `g:`(프리셋 그룹)·`m:`(시장 한정) 속성. 수급 컬럼은 `m:'jp'|'kr'|'us'`로 해당 시장에만 표시.
 - 모든 컬럼·시그널에 물음표 도움말(`HELPMAP` → `CFG.help`). 새 지표엔 반드시 붙일 것.

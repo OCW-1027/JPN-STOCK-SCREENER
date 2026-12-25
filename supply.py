@@ -131,7 +131,10 @@ def _short_name(name):
 
 def fetch_short():
     page = requests.get(f"{JPX}/markets/public/short-selling/index.html", headers=UA, timeout=20).text
-    files = sorted(set(re.findall(r'href="([^"]+_Short_Positions\.xls)"', page)))
+    # 날짜로 정렬한다. 경로(…/t13vrt…-att/, …/e89ag…-att/)로 정렬하면 12/14에 폴더 이름 체계가 바뀐 뒤
+    # 옛 파일(12/11)이 계속 '최신'으로 뽑혀 2주간 갱신이 멈췄다.
+    files = sorted(set(re.findall(r'href="([^"]+_Short_Positions\.xls)"', page)),
+                   key=lambda f: re.search(r"(\d{8})_Short", f).group(1) if re.search(r"(\d{8})_Short", f) else "")
     if not files:
         raise RuntimeError("공매도 파일 링크 없음")
     latest = files[-1]

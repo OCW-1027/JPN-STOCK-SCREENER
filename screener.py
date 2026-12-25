@@ -14,6 +14,7 @@ import pandas as pd
 import requests
 from tradingview_screener import Query, col
 
+import histfmt
 import i18n
 
 try:
@@ -490,8 +491,7 @@ def compute_inflow(mkey):
         d = d.dropna(subset=["code"]).drop_duplicates(subset="code")
         if prev_close is not None and "close" in d.columns:          # 휴장일 제거
             cur = d.set_index("code")["close"]
-            common = cur.index.intersection(prev_close.index)
-            if len(common) > 100 and (cur.loc[common] == prev_close.loc[common]).mean() > 0.97:
+            if histfmt.is_repeat(cur, prev_close):
                 continue
         if "close" in d.columns:
             prev_close = d.set_index("code")["close"]
@@ -642,8 +642,7 @@ def compute_streaks(mkey, sig_keys):
         d = d.dropna(subset=["code"]).drop_duplicates(subset="code")
         if prev_close is not None and "close" in d.columns:      # 휴장일 스냅샷 제거
             cur = d.set_index("code")["close"]
-            common = cur.index.intersection(prev_close.index)
-            if len(common) > 100 and (cur.loc[common] == prev_close.loc[common]).mean() > 0.97:
+            if histfmt.is_repeat(cur, prev_close):
                 continue
         if "close" in d.columns:
             prev_close = d.set_index("code")["close"]
@@ -708,13 +707,14 @@ SIG_WEIGHT = {
     "sig_inflow": 1.0,
     "sig_squeeze": 1.0, "sig_churn": 1.0, "sig_accum": 1.0, "sig_distrib": 1.0,
     "sig_tt": 1.5,
+    "sig_vcp": 0.0,      # 점수에 넣지 않는다 — 2026-12 실측에서 시장 대비 우위가 확인되지 않음(radar.py 성적표). 진입·손절 참고선 용도
 }
 
 SIG_KEYS = ["sig_spike", "sig_x5", "sig_x20", "sig_high", "sig_gap", "sig_oversold",
             "sig_gc", "sig_reclaim", "sig_trend", "sig_macd",
             "sig_value", "sig_div", "sig_qual",
             "sig_growth", "sig_accel", "sig_garp", "sig_inflow",
-            "sig_squeeze", "sig_churn", "sig_accum", "sig_distrib", "sig_tt"]
+            "sig_squeeze", "sig_churn", "sig_accum", "sig_distrib", "sig_tt", "sig_vcp"]
 
 
 MTF_TFS = [("60", "|60"), ("240", "|240"), ("D", ""), ("W", "|1W"), ("M", "|1M")]
@@ -803,6 +803,26 @@ def compute_trend_template(d, mkey):
     stage = stage.mask(above & ~(slope > 0) & stage.isna(), 3).mask(~above & ~(slope < 0) & stage.isna(), 1)
     stage = stage.where(base.notna() & base_ago.notna())
     d["stage"] = stage
+    return d
+
+
+def load_vcp(d, mkey, out_dir):
+    """radar.py가 만든 VCP 피벗·손절을 붙이고, '현재가' 기준으로 대기/돌파를 다시 판정한다.
+    sig_vcp = 손절 위 & 피벗 +5% 이내. 파일이 없으면(레이더 실패) 전부 꺼진 상태로 조용히 넘어가지 않고 로그를 남긴다."""
+    v = {}
+    try:
+        v = (json.loads((out_dir / "radar" / "vcp.json").read_text(encoding="utf-8")).get(mkey) or {}).get("d") or {}
+    except Exception as e:  # noqa: BLE001
+        print(f"  [{mkey}] ★ VCP 데이터 없음 ({type(e).__name__}) — radar.py 로그 확인")
+    close = pd.to_numeric(d["close"], errors="coerce")
+    piv = pd.to_numeric(d["code"].map(lambda c: v.get(str(c), [None, None])[0]), errors="coerce")
+    stop = pd.to_numeric(d["code"].map(lambda c: v.get(str(c), [None, None])[1]), errors="coerce")
+    ok = (close > stop) & (close <= piv * 1.05) & (close >= piv * 0.90)
+    d["sig_vcp"] = ok.fillna(False)
+    d["vcp_pivot"], d["vcp_stop"] = piv.where(ok), stop.where(ok)
+    d["vcp_gap"] = ((piv / close - 1) * 100).where(ok)
+    if v:
+        print(f"  [{mkey}] VCP: {int(ok.sum())}종목 (돌파 {int((ok & (close > piv)).sum())} · 이탈로 제외 {len(v) - int(ok.sum())})")
     return d
 
 
@@ -1017,6 +1037,8 @@ def build_rows(df, mc):
         "c90": _rnum(d, "rs", 0),
         "c91": _rnum(d, "stage", 0),
         "c92": _rnum(d, "earn_d", 0),
+        # VCP: 피벗까지 %(음수 = 이미 돌파) · 피벗 · 손절
+        "c93": _rnum(d, "vcp_gap", 1), "c94": _rnum(d, "vcp_pivot", 2), "c95": _rnum(d, "vcp_stop", 2),
     })
     out = out.astype(object).where(pd.notna(out), None)
     rows = out.values.tolist()
@@ -1133,6 +1155,7 @@ def build_market(mkey, template, out_dir, generated, indices=None):
     df = compute_mtf(df)
     df = compute_rs(df)
     df = compute_trend_template(df, mkey)
+    df = load_vcp(df, mkey, out_dir)
 
     streaks, n_hist = compute_streaks(mkey, SIG_KEYS)
     def _streak_str(row):
@@ -1199,7 +1222,6 @@ def build_market(mkey, template, out_dir, generated, indices=None):
         stamp = datetime.now(JST).strftime("%Y-%m-%d")
         # 저장용으로 줄인다(안 읽는 열 제외 + 자릿수 반올림) — 규칙은 histfmt.py. 실패하면 예전처럼 통째로 저장.
         try:
-            import histfmt
             nbytes, ncols = histfmt.save(df, hist / f"{stamp}.csv.gz")
             print(f"  [{mkey}] 스냅샷 저장: history/{mkey}/{stamp}.csv.gz ({nbytes / 1e6:.2f}MB · {ncols}열)")
         except Exception as e:  # noqa: BLE001
@@ -1273,6 +1295,7 @@ def build_market(mkey, template, out_dir, generated, indices=None):
                      f'<a href="{dash_url}" target="_blank" rel="noopener" '
                      f'class="dash">{_nl("nav_dash")}</a>'
                      + i18n.btc_link(lang) +
+                     f'<a href="../radar/index.html#{mkey}">{_nl("nav_radar")}</a>'
                      f'<a href="../ranking/index.html">{_nl("nav_rank")}</a>'
                      f'<a href="../backtest/index.html">{_nl("nav_bt")}</a>'
                      f'<a href="../brief/index.html">{_nl("nav_brief")}</a>')
@@ -1326,6 +1349,7 @@ def build_market(mkey, template, out_dir, generated, indices=None):
             _fresh["investor"] = (sup_meta.get("asof") or "")[:10]
         elif mkey == "us":
             _fresh["finra"] = sup_meta.get("finra_asof")
+            _fresh["si"] = sup_meta.get("si_asof")
         cfg["fresh"] = {k: v for k, v in _fresh.items() if v}
         cfg["regime"] = compute_regime(d, mkey)
         cfg["profilesUrl"] = prof_url

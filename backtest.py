@@ -20,6 +20,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
+import histfmt
 import i18n
 
 try:
@@ -46,7 +47,7 @@ SIGNALS = [  # (컬럼, 표시명, 그룹)
     ("sig_growth", "고성장", "w"), ("sig_accel", "이익가속", "w"), ("sig_garp", "저평가성장", "w"),
     ("sig_inflow", "지속유입", "x"), ("sig_squeeze", "숏스퀴즈", "x"), ("sig_churn", "손바뀜", "x"),
     ("sig_accum", "바닥매집", "x"), ("sig_distrib", "상투분산", "x"),
-    ("sig_tt", "트렌드템플릿", "g"),
+    ("sig_tt", "트렌드템플릿", "g"), ("sig_vcp", "VCP수축", "g"),
 ]
 GROUPS = [("grp_short", "단기(아무거나)", "s"), ("grp_long", "중장기(아무거나)", "g"),
           ("grp_fund", "펀더(아무거나)", "f"), ("grp_growth", "성장(아무거나)", "w"),
@@ -68,11 +69,8 @@ def load_snapshots(m):
             continue
         df = df.dropna(subset=["code", "close"]).drop_duplicates(subset="code").set_index("code")
         if prev_close is not None:
-            common = df.index.intersection(prev_close.index)
-            if len(common) > 100:
-                same = (df.loc[common, "close"] == prev_close.loc[common]).mean()
-                if same > 0.97:      # 휴장일 스냅샷
-                    continue
+            if histfmt.is_repeat(df["close"], prev_close):      # 휴장일 스냅샷
+                continue
         # 액면분할·병합(주식 수 변경)일 감지 — 하루 가격비가 정수배(2·3·4·5·10…) 또는 그 역수에 가깝고
         # 변동폭이 큰 종목. 9/29(일본 10/1 분할 권리락) 같은 날 -70~-90% '수익률'이 섞여 평균을 왜곡했다.
         # 거래정지(한국 병합 등)로 며칠 빠졌다 돌아온 종목도 잡도록 '마지막으로 본 종가'와 비교한다.
@@ -205,7 +203,8 @@ td{padding:7px 10px;border-bottom:1px solid #1c2431;text-align:right;white-space
 .b.x{background:rgba(255,178,36,.14);color:#ffb224}
 .wb{display:inline-block;height:8px;border-radius:4px;background:var(--amber);vertical-align:middle;margin-right:6px}
 footer{margin-top:14px;color:var(--faint);font-size:11px;line-height:1.7}
-@media(max-width:760px){body{padding:10px 8px 30px}.hide-m{display:none}}
+@media(max-width:760px){body{padding:10px 8px 30px}.hide-m{display:none}#body{overflow-x:auto}
+table{font-size:12px}td,th{padding:6px 5px}.wb{max-width:26px}}
 __BTC_CSS__
 </style></head><body>
 <div class="topbar">

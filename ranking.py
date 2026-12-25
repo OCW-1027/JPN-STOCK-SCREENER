@@ -20,6 +20,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
+import histfmt
 import i18n
 
 try:
@@ -56,11 +57,10 @@ def load_market(m, metric="value"):
         if col not in df.columns or "code" not in df.columns:
             continue
         df = df.dropna(subset=["code", col]).drop_duplicates(subset="code")
-        # 휴장일(가격이 전일과 거의 동일) 제거
+        # 휴장일(전 거래일을 다시 저장한 것) 제거
         if prev_close is not None and "close" in df.columns:
             cur = df.set_index("code")["close"]
-            common = cur.index.intersection(prev_close.index)
-            if len(common) > 100 and (cur.loc[common] == prev_close.loc[common]).mean() > 0.97:
+            if histfmt.is_repeat(cur, prev_close):
                 continue
         if "close" in df.columns:
             prev_close = df.set_index("code")["close"]
