@@ -172,6 +172,9 @@
   #disbody .dtitle{color:var(--text)}
   #disbody tr:hover td{background:#1b2433}
   .b.d{background:rgba(122,162,247,.15);color:#7aa2f7;border:1px solid rgba(122,162,247,.35)}
+  .aibtn{float:right;background:var(--surface2);border:1px solid rgba(192,132,252,.5);color:#d8b4fe;border-radius:8px;padding:5px 11px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+  .aibtn:hover{background:rgba(192,132,252,.18)}
+  @media(max-width:760px){.aibtn{float:none;display:block;margin:8px 0 2px;padding:8px 12px}}
   td.biz{cursor:pointer;text-decoration:underline dotted var(--faint);text-underline-offset:3px}
   tr.drow td{background:#141a24;white-space:normal}
   .dtext{color:var(--muted);font-size:12px;line-height:1.65;padding:9px 12px;max-width:1100px;white-space:normal;
@@ -290,6 +293,14 @@
     .tblwrap{max-height:calc(100vh - 210px)}
     thead th,tbody td{padding:6px 7px}
     .biz{max-width:170px}
+    /* 상세 영역은 표 너비가 아니라 화면 너비에 맞춘다 (예전엔 계산기 숫자가 오른쪽으로 잘려 옆으로 밀어야 보였다) */
+    .dtext{width:calc(100vw - 20px);max-width:calc(100vw - 20px);box-sizing:border-box;padding:8px;overflow-x:auto}
+    .dtext .calc{max-width:100%;box-sizing:border-box}
+    .shortwho{min-width:0}
+    .dtext table{max-width:100%} .dtext td,.dtext .indl{white-space:normal}
+    .dtext .cgrid,.dtext .techgrid{grid-template-columns:minmax(0,1fr)}
+    .dtext .co,.dtext .co tbody{display:block} .dtext .co tr{display:grid;grid-template-columns:auto 1fr} .dtext .co td{padding:4px 0} .dtext .co td.num{text-align:right}
+    .dtext .sbar{grid-template-columns:64px minmax(0,1fr) auto}
   }
   /* mobile landscape: collapse header to maximize table */
   @media(max-height:520px) and (orientation:landscape){
@@ -936,10 +947,11 @@ function nfx(v,d){return v==null||isNaN(v)?'—':Number(v).toLocaleString(NUMLOC
 function techOf(r){ return {code:r[0], close:r[4], sma5:r[6], sma20:r[7], sma200:r[8], hi52:r[42], lo52:r[43], bits:r[18],
   atr:r[71], sma50:r[72], bb_up:r[73], bb_lo:r[74], adx:r[75], stk:r[76], std:r[77],
   ich_base:r[78], ich_conv:r[79], ich_a:r[80], ich_b:r[81], piv_s1:r[82], piv_r1:r[83], tv_rec:r[84], rs:r[90], stage:r[91], earn_d:r[92], vcp_piv:r[94], vcp_stop:r[95]}; }
-function winRate5(bits){ let best=null; const W=CFG.win5||{};
-  for(const s of SIGS){ if(!(bits&(1<<s.bit)))continue; const key=Object.keys(SIGKEY).find(k=>SIGKEY[k]===s.bit); const w=W['sig_'+key.slice(2)];
-    if(w&&(best==null||w.win>best.win)) best={label:s.label,win:w.win,n:w.n}; }
-  return best; }
+/* 켜진 시그널들의 +5일 실측을 평균한다. 예전엔 승률이 가장 높은 시그널 하나만 골라 '승률 = 2R 도달 확률'로 계산해
+   평균수익이 마이너스인 종목도 기대값이 크게 플러스로 나왔다. */
+function sigStat5(bits){ const W=CFG.win5||{}, a=[];
+  for(const s of SIGS){ if(!(bits&(1<<s.bit)))continue; const key=Object.keys(SIGKEY).find(k=>SIGKEY[k]===s.bit); const w=W['sig_'+key.slice(2)]; if(w&&w.avg!=null) a.push({...w,label:s.label}); }
+  return a.length?{avg:a.reduce((x,w)=>x+w.avg,0)/a.length, win:a.reduce((x,w)=>x+w.win,0)/a.length, k:a.length, all:a}:null; }
 function techLevels(p){ const c=p.close; if(!c)return[];
   const L=[[T.lv_vcp,p.vcp_piv],[T.st_vcp,p.vcp_stop],[T.lv_hi52,p.hi52],[T.lv_bbu,p.bb_up],[T.lv_r1,p.piv_r1],[T.lv_cloudt,(p.ich_a!=null&&p.ich_b!=null)?Math.max(p.ich_a,p.ich_b):null],
     ['5MA',p.sma5],[T.lv_conv,p.ich_conv],['20MA',p.sma20],[T.lv_base,p.ich_base],['50MA',p.sma50],
@@ -972,6 +984,29 @@ function mtfHTML(r){
     <table class="mtft"><tr class="h"><td></td><td>${T.mtf_trend}</td><td>RSI</td><td>MACD</td><td>TV</td></tr>${rows}</table>
     <div class="mtfnote">${note}</div><div class="fl" style="font-size:10px">${T.mtf_asof}</div></div>`;
 }
+/* AI 토론 분석 요청문: 화면 데이터를 역할별 토론 지시와 함께 복사 → Claude·ChatGPT 채팅에 붙여 넣는다 (API 비용 없음) */
+function debatePrompt(r){
+  const f=(v,d=2,u='')=>v==null?'—':Number(v).toLocaleString('en-US',{maximumFractionDigits:d})+u, L=[], add=(k,v)=>L.push('- '+k+': '+v), p=techOf(r);
+  add(T.c_price, `${CURS}${f(r[4])} (${T.c_chg} ${f(r[5])}%) · ${CFG.turnLabel} ${f(r[12])} · ${CFG.mcapLabel} ${f(r[20],1)}`);
+  add(T.c_sector, `${r[2]||'—'} · ${T.sec_rs} #${SECTOR_RS.get(r[2])||'—'}/${SECTOR_RS.size}`);
+  add(T.ai_fund, `PER ${f(r[21])} · PBR ${f(r[22])} · ROE ${f(r[24])}% · ROIC ${f(r[37])}% · ${T.c_opm} ${f(r[36])} · ${T.c_eq} ${f(r[26])} · D/E ${f(r[39])} · ${T.c_div} ${f(r[25])} · PSR ${f(r[38])} · PEG ${f(r[40])}`);
+  add(T.ai_grow, `${T.c_revq} ${f(r[30])}% · ${T.c_revt} ${f(r[32])}% · ${T.c_cagr} ${f(r[34])}% · ${T.c_epsq} ${f(r[35])}%`);
+  add(T.ai_tech, `5MA ${f(r[6])} · 20MA ${f(r[7])} · 50MA ${f(r[72])} · 200MA ${f(r[8])} (${f(r[9])}%) · RSI ${f(r[13],1)} · ADX ${f(r[75],1)} · ATR ${f(r[71])} · RVOL ${f(r[11])} · ${T.c_pos52} ${f(r[44],0)} · ${T.stage_lbl} ${f(r[91],0)} · RS ${f(r[90],0)}`);
+  add(T.ai_ret, `1W ${f(r[14])}% · 1M ${f(r[15])}% · 3M ${f(r[16])}% · 1Y ${f(r[45])}%`);
+  add(T.ai_lv, techLevels(p).map(x=>`${x.n} ${f(x.v)}`).join(' · '));
+  const sup=CFG.market==='jp'?[[T.c_mratio,r[51]],[T.c_mdays,r[52]],[T.c_mbuychg,r[53]],[T.c_spct,r[54]],[T.c_schg,r[55]],[T.c_gypct,r[70]]]
+    :CFG.market==='kr'?[[T.c_frgn_d,r[56]],[T.c_frgn5,r[57]],[T.c_frgn_r,r[58]],[T.c_inst_d,r[59]],[T.c_inst5,r[60]],[T.c_indi5,r[61]]]
+    :[[T.c_svpct,r[62]],[T.c_svchg,r[63]],[T.c_si,r[64]],[T.c_dtc,r[65]]];
+  add(T.ai_sup, sup.map(x=>`${x[0]} ${f(x[1])}`).join(' · ')+` · ${T.c_inflow} ${f(r[46])}`);
+  const st=sigStat5(r[18]); add(T.c_sig, SIGS.filter(s=>r[18]&(1<<s.bit)).map(s=>{const w=st&&st.all.find(x=>x.label===s.label);return s.label+(w?` (${T.ai_bt.replace('{w}',w.win).replace('{a}',(w.avg>0?'+':'')+w.avg).replace('{n}',w.n)})`:'')}).join(', ')||'—');
+  if(r[92]!=null) add(T.ai_earn, r[92]>=0?`D-${r[92]}`:'—');
+  const g=CFG.regime; if(g) add(T.ai_mkt, `${g.regime==='on'?T.rg_on:g.regime==='off'?T.rg_off:T.rg_mid} · 200MA↑ ${g.a200}%`);
+  return T.ai_head.replace('{n}',`${r[1]} (${r[19]})`).replace('{d}',(CFG.fresh&&CFG.fresh.price)||CFG.today)+'\n\n'+T.ai_data+'\n'+L.join('\n')+'\n\n'+T.ai_rule;
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('.aibtn'); if(!b) return; e.stopPropagation();
+  const r=DATA.find(x=>x[0]===b.dataset.code); if(!r) return; const t=debatePrompt(r), ok=()=>{const o=T.ai_btn; b.textContent=T.ai_done; setTimeout(()=>b.textContent=o,2500)};
+  const old=()=>{const a=document.createElement('textarea'); a.value=t; a.style.cssText='position:fixed;opacity:0'; document.body.appendChild(a); a.select(); const y=document.execCommand('copy'); a.remove(); y?ok():prompt(T.ai_btn,t)};
+  navigator.clipboard?navigator.clipboard.writeText(t).then(ok,old):old(); });
 function calcHTML(r){ const p=techOf(r); if(!p.close)return '';
   const a=loadAcct(), dp=(CFG.market==='us'||p.close<100)?2:0, lv=techLevels(p), stops=stopCands(p);
   const ind=[]; if(p.atr)ind.push(`ATR ${nfx(p.atr,dp)} (${(p.atr/p.close*100).toFixed(1)}%)`);
@@ -981,7 +1016,7 @@ function calcHTML(r){ const p=techOf(r); if(!p.close)return '';
   if(p.stage!=null)ind.push(`${T.stage_lbl} <b class="${p.stage===2?'up':p.stage===4?'dn':''}">${p.stage}</b> <span class="fl">${T['stage_'+p.stage]||''}</span>`);
   if(p.earn_d!=null&&p.earn_d>=-1&&p.earn_d<=30)ind.push(`<span class="${p.earn_d<=5?'warnearn':''}">📅 ${T.earn_lbl.replace('{d}',p.earn_d)}</span>`);
   if(p.tv_rec!=null)ind.push(`TV ${p.tv_rec>0.5?'<span class="up">'+T.i_sbuy+'</span>':p.tv_rec>0.1?'<span class="up">'+T.i_buy+'</span>':p.tv_rec<-0.5?'<span class="dn">'+T.i_ssell+'</span>':p.tv_rec<-0.1?'<span class="dn">'+T.i_sell+'</span>':T.i_neutral}`);
-  return `<div class="calc" data-code="${esc(p.code)}"><div class="calch"><b>${T.calc_title}</b> <span class="fl">${T.calc_sub}</span></div>
+  return `<div class="calc" data-code="${esc(p.code)}"><div class="calch"><b>${T.calc_title}</b> <span class="fl">${T.calc_sub}</span><button type="button" class="aibtn" data-code="${esc(p.code)}" title="${esc(T.ai_tip)}">${T.ai_btn}</button></div>
    <div class="cgrid"><div class="cleft">
     <div class="calcrow"><label>${T.c_acct} <input class="ci" data-f="acct" type="number" value="${a.acct||''}" placeholder="${CURS} ${T.c_acct_ex}"></label>
       <label>${T.c_risk} <input class="ci sm" data-f="risk" type="number" step="0.1" value="${a.risk||1}">%</label>
@@ -1005,7 +1040,7 @@ function ladderSVG(p, entry, stop){
   const marks=[{v:stop,n:T.c_stop,k:'stop'},{v:entry,n:T.c_entry,k:'entry'},
     {v:entry+dist,n:'1R',k:'r'},{v:entry+2*dist,n:'2R',k:'r'},{v:entry+3*dist,n:'3R',k:'r'}];
   const H0=300, W=330, y=v=>8+(top-v)/(top-bot)*(H0-16);
-  let last0=-99; const tys=lv.slice().sort((a,b)=>b.v-a.v).map(x=>{const t=Math.max(y(x.v),last0+11); last0=t; return t;});
+  let last0=out?10:-99; const tys=lv.slice().sort((a,b)=>b.v-a.v).map(x=>{const t=Math.max(y(x.v),last0+11); last0=t; return t;});
   const H=Math.max(H0, (tys.length?tys[tys.length-1]:0)+14);
   let s=`<svg viewBox="0 0 ${W} ${H}" class="lsvg">`;
   s+=`<rect x="96" y="${y(entry)}" width="10" height="${y(stop)-y(entry)}" fill="rgba(76,154,255,.35)"/>`;
@@ -1015,7 +1050,7 @@ function ladderSVG(p, entry, stop){
     s+=`<line x1="80" y1="${yy}" x2="122" y2="${yy}" stroke="${col}" stroke-width="${m.k==='r'?1:2}" ${m.k==='r'?'stroke-dasharray="3 2"':''}/>`;
     s+=`<text x="76" y="${yy+3.5}" text-anchor="end" fill="${col}" font-size="10.5" font-weight="${m.k==='r'?400:700}">${m.n} ${nfx(m.v,dp)}</text>`; }
   // 테크니컬 레벨은 오른쪽, 겹치지 않게 최소 간격
-  let last=-99;
+  let last=out?10:-99;            // 맨 위 '↑ 다음 저항' 글자와 겹치지 않게
   for(const x of lv.sort((a,b)=>b.v-a.v)){ let yy=y(x.v); const ty=Math.max(yy, last+11); last=ty;
     const between = x.v>entry && x.v<entry+2*dist, under = x.v<entry && x.v>stop;
     const col = between?'var(--amber)':under?'#60cdff':'var(--muted)';
@@ -1086,8 +1121,8 @@ function runCalc(box){ const r=DATA.find(x=>x[0]===box.dataset.code); if(!r)retu
   if(qty<LOT){ html+=`<div class="dn">${T.w_nolot.replace('{q}',nfx(rawQty,0)).replace('{lot}',LOT).replace('{r}',(LOT*dist/acct*100).toFixed(2))}</div><div class="minlot">${T.c_minlot.replace('{lot}',LOT)}</div>`; q=LOT; }
   { const qty=q, inv=qty*entry,invp=inv/acct*100,loss=qty*dist,lossp=loss/acct*100,gapL=inv*gap/100,gapp=gapL/acct*100;
     if(invp>20)warn.push(T.w_conc.replace('{p}',invp.toFixed(0)));
-    const Rp=x=>nfx(entry+dist*x,dp); const wr=winRate5(p.bits); let ev='';
-    if(wr){const e=(wr.win/100)*2-(1-wr.win/100); ev=`<b class="${e>0?'up':'dn'}">${e>=0?'+':''}${e.toFixed(2)}R</b> <span class="fl">(${wr.label} +5d ${wr.win.toFixed(0)}%, 2R, n=${wr.n})</span>`}
+    const Rp=x=>nfx(entry+dist*x,dp); const wr=sigStat5(p.bits); let ev='';
+    if(wr){const e=wr.avg/distp; ev=`<b class="${e>0?'up':'dn'}">${e>=0?'+':''}${e.toFixed(2)}R</b> <span class="fl">(${T.o_ev_txt.replace('{a}',(wr.avg>0?'+':'')+wr.avg.toFixed(2)).replace('{w}',wr.win.toFixed(0)).replace('{k}',wr.k)})</span>`}
     html+=`<table class="whotbl co"><tr><td>${T.o_dist}</td><td class="num">-${distp.toFixed(1)}%${p.atr?` <span class="fl">(ATR ${(dist/p.atr).toFixed(1)}×)</span>`:''}</td><td>${T.o_riskamt}</td><td class="num">${CURS}${nfx(riskAmt)}</td></tr>
       <tr><td><b>${T.o_qty}</b></td><td class="num"><b>${nfx(qty)}</b></td><td>${T.o_realrisk}</td><td class="num">${lossp.toFixed(2)}%</td></tr>
       <tr><td>${T.o_inv}</td><td class="num">${CURS}${nfx(inv)} <span class="fl">(${invp.toFixed(1)}%)</span></td><td>${T.o_target}</td><td class="num">1R ${Rp(1)} · 2R ${Rp(2)} · 3R ${Rp(3)}</td></tr>

@@ -73,6 +73,37 @@ def is_repeat(cur, prev):
     return len(both) > 100 and float((cur.loc[both] == prev.loc[both]).mean()) > SAME_DAY
 
 
+def is_holiday_snapshot(df, last):
+    """저장 직전 확인용: 지금 시세(df)가 마지막 스냅샷(last)과 같은 거래일인가. 진짜 거래일을 버리면 복구할 수 없으므로
+    종가뿐 아니라 등락률까지 같아야 휴장으로 본다 (실측: 거래일 0.17 이하, 휴장일 0.47 이상)."""
+    a, b = df.drop_duplicates("code").set_index("code"), last.drop_duplicates("code").set_index("code")
+    if not is_repeat(a["close"], b["close"]):
+        return False
+    both = a.index.intersection(b.index)
+    return float(((a.loc[both, "change"] - b.loc[both, "change"]).abs() < 0.3).mean()) > 0.4
+
+
+_TF = {}
+
+
+def trading_files(folder, n):
+    """폴더의 스냅샷 중 휴장일을 뺀 최근 n거래일 파일 (오래된 것 → 최신). 'N거래일 전'을 셀 때는 반드시 이걸 쓴다."""
+    folder = Path(folder)
+    if folder not in _TF:
+        kept, prev = [], None
+        for f in sorted(folder.glob("*.csv.gz"))[-120:]:
+            try:
+                d = pd.read_csv(f, compression="gzip", usecols=["code", "close"], dtype={"code": str})
+            except Exception:
+                continue
+            c = d.dropna().drop_duplicates("code").set_index("code")["close"]
+            if not is_repeat(c, prev):
+                kept.append(str(f))
+                prev = c
+        _TF[folder] = kept
+    return _TF[folder][-n:]
+
+
 def _round(series, sig, maxdec):
     """유효숫자 sig자리로 반올림하되 소수는 maxdec자리까지만. NaN·0·inf는 그대로."""
     x = pd.to_numeric(series, errors="coerce").to_numpy(dtype="float64")

@@ -627,7 +627,7 @@ PAGE_T = {
                i_trend="추세", i_range="횡보", i_os="과매도", i_ob="과매수", i_sbuy="강한매수", i_buy="매수", i_ssell="강한매도", i_sell="매도", i_neutral="중립",
                c_badstop="손절가는 진입가보다 낮아야 합니다",
                o_dist="손절 거리", o_riskamt="리스크 금액", o_qty="수량", o_calc="계산", o_unit="주 내림",
-               o_realrisk="실제 리스크", o_inv="투자금액", o_stoploss="손절 손실", o_gap="갭 -{g}% 시", o_target="목표", o_ev="기대값",
+               o_realrisk="실제 리스크", o_inv="투자금액", o_stoploss="손절 손실", o_gap="갭 -{g}% 시", o_target="목표", o_ev="기대값(+5일)", o_ev_txt="시그널 {k}개 실측 평균 {a}% ÷ 손절폭 · 승률 {w}%",
                w_tight="손절이 ATR의 {r}배 — 일상 변동에 걸릴 수 있음 (0.7배 미만)", w_far="손절 거리 {p}% — 너무 멀어 수량이 비현실적",
                w_nolot="계산 {q}주 < 최소 {lot}주. 1단원이면 리스크 {r}%",
                w_conc="한 종목에 운용자금의 {p}% — 집중도 주의 (20%↑)",
@@ -673,7 +673,7 @@ PAGE_T = {
                i_trend="トレンド", i_range="レンジ", i_os="売られすぎ", i_ob="買われすぎ", i_sbuy="強い買い", i_buy="買い", i_ssell="強い売り", i_sell="売り", i_neutral="中立",
                c_badstop="損切りはエントリーより低い必要があります",
                o_dist="損切り幅", o_riskamt="リスク金額", o_qty="数量", o_calc="計算", o_unit="株切捨",
-               o_realrisk="実リスク", o_inv="投資額", o_stoploss="損切り損失", o_gap="ギャップ-{g}%時", o_target="目標", o_ev="期待値",
+               o_realrisk="実リスク", o_inv="投資額", o_stoploss="損切り損失", o_gap="ギャップ-{g}%時", o_target="目標", o_ev="期待値(+5日)", o_ev_txt="シグナル{k}件の実測平均 {a}% ÷ 損切り幅 · 勝率{w}%",
                w_tight="損切りがATRの{r}倍 — 日常変動で刈られる恐れ (0.7倍未満)", w_far="損切り幅{p}% — 遠すぎて数量が非現実的",
                w_nolot="計算{q}株 < 最小{lot}株。1単元でリスク{r}%",
                w_conc="1銘柄に運用資金の{p}% — 集中リスク (20%↑)",
@@ -832,11 +832,10 @@ function nf(v,d){ return v==null||isNaN(v)?'—':Number(v).toLocaleString(undefi
 function pct(a,b){ return (a==null||b==null||!b)?null:(a/b-1)*100; }
 const dpOf=v=>(B.market==='us'||v<100)?2:0;
 
-// 시그널 기저율에서 +5일 승률(가장 강한 시그널 기준)과 기대 R 계산
-function winRate5(p){
-  let best=null;
-  for(const k in (p.baserate||{})){ const b=p.baserate[k]&&p.baserate[k]['5']; if(b&&b.n>=20&&(best==null||b.win>best.win)) best={k,win:b.win,n:b.n}; }
-  return best;
+// 켜진 시그널들의 +5일 실측 평균 (template.html sigStat5와 같은 계산)
+function sigStat5(p){
+  const a=Object.values(p.baserate||{}).map(b=>b&&b['5']).filter(b=>b&&b.n>=20&&b.avg!=null);
+  return a.length?{avg:a.reduce((x,b)=>x+b.avg,0)/a.length,win:a.reduce((x,b)=>x+b.win,0)/a.length,k:a.length}:null;
 }
 
 function techLevels(p){
@@ -998,9 +997,9 @@ function runCalc(box, p){
   if(qty0<lot){ rows+=`<div class="dn">${T.w_nolot.replace('{q}',nf(rawQty,0)).replace('{lot}',lot).replace('{r}',(lot*dist/acct*100).toFixed(2))}</div><div class="minlot">${T.c_minlot.replace('{lot}',lot)}</div>`; qty=lot; }
   const inv=qty*entry, invp=inv/acct*100, lossp=qty*dist/acct*100;
   if(invp>20) warn.push(T.w_conc.replace('{p}',invp.toFixed(0)));
-  const Rp=x=>nf(entry+dist*x,dp), wr=winRate5(p);
+  const Rp=x=>nf(entry+dist*x,dp), wr=sigStat5(p);
   let ev='';
-  if(wr){ const e=(wr.win/100)*2-(1-wr.win/100); ev=`<b class="${e>0?'up':'dn'}">${e>=0?'+':''}${e.toFixed(2)}R</b> <span class="mu">(${SIG[wr.k]||wr.k} +5d ${wr.win.toFixed(0)}%, 2R, n=${wr.n})</span>`; }
+  if(wr){ const e=wr.avg/distp; ev=`<b class="${e>0?'up':'dn'}">${e>=0?'+':''}${e.toFixed(2)}R</b> <span class="mu">(${T.o_ev_txt.replace('{a}',(wr.avg>0?'+':'')+wr.avg.toFixed(2)).replace('{w}',wr.win.toFixed(0)).replace('{k}',wr.k)})</span>`; }
   rows+=`<table class="whotbl co">
     <tr><td>${T.o_dist}</td><td class="num">-${distp.toFixed(1)}%${p.atr?` <span class="mu">(ATR ${(dist/p.atr).toFixed(1)}×)</span>`:''}</td><td>${T.o_riskamt}</td><td class="num">${cur}${nf(riskAmt)}</td></tr>
     <tr><td><b>${T.o_qty}</b></td><td class="num"><b>${nf(qty)}</b></td><td>${T.o_realrisk}</td><td class="num">${lossp.toFixed(2)}%</td></tr>

@@ -137,6 +137,17 @@ jobs:
           OUTPUT_DIR: site
           HISTORY_MARKETS: ${{ env.HM }}
 
+      # 휴장일이면 screener.py가 스냅샷을 저장하지 않는다 → 그 시장은 HM에서 빼서 브리프·한국 수급을 부르지 않는다
+      - name: 실제로 저장된 시장만 남기기
+        if: env.HM != ''
+        run: |
+          D=$(TZ=Asia/Tokyo date +%Y-%m-%d); KEEP=""
+          for m in $(echo "$HM" | tr ',' ' '); do
+            [ -f "history/$m/$D.csv.gz" ] && KEEP="${KEEP:+$KEEP,}$m"
+          done
+          echo "HM=$KEEP" >> $GITHUB_ENV
+          echo "저장 대상 '$HM' → 실제 저장 '$KEEP'"
+
       - name: 거래대금 순위 추이 (실패해도 계속)
         continue-on-error: true
         run: python ranking.py

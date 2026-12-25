@@ -626,7 +626,7 @@ def compute_streaks(mkey, sig_keys):
     """{code: {sig_key: 연속일수}} — 어제까지의 스냅샷에서 시그널이 연속으로 켜진 일수.
     오늘 값은 build 시점에 더한다. 스냅샷이 없으면 빈 dict."""
     import glob
-    files = sorted(glob.glob(str(BASE / "history" / mkey / "*.csv.gz")))[-SIG_STREAK_DAYS:]
+    files = histfmt.trading_files(BASE / "history" / mkey, SIG_STREAK_DAYS)
     if not files:
         return {}, 0
     days = []                      # 최신순 [{code: set(sig)}]
@@ -765,7 +765,7 @@ def compute_rs(d):
 def _ma_ago(mkey, col, days=20):
     """약 days 거래일 전 스냅샷의 이동평균 {code: value} — 200MA·150MA 기울기 판정용. 없으면 {}."""
     import glob
-    files = sorted(glob.glob(str(BASE / "history" / mkey / "*.csv.gz")))
+    files = histfmt.trading_files(BASE / "history" / mkey, days + 1)
     if len(files) <= days:
         return {}
     try:
@@ -841,7 +841,7 @@ def compute_regime(d, mkey):
     prev = None
     try:
         import glob
-        files = sorted(glob.glob(str(BASE / "history" / mkey / "*.csv.gz")))
+        files = histfmt.trading_files(BASE / "history" / mkey, 11)
         if len(files) > 10:
             h = pd.read_csv(files[-11], compression="gzip", usecols=["close", "SMA200"])
             hc = pd.to_numeric(h["close"], errors="coerce"); hs = pd.to_numeric(h["SMA200"], errors="coerce")
@@ -1189,7 +1189,7 @@ def build_market(mkey, template, out_dir, generated, indices=None):
     #   트레이딩뷰 위젯은 TSE·KRX 임베드가 막혀 있어 history 스냅샷으로 직접 그린다.
     try:
         import glob
-        files = sorted(glob.glob(str(BASE / "history" / mkey / "*.csv.gz")))[-SPARK_DAYS:]
+        files = histfmt.trading_files(BASE / "history" / mkey, SPARK_DAYS)
         dates, series = [], {}
         for i, f in enumerate(files):
             try:
@@ -1221,9 +1221,20 @@ def build_market(mkey, template, out_dir, generated, indices=None):
         hist.mkdir(parents=True, exist_ok=True)
         stamp = datetime.now(JST).strftime("%Y-%m-%d")
         # 저장용으로 줄인다(안 읽는 열 제외 + 자릿수 반올림) — 규칙은 histfmt.py. 실패하면 예전처럼 통째로 저장.
+        # 휴장일이면 저장하지 않는다 — 전 거래일이 하루 더 있는 것처럼 기록되고, 브리프도 같은 날 것이 한 번 더 만들어진다
+        last = histfmt.trading_files(hist, 1)
+        closed = False
         try:
+            closed = bool(last) and histfmt.is_holiday_snapshot(df, pd.read_csv(last[0], dtype={"code": str}, low_memory=False))
+        except Exception as e:  # noqa: BLE001 — 판정에 실패하면 저장하는 쪽을 택한다
+            print(f"  [{mkey}] 휴장 판정 실패({type(e).__name__}) → 저장 진행")
+        try:
+            if closed:
+                raise InterruptedError
             nbytes, ncols = histfmt.save(df, hist / f"{stamp}.csv.gz")
             print(f"  [{mkey}] 스냅샷 저장: history/{mkey}/{stamp}.csv.gz ({nbytes / 1e6:.2f}MB · {ncols}열)")
+        except InterruptedError:
+            print(f"  [{mkey}] 휴장일 — {Path(last[0]).name[:10]} 시세와 같아 스냅샷을 저장하지 않음")
         except Exception as e:  # noqa: BLE001
             df.to_csv(hist / f"{stamp}.csv.gz", index=False, encoding="utf-8")
             print(f"  [{mkey}] 스냅샷 저장(줄이기 실패 → 원본 형식): {type(e).__name__}: {str(e)[:80]}")
@@ -1334,7 +1345,7 @@ def build_market(mkey, template, out_dir, generated, indices=None):
         try:
             _bt = json.loads((out_dir / "backtest" / "results.json").read_text(encoding="utf-8"))
             _sig = (_bt.get(mkey) or {}).get("signals") or {}
-            cfg["win5"] = {k: {"win": v["5"]["win"], "n": v["5"]["n"]}
+            cfg["win5"] = {k: {"win": v["5"]["win"], "avg": v["5"]["avg"], "n": v["5"]["n"]}
                            for k, v in _sig.items() if isinstance(v.get("5"), dict) and v["5"].get("n", 0) >= 20}
         except Exception:
             cfg["win5"] = {}
