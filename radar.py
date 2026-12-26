@@ -398,7 +398,9 @@ a{color:var(--amber);text-decoration:none}
 .topbar{display:flex;align-items:center;gap:9px;margin-bottom:8px;flex-wrap:wrap}
 .langbtn{padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);
 color:var(--muted);font-weight:600;font-size:12.5px}
-.langbtn.last{margin-left:auto}
+.langbtn.last{margin-left:auto;color:var(--text)}
+.langbtn.nv{color:var(--nv);border-color:color-mix(in srgb,var(--nv) 45%,transparent);background:var(--surface2)}
+.rank{--nv:#fdba74}.bt{--nv:#a5b4fc}.brief{--nv:#f9a8d4}
 h1{font-size:18px;font-weight:800;margin-bottom:4px}h1 span{color:var(--amber)}
 h2{font-size:15px;font-weight:700;margin:24px 0 3px}
 .sub{color:var(--muted);font-size:12px;margin-bottom:9px;max-width:78ch}
@@ -442,9 +444,9 @@ __BTC_CSS__
 </style></head><body>
 <div class="topbar">
   <a href="__BACK_HREF__">__BACK__</a>
-  <a class="langbtn" href="../ranking/index.html">__RANK__</a>
-  <a class="langbtn" href="../backtest/index.html">__BT__</a>
-  <a class="langbtn" href="../brief/index.html">__BRIEF__</a>
+  <a class="langbtn nv rank" href="../ranking/index.html">__RANK__</a>
+  <a class="langbtn nv bt" href="../backtest/index.html">__BT__</a>
+  <a class="langbtn nv brief" href="../brief/index.html">__BRIEF__</a>
   __BTC_LINK__
   <a class="langbtn last" href="__LANG_HREF__">__OTHER_LANG__</a>
 </div>

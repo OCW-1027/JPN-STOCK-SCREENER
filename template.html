@@ -32,6 +32,11 @@
   .lang a.study:hover{background:var(--violet);color:#2a1245}
   .lang a.dash{color:var(--teal);border-color:rgba(45,212,191,.45);background:var(--surface2)}
   .lang a.dash:hover{background:var(--teal);color:#062a26}
+  /* 내부 화면 4개도 메뉴마다 고유 색 (빨강·파랑은 등락, 노랑은 선택된 시장이라 쓰지 않는다) */
+  .lang a.nv{color:var(--nv);border-color:color-mix(in srgb,var(--nv) 45%,transparent);background:var(--surface2)}
+  .lang a.radar{--nv:#bef264} .lang a.rank{--nv:#fdba74} .lang a.bt{--nv:#a5b4fc} .lang a.brief{--nv:#f9a8d4}
+  .lang a.nv:hover{background:var(--nv);color:#10151d}
+  .lang a:last-child{color:var(--text)}
   .lang a:hover,.mnav a:hover{color:var(--text)}
   .topbar .ls{display:none}   /* 모바일용 짧은 메뉴 이름 */
 

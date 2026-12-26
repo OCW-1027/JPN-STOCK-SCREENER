@@ -1306,10 +1306,10 @@ def build_market(mkey, template, out_dir, generated, indices=None):
                      f'<a href="{dash_url}" target="_blank" rel="noopener" '
                      f'class="dash">{_nl("nav_dash")}</a>'
                      + i18n.btc_link(lang) +
-                     f'<a href="../radar/index.html#{mkey}">{_nl("nav_radar")}</a>'
-                     f'<a href="../ranking/index.html">{_nl("nav_rank")}</a>'
-                     f'<a href="../backtest/index.html">{_nl("nav_bt")}</a>'
-                     f'<a href="../brief/index.html">{_nl("nav_brief")}</a>')
+                     f'<a href="../radar/index.html#{mkey}" class="nv radar">{_nl("nav_radar")}</a>'
+                     f'<a href="../ranking/index.html" class="nv rank">{_nl("nav_rank")}</a>'
+                     f'<a href="../backtest/index.html" class="nv bt">{_nl("nav_bt")}</a>'
+                     f'<a href="../brief/index.html" class="nv brief">{_nl("nav_brief")}</a>')
         html = template
         for k, v in {
             "__HTML_LANG__": lang, "__PAGE_TITLE__": mc["page_title"],
